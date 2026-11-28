@@ -575,7 +575,14 @@ Nur wenn WW separat beziffert werden soll:
   - #3 WC EG           0x983268fffe97dadd (Sonoff TRVZB)
   - #4 Küche EG        0x983268fffe994d06 (Sonoff TRVZB)
   - Alle Sonoff TRVZB (versch. Produktionschargen → 2 verschiedene IEEE-Präfixe)
-  - [ ] NOCH ANLERNEN (Stefan, nach Deploy): Bad EG + 2× Wohnzimmer EG → 7 TRVs total.
+  - #5 Bad EG          0x449fdafffe7d48d0 (per Drehtest bestätigt 28.11.2026)
+  - #6 Wohnzimmer EG 1 0x449fdafffe7c4aad (angelernt 28.11.2026)
+  - #7 Wohnzimmer EG 2 0x983268fffe994d47 (28.11.2026 über Zigbee-Steckdose neu angelernt;
+        war seit 26.09.2026 ohne Verbindung)
+  - #8 Bad 1. OG       0xf044d3fffe4dff46
+  - [x] Bad EG + 2× Wohnzimmer EG angelernt + in trv_heizkoerper.js/influxdb ✓ 28.11.2026
+  - [ ] Wohnzimmer EG 1/2 ggf. später nach Lage benennen (_sued/_ost)
+  - (alt) NOCH ANLERNEN: Bad EG + 2× Wohnzimmer EG → 7 TRVs total.
         Wohnzimmer hat 2 Heizkörper → getrennte Namen/Slugs nötig (z. B. _sued/_ost),
         sonst kollidiert trv.wohnzimmer_eg.heizt. Je TRV nur ID + Name an Claude.
         Damit ist jeder EG-Raum aus der Heizlast-Tabelle mit "heizt" abgedeckt.
