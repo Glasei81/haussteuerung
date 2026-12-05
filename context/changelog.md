@@ -232,3 +232,16 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
 - Offen: 3 Sensoren ohne Namen (TH02Z a4c13829dfc9b6a6, ZTH05_1 a4c138a8b3f53353,
   ZTH05_1 a4c1388161f407cf) — Stefan ordnet beim Batteriecheck zu.
 
+
+## 05.12.2026 — Wasserkosten, Morgenbriefing
+- Wasser-/Abwassergebühren Raubling (Bescheid 2024 + Beschluss ab 2027) in notes.md.
+- wasser_zaehler.js: Kosten in € je Partei — OG = Familie + Pool/Werkstatt, EG = Rest;
+  Grundgebühr separat. Ablese-Zeiträume über den Jahreswechsel werden anteilig nach Tagen
+  auf die Tarife verteilt, Summen je Jahr in wasser.kosten_json → /verbrauch zeigt je Jahr.
+- wetterstation.js: zusätzlich Vorhersage HEUTE (wetter.forecast.heute.*, wetter.pv.prognose_heute).
+- NEU morgenbriefing.js: täglich 06:30 Telegram (Wetter/PV heute, Puffer/WW, Pellets-Empfehlung,
+  WW-Nachtverlust, alle Zigbee-Raumtemperaturen, schwache Batterien, veraltete Daten,
+  Wasser-Ablese-Erinnerung); manuell /briefing. Fest programmiert, keine KI.
+- deploy_listener: morgenbriefing.js in SCRIPTS_MAP → muss EINMALIG in ioBroker Admin
+  nachgetragen werden (deploy_listener deployt sich nicht selbst).
+- Erkenntnis: /deploy macht den git pull selbst — manueller Pull auf hauspi entfällt.

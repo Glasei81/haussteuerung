@@ -41,6 +41,14 @@ var states = [
     ['wetter.aktuell.regen_gesamt',  'Regen gesamt',       'number', 'mm',   'value.rain'],
     ['wetter.aktuell.timestamp',              'Letztes Update',            'string', '',  'value'],
     ['wetter.aktuell.temperatur_korrigiert', 'Außentemperatur korrigiert', 'number', 'C', 'value.temperature'],
+    // Forecast heute (für Morgenbriefing; daypart-Index 0 = heute Tag, nur vormittags gefüllt)
+    ['wetter.forecast.heute.max',         'Heute Max',          'number', 'C',  'value.temperature.max'],
+    ['wetter.forecast.heute.min',         'Heute Min',          'number', 'C',  'value.temperature.min'],
+    ['wetter.forecast.heute.regen',       'Heute Regenrisiko',  'number', '%',  'value'],
+    ['wetter.forecast.heute.bewoelkung',  'Heute Bewoelkung',   'number', '%',  'value'],
+    ['wetter.forecast.heute.uv',          'Heute UV',           'number', '',   'value.uv'],
+    ['wetter.forecast.heute.text',        'Heute Beschreibung', 'string', '',   'value'],
+    ['wetter.pv.prognose_heute',          'PV Prognose heute',  'string', '',   'value'],
     // Forecast morgen
     ['wetter.forecast.morgen.max',        'Morgen Max',         'number', 'C',  'value.temperature.max'],
     ['wetter.forecast.morgen.min',        'Morgen Min',         'number', 'C',  'value.temperature.min'],
@@ -177,6 +185,20 @@ function forecastAbrufen() {
         setState('javascript.0.wetter.forecast.uebermorgen.max',   {val: maxUeber,      ack: true});
         setState('javascript.0.wetter.forecast.uebermorgen.regen', {val: regenUeber,    ack: true});
         setState('javascript.0.wetter.forecast.uebermorgen.uv',    {val: uvUeber,       ack: true});
+
+        // Heute: daypart[0] Index 0 ist ab Nachmittag null → nur setzen, wenn vorhanden
+        if (dp.cloudCover[0] !== null && dp.cloudCover[0] !== undefined) {
+            var regenHeute   = dp.precipChance[0] || 0;
+            var bewoelkHeute = dp.cloudCover[0]   || 0;
+            var uvHeute      = dp.uvIndex[0]      || 0;
+            setState('javascript.0.wetter.forecast.heute.max',        {val: json.calendarDayTemperatureMax[0], ack: true});
+            setState('javascript.0.wetter.forecast.heute.min',        {val: json.calendarDayTemperatureMin[0], ack: true});
+            setState('javascript.0.wetter.forecast.heute.regen',      {val: regenHeute,   ack: true});
+            setState('javascript.0.wetter.forecast.heute.bewoelkung', {val: bewoelkHeute, ack: true});
+            setState('javascript.0.wetter.forecast.heute.uv',         {val: uvHeute,      ack: true});
+            setState('javascript.0.wetter.forecast.heute.text',       {val: dp.narrative[0] || '', ack: true});
+            setState('javascript.0.wetter.pv.prognose_heute',         {val: pvPrognose(bewoelkHeute, regenHeute, uvHeute), ack: true});
+        }
 
         var prognose = pvPrognose(bewoelkMorgen, regenMorgen, uvMorgen);
         setState('javascript.0.wetter.pv.prognose_morgen', {val: prognose, ack: true});

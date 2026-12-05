@@ -503,6 +503,8 @@ on({id: 'telegram.0.communicate.request', change: 'any'}, function(obj) {
             '/wind — Windrose & stärkste Böe (30 Tage)\n' +
             '/wwnacht — Warmwasser-Nachtverlust + Wochen-/Monatsverlauf\n' +
             '/zaehler — Wasserzähler ablesen (Haupt Kalt Warm WM Pool)\n' +
+            '/verbrauch — Wasserverbrauch + Kosten je Jahr (OG/EG)\n' +
+            '/briefing — Morgenbriefing jetzt senden (sonst täglich 06:30)\n' +
             '/verbrauch — Wasserverbrauch gesamt seit Jahresanfang\n' +
             '/klima — Klimaanlage Status\n' +
             '/klima ein — Klimaanlage einschalten\n' +

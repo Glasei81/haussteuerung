@@ -15,6 +15,9 @@
 //   EG = Rest. Alle Gebühren hängen am m³ Frischwasser (Bescheid 2024):
 //   Wasser (+7 % MwSt) + Kanal Schmutzwasser + Kanal Regenwasser.
 //   Grundgebühr (Haus) wird separat ausgewiesen, nicht aufgeteilt.
+//   Tarifwechsel (z. B. 01.01.2027): Ablese-Zeitraum wird anteilig nach Tagen
+//   auf die Jahre verteilt. Kosten werden je Jahr in wasser.kosten_json summiert
+//   → /verbrauch zeigt die Kosten getrennt nach Jahr.
 //
 // Läuft eigenständig (eigenes Telegram-Abo, wie deploy_listener).
 // Stand: 05.12.2026
@@ -57,19 +60,65 @@ function preisM3(t)    { return t.wasser * (1 + MWST_WASSER) + t.schmutz + t.reg
 function grundTag(t)   { return t.grund * (1 + MWST_WASSER) / 365; }
 function eur(x)        { return (Math.round(x * 100) / 100).toFixed(2).replace('.', ',') + ' €'; }
 
-// Kostenblock für Telegram: ogM3/egM3 im Zeitraum von <tage> Tagen
-function kostenText(ogM3, egM3, tage) {
-    var jahr = new Date().getFullYear();
-    var t = tarif(jahr), tNeu = TARIFE[TARIFE.length - 1];
-    var p = preisM3(t);
-    var label = (tNeu !== t) ? 'bis ' + (tNeu.ab - 1) : 'ab ' + t.ab;
-    var txt = '💶 Kosten (Tarif ' + label + ': ' + eur(p) + '/m³)\n' +
-              '  OG Familie: ' + eur(ogM3 * p) + '  (' + (Math.round(ogM3 * 1000) / 1000) + ' m³)\n' +
-              '  EG Eltern:  ' + eur(egM3 * p) + '  (' + (Math.round(egM3 * 1000) / 1000) + ' m³)\n' +
-              '  Grundgebühr Haus: ' + eur(grundTag(t) * tage) + '\n';
-    if (tNeu !== t) {
-        var pN = preisM3(tNeu);
-        txt += '  ab ' + tNeu.ab + ' (' + eur(pN) + '/m³): OG ' + eur(ogM3 * pN) + ' · EG ' + eur(egM3 * pN) + '\n';
+// Zeitraum [tsA, tsB] anteilig auf Kalenderjahre verteilen → [{jahr, anteil, tage}]
+function jahresAnteile(tsA, tsB) {
+    var res = [], gesamt = Math.max(1, tsB - tsA), a = tsA;
+    while (a < tsB) {
+        var j = new Date(a).getFullYear();
+        var jahresende = new Date(j + 1, 0, 1).getTime();
+        var b = Math.min(tsB, jahresende);
+        res.push({ jahr: j, anteil: (b - a) / gesamt, tage: (b - a) / 86400000 });
+        a = b;
+    }
+    return res;
+}
+
+// Kosten eines Zeitraums, je Jahr mit dem dort gültigen Tarif
+function kostenZeitraum(ogM3, egM3, tsA, tsB) {
+    return jahresAnteile(tsA, tsB).map(function(x) {
+        var t = tarif(x.jahr), p = preisM3(t);
+        return { jahr: x.jahr, og: ogM3 * x.anteil * p, eg: egM3 * x.anteil * p,
+                 ogM3: ogM3 * x.anteil, egM3: egM3 * x.anteil,
+                 grund: grundTag(t) * x.tage, preis: p };
+    });
+}
+
+// Kosten je Jahr aufsummieren (persistenter JSON-State)
+function kostenLesen() {
+    try { return JSON.parse(safe('javascript.0.wasser.kosten_json', '{}') || '{}'); } catch(e) { return {}; }
+}
+function kostenAddieren(teile) {
+    var k = kostenLesen();
+    teile.forEach(function(x) {
+        var j = String(x.jahr);
+        if (!k[j]) k[j] = { og: 0, eg: 0, ogM3: 0, egM3: 0, grund: 0 };
+        k[j].og += x.og; k[j].eg += x.eg; k[j].ogM3 += x.ogM3; k[j].egM3 += x.egM3; k[j].grund += x.grund;
+    });
+    setState('javascript.0.wasser.kosten_json', { val: JSON.stringify(k), ack: true });
+}
+
+// Kostenblock für Telegram (ein Ablese-Zeitraum)
+function kostenText(teile) {
+    var txt = '💶 Kosten\n';
+    var og = 0, eg = 0, grund = 0;
+    teile.forEach(function(x) { og += x.og; eg += x.eg; grund += x.grund; });
+    if (teile.length > 1) {
+        txt += '  (Tarifwechsel im Zeitraum — anteilig nach Tagen)\n';
+        teile.forEach(function(x) {
+            txt += '  ' + x.jahr + ' (' + eur(x.preis) + '/m³): OG ' + eur(x.og) + ' · EG ' + eur(x.eg) + '\n';
+        });
+    } else if (teile.length === 1) {
+        txt += '  Tarif ' + teile[0].jahr + ': ' + eur(teile[0].preis) + '/m³\n';
+    }
+    txt += '  OG Familie: ' + eur(og) + '\n' +
+           '  EG Eltern:  ' + eur(eg) + '\n' +
+           '  Grundgebühr Haus: ' + eur(grund) + '\n';
+    var tNeu = TARIFE[TARIFE.length - 1];
+    var letztesJahr = teile.length ? teile[teile.length - 1].jahr : new Date().getFullYear();
+    if (letztesJahr < tNeu.ab) {
+        var pN = preisM3(tNeu), ogM3 = 0, egM3 = 0;
+        teile.forEach(function(x) { ogM3 += x.ogM3; egM3 += x.egM3; });
+        txt += '  zum Vergleich ab ' + tNeu.ab + ' (' + eur(pN) + '/m³): OG ' + eur(ogM3 * pN) + ' · EG ' + eur(egM3 * pN) + '\n';
     }
     return txt;
 }
@@ -89,6 +138,8 @@ createState('wasser.pool_lpt',     0,  { name: 'Pool/Werkstatt L/Tag',      type
 createState('wasser.eg_lpt',       0,  { name: 'EG L/Tag',                  type: 'number', unit: 'L/Tag',   role: 'value', read: true, write: false });
 createState('wasser.ww_kwh_tag',   0,  { name: 'WW-Energie Familie kWh/Tag',type: 'number', unit: 'kWh/Tag', role: 'value', read: true, write: false });
 createState('wasser.seed_done',    false, { name: 'Wasser Baseline geseedet',   type: 'boolean', role: 'indicator', read: true, write: true });
+createState('wasser.kosten_json',   '{}', { name: 'Wasserkosten je Jahr (JSON)', type: 'string', role: 'json', read: true, write: false });
+createState('wasser.kosten_seed_done', false, { name: 'Wasserkosten Baseline geseedet', type: 'boolean', role: 'indicator', read: true, write: true });
 createState('wasser.wmpool_seed_done', false, { name: 'WM/Pool Baseline geseedet', type: 'boolean', role: 'indicator', read: true, write: true });
 
 function safe(id, fb) {
@@ -115,6 +166,13 @@ setTimeout(function() {
         setState('javascript.0.wasser.ts_wmpool',     { val: Date.now(),      ack: true });
         setState('javascript.0.wasser.wmpool_seed_done', { val: true,         ack: true });
         log('Wasserzähler: WM/Pool-Baseline geseedet (WM ' + SEED_WM_START + ' / Pool ' + SEED_POOL_START + ')');
+    }
+    // Kosten-Summen einmalig aus dem bisherigen Verbrauch (31.01.2026 → letzte Ablesung) anlegen
+    if (safe('javascript.0.wasser.kosten_seed_done', false) !== true) {
+        var c = kumuliert(), tsLetzte = safe('javascript.0.wasser.ts', SEED_TS);
+        if (tsLetzte > SEED_TS) kostenAddieren(kostenZeitraum(c.og, c.eg, SEED_TS, tsLetzte));
+        setState('javascript.0.wasser.kosten_seed_done', { val: true, ack: true });
+        log('Wasserzähler: Kosten-Baseline angelegt (OG ' + c.og + ' m³ / EG ' + c.eg + ' m³)');
     }
 }, 3000);
 
@@ -159,6 +217,8 @@ function ablesung(hauptNeu, kaltNeu, warmNeu, wmNeu, poolNeu) {
         var proPers = Math.round(famLpt / FAMILIE_PERSONEN);
         var ogM3    = (famLpt + poolLptR) * tage / 1000;   // Werkstatt/Pool gehört zur Familie
         var egM3    = egLpt * tage / 1000;
+        var teile   = kostenZeitraum(ogM3, egM3, tsAlt, jetzt);
+        kostenAddieren(teile);
         var wwKwhTag = Math.round(dWarm * DELTA_T_K * WAERMEKAP_WH_L_K / tage * 10) / 10;  // m³ × 44,2 kWh/m³ / Tage
 
         setState('javascript.0.wasser.familie_lpt', { val: famLpt,        ack: true });
@@ -185,7 +245,7 @@ function ablesung(hauptNeu, kaltNeu, warmNeu, wmNeu, poolNeu) {
 
         msg += '🏡 EG (Eltern)\n' +
                '  ' + egLpt + ' L/Tag  (Haupt − Familie − Pool)\n\n' +
-               kostenText(ogM3, egM3, tage) + '\n' +
+               kostenText(teile) + '\n' +
                '📌 Stände gespeichert:\n' +
                '  Haupt ' + hauptNeu + ' · Kalt ' + kaltNeu + ' · Warm ' + warmNeu +
                (wmNeu !== null && wmNeu !== undefined ? '\n  WM ' + wmNeu + ' · Pool ' + poolNeu : '') + ' m³';
@@ -211,6 +271,17 @@ function ablesung(hauptNeu, kaltNeu, warmNeu, wmNeu, poolNeu) {
     }
 }
 
+// Kumulierte m³ seit Baseline: OG = Familie (Kalt+Warm+WM) + Pool/Werkstatt, EG = Rest
+function kumuliert() {
+    var r = function(x) { return Math.round(x * 1000) / 1000; };
+    var haupt = safe('javascript.0.wasser.haupt', SEED_HAUPT)        - SEED_HAUPT;
+    var fam   = (safe('javascript.0.wasser.kalt_familie', SEED_KALT) - SEED_KALT)
+              + (safe('javascript.0.wasser.warm_familie', SEED_WARM) - SEED_WARM)
+              + (safe('javascript.0.wasser.wm', SEED_WM_START)       - SEED_WM_START);
+    var pool  = safe('javascript.0.wasser.pool', SEED_POOL_START)    - SEED_POOL_START;
+    return { og: r(fam + pool), eg: r(haupt - fam - pool) };
+}
+
 // Kumulierter Verbrauch seit Jahres-Baseline (31.01.2026), WM/Pool seit Einbau.
 // Rechnet aktueller Zählerstand − Startwert, unabhängig von zwischenzeitlichen
 // Ablesungen (jede /zaehler-Ablesung speichert den absoluten Stand).
@@ -233,7 +304,6 @@ function verbrauch() {
     var poolLpt= Math.round(pool * 1000 / tageWm);
     var proPers= Math.round(famLpt / FAMILIE_PERSONEN);
     var wwKwh  = Math.round(warm * DELTA_T_K * WAERMEKAP_WH_L_K);   // m³ × 44,2 kWh/m³
-    var og     = Math.round((fam + pool) * 1000) / 1000;              // OG inkl. Pool/Werkstatt
     // Hochrechnung aufs Jahr mit dem neuesten Tarif (Pool über eigenes, kürzeres Fenster)
     var tNeu   = TARIFE[TARIFE.length - 1], pN = preisM3(tNeu);
     var ogJahr = (fam / tage + pool / tageWm) * 365;
@@ -253,12 +323,25 @@ function verbrauch() {
         '  ' + eg + ' m³ → ' + egLpt + ' L/Tag\n\n' +
         '🚰 Haus gesamt (Hauptzähler)\n' +
         '  ' + haupt + ' m³ → ' + Math.round(haupt * 1000 / tage) + ' L/Tag\n\n' +
-        kostenText(og, eg, tage) + '\n' +
+        kostenJahre() + '\n' +
         '📅 Hochrechnung/Jahr (Tarif ' + tNeu.ab + ')\n' +
         '  OG: ' + Math.round(ogJahr) + ' m³ → ' + eur(ogJahr * pN) + '\n' +
         '  EG: ' + Math.round(egJahr) + ' m³ → ' + eur(egJahr * pN) + '\n' +
         '  + Grundgebühr ' + eur(tNeu.grund * (1 + MWST_WASSER))
     );
+}
+
+// Kosten je Jahr aus den aufsummierten Ablese-Zeiträumen
+function kostenJahre() {
+    var k = kostenLesen(), jahre = Object.keys(k).sort();
+    if (!jahre.length) return '💶 Kosten: noch keine Ablesung verrechnet\n';
+    var txt = '💶 Kosten je Jahr (bis letzte Ablesung)\n';
+    jahre.forEach(function(j) {
+        var x = k[j];
+        txt += '  ' + j + ': OG ' + eur(x.og) + ' (' + Math.round(x.ogM3) + ' m³) · EG ' + eur(x.eg) +
+               ' (' + Math.round(x.egM3) + ' m³) · Grund ' + eur(x.grund) + '\n';
+    });
+    return txt;
 }
 
 on({id: 'telegram.0.communicate.request', change: 'any'}, function(obj) {

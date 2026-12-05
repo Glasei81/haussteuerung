@@ -31,6 +31,8 @@ Alle ioBroker-Scripts. Werden via `/deploy` Telegram-Befehl auf hauspi eingespie
 | klima_logik.js | Klimaanlage Schlafzimmer (Midea) |
 | telegram.js | Alle Telegram-Befehle |
 | zirkulation_monitor.js | Zirkulationspumpe Überwachung |
+| wasser_zaehler.js | Wasserzähler /zaehler /verbrauch inkl. Kosten OG/EG |
+| morgenbriefing.js | Morgenbriefing täglich 06:30 per Telegram, /briefing |
 | eta_uri_scan.js | ETA URI Diagnose (nur bei Bedarf ausführen) |
 
 ### docs/
@@ -42,8 +44,8 @@ Alle ioBroker-Scripts. Werden via `/deploy` Telegram-Befehl auf hauspi eingespie
 1. Session starten → context/ Dateien als Kontext übergeben
 2. Scripts in scripts/ bearbeiten (Claude Code)
 3. Commit + Push auf Branch `claude/haussteuerung-setup-jm9NM`
-4. Auf hauspi: `sudo -u iobroker git -C /home/pi/haussteuerung pull`
-5. `/deploy` per Telegram → alle Scripts in ioBroker aktualisiert
+4. `/deploy` per Telegram → macht selbst `git pull` (als iobroker) und aktualisiert alle Scripts
+   (manueller Pull nur nötig, wenn /deploy „git pull fehlgeschlagen“ meldet)
 
 ### deploy_listener.js manuell aktualisieren
 Wenn neue Scripts in SCRIPTS_MAP hinzukommen:
