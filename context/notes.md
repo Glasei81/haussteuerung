@@ -217,3 +217,26 @@ für erweiterte/ergänzende Datenpunkte. Alle 5 Minuten, gleiches Muster.
 - eta.solar.kollektor_pumpe: /121/10221/0/11142/2002 — node-basiert, erst nach Test bestätigt
 
 Alle URIs vollständig dokumentiert in: `context/ids_keys.md` (gitignored, lokal)
+
+## Wasser-/Abwassergebühren Raubling (Stand 05.12.2026)
+Quelle: Gebührenbescheid 2024 (Abrechnung 01.01.–30.06.2024) + Zeitungsartikel
+„Wasser und Abwasser werden teurer“ (Gemeinderatsbeschluss Ende 2026, Kalkulation 2027–2030;
+Gültigkeit vermutlich ab 01.01.2027 → mit nächstem Bescheid bestätigen).
+
+ALLE Positionen hängen am m³ Frischwasser (Hauptzähler) — auch Regenwasser (nicht per m²!).
+  Tarif  Position                   bis 2026        ab 2027 (Beschluss)
+  1101   Wasser Verbrauch           1,37 €/m³       1,70 €/m³    + 7 % MwSt
+  1202   Kanal(S) = Schmutzwasser   2,66 €/m³       3,19 €/m³    (keine MwSt)
+  1203   Kanal(R) = Regenwasser     0,25 €/m³       0,54 €/m³    (keine MwSt)
+  2101   Grundgebühr Wasser         40 €/Jahr       44 €/Jahr    + 7 % MwSt, tagesgenau anteilig
+  → Grenzpreis je m³ (brutto): bisher ~4,38 €, ab 2027 ~5,55 € (+27 %).
+  Haus hängt am SCHMUTZWASSER-Kanal (nicht Mischwasser 2,91 → 3,73).
+Hochrechnung ~175 m³/Jahr: bisher ~809 €/Jahr, ab 2027 ~1.018 €/Jahr (+~210 €).
+
+Bescheid 2024 gelesen:
+  - Zählertausch am 12./13.02.2024: alter Zähler 765→779 m³ (14 m³), neuer Zähler ab 0 → 51 m³
+    bis 30.06. → jede Position steht deshalb doppelt (je Zähler/Zeitraum).
+  - 01.01.–30.06.2024: 65 m³ in 182 Tagen ≈ 357 L/Tag (Winterhalbjahr, ohne Pool).
+  - Summe netto 298,09 € (Grundgebühr: 40 € × 43/366 + 40 € × 139/366, Schaltjahr).
+IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmelden (geeicht)
+  → spart Kanal S+R = 3,73 €/m³ ab 2027 (Satzung prüfen, ggf. Bagatellgrenze/Zählergebühr).
