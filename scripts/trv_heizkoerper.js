@@ -1,5 +1,5 @@
 // ============================================
-// TRV Heizkörperthermostate EG (Sonoff TRVZB)
+// TRV Heizkörperthermostate EG + Bad 1. OG (Sonoff TRVZB)
 //
 // Der Zigbee-Adapter liefert Ist (local_temperature), Soll
 // (occupied_heating_setpoint) und Batterie direkt — diese gehen
@@ -15,7 +15,7 @@
 //
 // Neuen TRV ergänzen: nur eine Zeile in TRVS (id + raum + name),
 // dann die 4 States in influxdb_setup.js nachtragen.
-// Stand: 03.07.2026
+// Stand: 28.11.2026 (8 TRVs)
 // ============================================
 
 var TRVS = [
@@ -23,6 +23,10 @@ var TRVS = [
     { id: 'zigbee.0.449fdafffe7452a3', raum: 'schlafzimmer_eg', name: 'Schlafzimmer EG' }, // Sonoff TRVZB (neuere Firmware)
     { id: 'zigbee.0.983268fffe97dadd', raum: 'wc_eg',           name: 'WC EG' },           // Sonoff TRVZB
     { id: 'zigbee.0.983268fffe994d06', raum: 'kueche_eg',       name: 'Küche EG' },        // Sonoff TRVZB
+    { id: 'zigbee.0.449fdafffe7d48d0', raum: 'bad_eg',          name: 'Bad EG' },          // Sonoff TRVZB (per Drehtest bestätigt 28.11.2026)
+    { id: 'zigbee.0.449fdafffe7c4aad', raum: 'wohnzimmer_eg_1', name: 'Wohnzimmer EG 1' }, // Sonoff TRVZB (angelernt 28.11.2026)
+    { id: 'zigbee.0.983268fffe994d47', raum: 'wohnzimmer_eg_2', name: 'Wohnzimmer EG 2' }, // Sonoff TRVZB (neu angelernt 28.11.2026, vorher ab 26.09. ohne Verbindung)
+    { id: 'zigbee.0.f044d3fffe4dff46', raum: 'bad_og',          name: 'Bad 1. OG' },       // Sonoff TRVZB
 ];
 
 TRVS.forEach(function(t) {

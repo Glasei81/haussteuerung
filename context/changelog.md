@@ -219,3 +219,16 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
 - Entscheidung: ΦHL-Werte aus dem PDF gelten, Abgleich FBH OG bleibt. Gegencheck
   Treppenhaus/Eva/Wohnzimmer OG in der Heizsaison über Zigbee-Raumtemperaturen.
   Details: haussteuerung_todo.md → „Norm-Heizlast OG + Speicher“, Update 18.11.2026.
+
+## 28.11.2026 — Zigbee-Bestand geprüft, Namen bereinigt, TRVs komplett
+- Alle Zigbee-Geräte gegen InfluxDB geprüft.
+- Geräte im Zigbee-Adapter in Klartext umbenannt (TRV <Raum>, Außen Nord/Süd,
+  FBH Bad/Wohnzimmer 1. OG). TH01 a4c1388f0b92eb71 bleibt „Bad" (testweise vom
+  Schlafzimmer ins Bad versetzt → klima_logik.js/telegram.js lesen damit Bad-Temp).
+- TRV 0x983268fffe994d47 war seit 26.09. ohne Verbindung → über Zigbee-Steckdose
+  (Router) neu angelernt. Neuer TRV 0x449fdafffe7c4aad angelernt.
+- trv_heizkoerper.js + influxdb_setup.js: Bad EG, Wohnzimmer EG 1/2, Bad 1. OG
+  ergänzt (Ist/Soll/Batterie/heizt) → 8 TRVs.
+- Offen: 3 Sensoren ohne Namen (TH02Z a4c13829dfc9b6a6, ZTH05_1 a4c138a8b3f53353,
+  ZTH05_1 a4c1388161f407cf) — Stefan ordnet beim Batteriecheck zu.
+

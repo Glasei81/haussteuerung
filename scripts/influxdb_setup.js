@@ -151,6 +151,26 @@ var DATENPUNKTE = [
     { id: 'zigbee.0.983268fffe994d06.occupied_heating_setpoint', opt: OPT_COUNTER },  // Küche EG Soll
     { id: 'zigbee.0.983268fffe994d06.battery',                   opt: OPT_COUNTER },  // Küche EG Batterie
     { id: 'javascript.0.trv.kueche_eg.heizt',                    opt: OPT_COUNTER },  // Küche EG heizt 1/0
+    // #5 Bad EG (0x449fdafffe7d48d0, Sonoff TRVZB) — per Drehtest bestätigt 28.11.2026
+    { id: 'zigbee.0.449fdafffe7d48d0.local_temperature',         opt: OPT_NORMAL  },  // Bad EG Ist
+    { id: 'zigbee.0.449fdafffe7d48d0.occupied_heating_setpoint', opt: OPT_COUNTER },  // Bad EG Soll
+    { id: 'zigbee.0.449fdafffe7d48d0.battery',                   opt: OPT_COUNTER },  // Bad EG Batterie
+    { id: 'javascript.0.trv.bad_eg.heizt',                       opt: OPT_COUNTER },  // Bad EG heizt 1/0
+    // #6 Wohnzimmer EG 1 (0x449fdafffe7c4aad, Sonoff TRVZB)
+    { id: 'zigbee.0.449fdafffe7c4aad.local_temperature',         opt: OPT_NORMAL  },  // Wohnzimmer EG 1 Ist
+    { id: 'zigbee.0.449fdafffe7c4aad.occupied_heating_setpoint', opt: OPT_COUNTER },  // Wohnzimmer EG 1 Soll
+    { id: 'zigbee.0.449fdafffe7c4aad.battery',                   opt: OPT_COUNTER },  // Wohnzimmer EG 1 Batterie
+    { id: 'javascript.0.trv.wohnzimmer_eg_1.heizt',              opt: OPT_COUNTER },  // Wohnzimmer EG 1 heizt 1/0
+    // #7 Wohnzimmer EG 2 (0x983268fffe994d47, Sonoff TRVZB)
+    { id: 'zigbee.0.983268fffe994d47.local_temperature',         opt: OPT_NORMAL  },  // Wohnzimmer EG 2 Ist
+    { id: 'zigbee.0.983268fffe994d47.occupied_heating_setpoint', opt: OPT_COUNTER },  // Wohnzimmer EG 2 Soll
+    { id: 'zigbee.0.983268fffe994d47.battery',                   opt: OPT_COUNTER },  // Wohnzimmer EG 2 Batterie
+    { id: 'javascript.0.trv.wohnzimmer_eg_2.heizt',              opt: OPT_COUNTER },  // Wohnzimmer EG 2 heizt 1/0
+    // #8 Bad 1. OG (0xf044d3fffe4dff46, Sonoff TRVZB) — Ist lief bisher nur manuell aktiviert
+    { id: 'zigbee.0.f044d3fffe4dff46.local_temperature',         opt: OPT_NORMAL  },  // Bad 1. OG Ist
+    { id: 'zigbee.0.f044d3fffe4dff46.occupied_heating_setpoint', opt: OPT_COUNTER },  // Bad 1. OG Soll
+    { id: 'zigbee.0.f044d3fffe4dff46.battery',                   opt: OPT_COUNTER },  // Bad 1. OG Batterie
+    { id: 'javascript.0.trv.bad_og.heizt',                       opt: OPT_COUNTER },  // Bad 1. OG heizt 1/0
 
     // =========================================================
     // TIER 2 — Betrieb & Verschleiß (langfristig wertvoll)
