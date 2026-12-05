@@ -11,8 +11,13 @@
 //   Pool/Werkstatt: eigener Topf (Poolbefüllung, Gartenschlauch, Werkstatt)
 //   EG (Eltern): Haupt − Familie − Pool   (Rest, kein Pro-Kopf)
 //
+// Kosten (€): OG = Familie + Pool/Werkstatt (Werkstatt gehört zur Familie),
+//   EG = Rest. Alle Gebühren hängen am m³ Frischwasser (Bescheid 2024):
+//   Wasser (+7 % MwSt) + Kanal Schmutzwasser + Kanal Regenwasser.
+//   Grundgebühr (Haus) wird separat ausgewiesen, nicht aufgeteilt.
+//
 // Läuft eigenständig (eigenes Telegram-Abo, wie deploy_listener).
-// Stand: 15.07.2026
+// Stand: 05.12.2026
 // ============================================
 
 var FAMILIE_PERSONEN  = 5;
@@ -33,6 +38,41 @@ var SEED_WARM  = 441.918;
 var SEED_WM_START   = 0.1775;
 var SEED_POOL_START = 0.292;
 var WMPOOL_INSTALL_TS = 1784073600000;  // 15.07.2026 00:00 UTC (für kumulierten Verbrauch)
+
+// Gebühren Gemeinde Raubling (Details: context/notes.md)
+// ab: erstes Jahr der Gültigkeit. 2027 laut Gemeinderatsbeschluss (Zeitung 12/2026).
+var TARIFE = [
+    { ab: 2024, wasser: 1.37, schmutz: 2.66, regen: 0.25, grund: 40 },
+    { ab: 2027, wasser: 1.70, schmutz: 3.19, regen: 0.54, grund: 44 }
+];
+var MWST_WASSER = 0.07;   // nur auf Wasser + Grundgebühr, nicht auf Kanal
+
+function tarif(jahr) {
+    var t = TARIFE[0];
+    for (var i = 0; i < TARIFE.length; i++) if (jahr >= TARIFE[i].ab) t = TARIFE[i];
+    return t;
+}
+// Brutto-€ je m³ Frischwasser (Wasser inkl. MwSt + Schmutz- + Regenwasserkanal)
+function preisM3(t)    { return t.wasser * (1 + MWST_WASSER) + t.schmutz + t.regen; }
+function grundTag(t)   { return t.grund * (1 + MWST_WASSER) / 365; }
+function eur(x)        { return (Math.round(x * 100) / 100).toFixed(2).replace('.', ',') + ' €'; }
+
+// Kostenblock für Telegram: ogM3/egM3 im Zeitraum von <tage> Tagen
+function kostenText(ogM3, egM3, tage) {
+    var jahr = new Date().getFullYear();
+    var t = tarif(jahr), tNeu = TARIFE[TARIFE.length - 1];
+    var p = preisM3(t);
+    var label = (tNeu !== t) ? 'bis ' + (tNeu.ab - 1) : 'ab ' + t.ab;
+    var txt = '💶 Kosten (Tarif ' + label + ': ' + eur(p) + '/m³)\n' +
+              '  OG Familie: ' + eur(ogM3 * p) + '  (' + (Math.round(ogM3 * 1000) / 1000) + ' m³)\n' +
+              '  EG Eltern:  ' + eur(egM3 * p) + '  (' + (Math.round(egM3 * 1000) / 1000) + ' m³)\n' +
+              '  Grundgebühr Haus: ' + eur(grundTag(t) * tage) + '\n';
+    if (tNeu !== t) {
+        var pN = preisM3(tNeu);
+        txt += '  ab ' + tNeu.ab + ' (' + eur(pN) + '/m³): OG ' + eur(ogM3 * pN) + ' · EG ' + eur(egM3 * pN) + '\n';
+    }
+    return txt;
+}
 
 createState('wasser.haupt',        0,  { name: 'Wasser Hauptzähler',        type: 'number', unit: 'm³', role: 'value', read: true, write: false });
 createState('wasser.kalt_familie', 0,  { name: 'Wasser Kalt Familie 1.OG',  type: 'number', unit: 'm³', role: 'value', read: true, write: false });
@@ -117,6 +157,8 @@ function ablesung(hauptNeu, kaltNeu, warmNeu, wmNeu, poolNeu) {
         var poolLptR = Math.round(poolLpt);
         var egLpt   = Math.max(0, Math.round(dHaupt * 1000 / tage - famLpt - poolLptR));
         var proPers = Math.round(famLpt / FAMILIE_PERSONEN);
+        var ogM3    = (famLpt + poolLptR) * tage / 1000;   // Werkstatt/Pool gehört zur Familie
+        var egM3    = egLpt * tage / 1000;
         var wwKwhTag = Math.round(dWarm * DELTA_T_K * WAERMEKAP_WH_L_K / tage * 10) / 10;  // m³ × 44,2 kWh/m³ / Tage
 
         setState('javascript.0.wasser.familie_lpt', { val: famLpt,        ack: true });
@@ -143,6 +185,7 @@ function ablesung(hauptNeu, kaltNeu, warmNeu, wmNeu, poolNeu) {
 
         msg += '🏡 EG (Eltern)\n' +
                '  ' + egLpt + ' L/Tag  (Haupt − Familie − Pool)\n\n' +
+               kostenText(ogM3, egM3, tage) + '\n' +
                '📌 Stände gespeichert:\n' +
                '  Haupt ' + hauptNeu + ' · Kalt ' + kaltNeu + ' · Warm ' + warmNeu +
                (wmNeu !== null && wmNeu !== undefined ? '\n  WM ' + wmNeu + ' · Pool ' + poolNeu : '') + ' m³';
@@ -190,6 +233,11 @@ function verbrauch() {
     var poolLpt= Math.round(pool * 1000 / tageWm);
     var proPers= Math.round(famLpt / FAMILIE_PERSONEN);
     var wwKwh  = Math.round(warm * DELTA_T_K * WAERMEKAP_WH_L_K);   // m³ × 44,2 kWh/m³
+    var og     = Math.round((fam + pool) * 1000) / 1000;              // OG inkl. Pool/Werkstatt
+    // Hochrechnung aufs Jahr mit dem neuesten Tarif (Pool über eigenes, kürzeres Fenster)
+    var tNeu   = TARIFE[TARIFE.length - 1], pN = preisM3(tNeu);
+    var ogJahr = (fam / tage + pool / tageWm) * 365;
+    var egJahr = (eg / tage) * 365;
 
     sendTo('telegram.0',
         '📊 Verbrauch gesamt\n' +
@@ -204,7 +252,12 @@ function verbrauch() {
         '🏡 EG (Eltern)\n' +
         '  ' + eg + ' m³ → ' + egLpt + ' L/Tag\n\n' +
         '🚰 Haus gesamt (Hauptzähler)\n' +
-        '  ' + haupt + ' m³ → ' + Math.round(haupt * 1000 / tage) + ' L/Tag'
+        '  ' + haupt + ' m³ → ' + Math.round(haupt * 1000 / tage) + ' L/Tag\n\n' +
+        kostenText(og, eg, tage) + '\n' +
+        '📅 Hochrechnung/Jahr (Tarif ' + tNeu.ab + ')\n' +
+        '  OG: ' + Math.round(ogJahr) + ' m³ → ' + eur(ogJahr * pN) + '\n' +
+        '  EG: ' + Math.round(egJahr) + ' m³ → ' + eur(egJahr * pN) + '\n' +
+        '  + Grundgebühr ' + eur(tNeu.grund * (1 + MWST_WASSER))
     );
 }
 
