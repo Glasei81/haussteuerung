@@ -248,3 +248,12 @@ Hintergrund (Gemeinderat mündlich zu Stefan, 08.12.2026): Wasser-Erhöhung komm
   Stefan bleibt bei Brunnenwasser + Eisenentferner für den Pool, kein Gartenwasserzähler.
 IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmelden (geeicht)
   → spart Kanal S+R = 3,73 €/m³ ab 2027 (Satzung prüfen, ggf. Bagatellgrenze/Zählergebühr).
+
+## FBH OG — Estrich & Absenkzeiten (08.12.2026)
+- Estrich OG = ANHYDRIT-(Calciumsulfat-)Fließestrich, kein Zementestrich (Stefan, Aussage Maurer).
+  Reagiert schneller: meist dünner verlegt + umschließt die Rohre lückenlos → weniger Masse,
+  bessere Wärmeübergabe. Materialwerte (λ, Wärmekapazität) ähnlich wie Zement.
+  → Aufheizzeit nach Absenkung grob 1–2 h statt 2–4 h (Schätzung, mit Grafana prüfen).
+- ETA-Zeitautomatik FBH (Screenshot 08.12.): Heizen ~01:30–06:45 + ~13:30–22:30, sonst Absenken.
+  Familie an diesen Tagen erst 14:00 daheim → Vorschlag Heizbeginn ~12:00 (statt 13:30),
+  Feinjustage über grafana/dashboard_fbh_og.json (Abfall je Tag + Aufheizdauer).
