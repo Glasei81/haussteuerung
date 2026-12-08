@@ -1,0 +1,344 @@
+{
+  "title": "FBH OG – Absenkung & Aufheizen",
+  "uid": "fbh-og-absenkung",
+  "tags": [
+    "heizung",
+    "fbh"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "5m",
+  "time": {
+    "from": "now-2d",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "FBH OG – Raumtemperatur vs. Vorlauf (Absenkung sichtbar am Vorlauf)",
+      "description": "Linke Achse: Raumtemperaturen OG. Rechte Achse: FBH Vor-/Rücklauf (ETA) und Außentemperatur.\nAbsenkphasen erkennt man am fallenden Vorlauf. Frage: Wie weit fällt der Raum in der Absenkung, und wie lange dauert es nach Heizbeginn, bis er wieder oben ist?",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.9035eafffe2a7ad9.local_temperature\" and r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"FBH OG 7ad9\"})"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.2c1165fffe52fc24.local_temperature\" and r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"FBH OG fc24\"})"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.a4c138d0a5ca4495.local_temperature\" and r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Treppenhaus OG\"})"
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.a4c1387b40e90364.local_temperature\" and r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Gang/Schlafzimmer OG\"})"
+        },
+        {
+          "refId": "E",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.f044d3fffe4dff46.local_temperature\" and r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Bad OG (TRV)\"})"
+        },
+        {
+          "refId": "V",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.eta.fbh.vorlauf\" and r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"FBH Vorlauf\"})"
+        },
+        {
+          "refId": "R",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.eta.fbh.ruecklauf\" and r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"FBH Rücklauf\"})"
+        },
+        {
+          "refId": "T",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.wetter.aktuell.temperatur_korrigiert\" and r._field == \"value\")\n  |> aggregateWindow(every: 15m, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Außen\"})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "decimals": 1,
+          "custom": {
+            "lineWidth": 2,
+            "spanNulls": 3600000,
+            "axisLabel": "Raum °C",
+            "showPoints": "never"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "FBH Vorlauf"
+            },
+            "properties": [
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              },
+              {
+                "id": "custom.axisLabel",
+                "value": "Vorlauf / Außen °C"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "FBH Rücklauf"
+            },
+            "properties": [
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              },
+              {
+                "id": "custom.axisLabel",
+                "value": "Vorlauf / Außen °C"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Außen"
+            },
+            "properties": [
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              },
+              {
+                "id": "custom.axisLabel",
+                "value": "Vorlauf / Außen °C"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "gray"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    6,
+                    4
+                  ]
+                }
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "min",
+            "max",
+            "mean",
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "Absenkung tagsüber: Temperaturabfall je Raum und Tag (06 Uhr → Tiefstwert 07–14 Uhr)",
+      "description": "Kleiner Abfall (< 0,5 K) → Absenkung bringt wenig, kann wegfallen. Großer Abfall (> 1,5 K) → Heizbeginn deutlich vor Heimkehr legen.\nZeiten in Europe/Berlin. Zeitraum oben rechts z. B. auf 'Letzte 14 Tage' stellen.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 24,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "import \"date\"\nimport \"timezone\"\nimport \"strings\"\nloc = timezone.location(name: \"Europe/Berlin\")\n\nbase = from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._field == \"value\" and contains(value: r._measurement, set: [\"zigbee.0.9035eafffe2a7ad9.local_temperature\", \"zigbee.0.2c1165fffe52fc24.local_temperature\", \"zigbee.0.a4c138d0a5ca4495.local_temperature\", \"zigbee.0.a4c1387b40e90364.local_temperature\", \"zigbee.0.f044d3fffe4dff46.local_temperature\"]))\n  |> map(fn: (r) => ({r with\n        h: date.hour(t: r._time, location: loc),\n        Tag: strings.substring(v: string(v: date.add(d: 12h, to: date.truncate(t: r._time, unit: 1d, location: loc))), start: 0, end: 10)}))\n  |> keep(columns: [\"_time\", \"_value\", \"_measurement\", \"h\", \"Tag\"])\n\nstart = base\n  |> filter(fn: (r) => r.h == 6)\n  |> group(columns: [\"_measurement\", \"Tag\"])\n  |> last()\n  |> set(key: \"phase\", value: \"start\")\n\ntief = base\n  |> filter(fn: (r) => r.h >= 7 and r.h < 14)\n  |> group(columns: [\"_measurement\", \"Tag\"])\n  |> min()\n  |> set(key: \"phase\", value: \"tief\")\n\nunion(tables: [start, tief])\n  |> keep(columns: [\"_measurement\", \"Tag\", \"phase\", \"_value\"])\n  |> group()\n  |> pivot(rowKey: [\"_measurement\", \"Tag\"], columnKey: [\"phase\"], valueColumn: \"_value\")\n  |> filter(fn: (r) => exists r.start and exists r.tief)\n  |> map(fn: (r) => ({\n        Tag: r.Tag,\n        Raum: if r._measurement == \"zigbee.0.9035eafffe2a7ad9.local_temperature\" then \"FBH OG 7ad9\"\n    else if r._measurement == \"zigbee.0.2c1165fffe52fc24.local_temperature\" then \"FBH OG fc24\"\n    else if r._measurement == \"zigbee.0.a4c138d0a5ca4495.local_temperature\" then \"Treppenhaus OG\"\n    else if r._measurement == \"zigbee.0.a4c1387b40e90364.local_temperature\" then \"Gang/Schlafzimmer OG\"\n    else if r._measurement == \"zigbee.0.f044d3fffe4dff46.local_temperature\" then \"Bad OG (TRV)\"\n    else r._measurement,\n        Start: r.start,\n        Tief: r.tief,\n        Abfall: r.start - r.tief}))\n  |> sort(columns: [\"Tag\", \"Raum\"], desc: true)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 1
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Abfall"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Abfall K"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 0.5
+                    },
+                    {
+                      "color": "red",
+                      "value": 1.5
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Start"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "06 Uhr °C (Heizende)"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tief"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Tiefstwert 07–14 Uhr °C"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tag"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Tag"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "displayName": "Tag",
+            "desc": true
+          }
+        ]
+      }
+    }
+  ],
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  }
+}
