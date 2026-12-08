@@ -238,5 +238,13 @@ Bescheid 2024 gelesen:
     bis 30.06. → jede Position steht deshalb doppelt (je Zähler/Zeitraum).
   - 01.01.–30.06.2024: 65 m³ in 182 Tagen ≈ 357 L/Tag (Winterhalbjahr, ohne Pool).
   - Summe netto 298,09 € (Grundgebühr: 40 € × 43/366 + 40 € × 139/366, Schaltjahr).
+Hintergrund (Gemeinderat mündlich zu Stefan, 08.12.2026): Wasser-Erhöhung kommt v. a. vom Bau
+  der neuen Leitung (Kosten wirken teils erst mit ~2 Jahren Verzug); soll in naher Zukunft
+  nicht nochmal passieren. Einordnung: passt zum Artikel (Unterdeckung Wasser 2022–2026
+  134.900 € + Rohrleitungsbau). Investitionen laufen über Abschreibung/kalk. Zinsen über
+  Jahrzehnte → bleiben im Preis, aber kein neuer Sprung. Nachholung der Unterdeckung endet
+  2030 → danach eher stabil/leicht fallend. Abwasser (+20 % S, Regen ×2) ist eine eigene
+  Einrichtung, hat mit der Wasserleitung nichts zu tun (dort Betriebs-/Unterhaltskosten).
+  Stefan bleibt bei Brunnenwasser + Eisenentferner für den Pool, kein Gartenwasserzähler.
 IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmelden (geeicht)
   → spart Kanal S+R = 3,73 €/m³ ab 2027 (Satzung prüfen, ggf. Bagatellgrenze/Zählergebühr).
