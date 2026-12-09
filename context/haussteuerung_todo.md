@@ -208,6 +208,10 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
       gegen Kondensat). Wenn hk/fbh_ruecklauf == holz_ruecklauf → es ist der Kessel-Rücklauf.
       Dann EINMAL sauber als „Holzkessel Rücklauf (Rücklaufanhebung)“ führen + loggen — sinnvoll
       zur Kontrolle, ob die Anhebung greift (Holzbetrieb: RL sollte über ~55–60 °C liegen).
+      Vorgabe Monteur (Einbau): Spreizung Holzkessel Vorlauf/Kessel ↔ Rücklauf max. 10 K.
+      → Kesseltemperatur/-vorlauf Holz fehlt bisher in eta.js (nur holz_ruecklauf) — URI per
+        eta_uri_scan.js unter /272/10921 suchen, dann loggen + im Holzbetrieb prüfen:
+        Spreizung > 10 K → Telegram-Hinweis (+ im Morgenbriefing/ /status anzeigen).
 - [ ] IDEE TH01 IN JEDEM RAUM (Stefan 09.12.2026): echte Raumtemp mit 0,1 K statt 0,5-K-Wand-
       thermostat. Regelung robust über local_temperature_calibration am Thermostat (Offset
       = TH01 − Thermostat, nur bei Abweichung ≥ 0,5 K nachführen) → Thermostat regelt weiter
