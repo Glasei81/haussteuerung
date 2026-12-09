@@ -142,7 +142,11 @@ RAEUME.forEach(function (R) {
 
     // Start: heizt-Status setzen; laufendes Ereignis nach Neustart weiterführen
     var rs = getState(STATUS);
-    if (rs && rs.val !== null) setState('javascript.0.' + P + 'heizt', istHeat(rs.val) ? 1 : 0, true);
+    if (rs && rs.val !== null) {
+        setState('javascript.0.' + P + 'heizt', istHeat(rs.val) ? 1 : 0, true);
+        bekannteWerte[R.raum + ':' + String(rs.val)] = true;
+        log('FBH-Nachlauf ' + R.name + ': ' + R.status + ' = "' + rs.val + '" → ' + (istHeat(rs.val) ? 'heizt' : 'aus'));
+    }
     else log('FBH-Nachlauf ' + R.name + ': ' + R.status + ' nicht lesbar', 'warn');
 });
 
