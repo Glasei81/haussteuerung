@@ -245,3 +245,11 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
 - deploy_listener: morgenbriefing.js in SCRIPTS_MAP → muss EINMALIG in ioBroker Admin
   nachgetragen werden (deploy_listener deployt sich nicht selbst).
 - Erkenntnis: /deploy macht den git pull selbst — manueller Pull auf hauspi entfällt.
+
+## 09.12.2026 — FBH OG: Grafana + Zustand als Zahl
+- Grafana: dashboard_fbh_og.json (Detail) + dashboard_fbh_og_handy.json (Kacheln) —
+  Raumtemp Bad/Wohnzimmer OG (FBH-Thermostate), Abfall in der Absenkung je Tag, Gang/TRV nur Info.
+- Erkenntnis: FBH „Absenken“ = Pumpe aus → Vorlauffühler kein Indikator. Daher:
+- eta.js: eta.fbh.zustand_num + eta.hk.zustand_num (1 Heizen / 0 Absenken / 2 sonst),
+  unbekannte Zustandstexte werden einmalig geloggt. influxdb_setup.js loggt beide.
+- Grafana: Zustands-Balken „FBH-Pumpe: Heizen / Absenken“ in beiden Dashboards.

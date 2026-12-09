@@ -56,6 +56,8 @@ var DATENPUNKTE = [
     { id: 'javascript.0.eta.hk.ruecklauf',          opt: OPT_NORMAL  },
     { id: 'javascript.0.eta.fbh.vorlauf',           opt: OPT_NORMAL  },  // Fußbodenheizung OG
     { id: 'javascript.0.eta.fbh.ruecklauf',         opt: OPT_NORMAL  },
+    { id: 'javascript.0.eta.hk.zustand_num',        opt: OPT_NORMAL  },  // 1 Heizen / 0 Absenken / 2 sonst (aus eta.js)
+    { id: 'javascript.0.eta.fbh.zustand_num',       opt: OPT_NORMAL  },  // FBH: 0 = Absenken = Pumpe aus
 
     // Pellets — Leistung live + täglicher Ertrag
     // → Brennerstunden, Effizienz-Trend

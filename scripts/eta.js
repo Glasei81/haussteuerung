@@ -95,6 +95,20 @@ createState('eta.puffer.oben', 0, {
     role: 'value.temperature', read: true, write: false
 });
 
+// Heizkreis-Zustand als Zahl (für InfluxDB/Grafana-Balken): 1 = Heizen, 0 = Absenken,
+// 2 = sonstiger Zustand (Aus, Bereit, Sommer …). Bei FBH ist "Absenken" = Pumpe aus.
+var ZUSTAND_NUM = { 'eta.fbh.zustand': 'eta.fbh.zustand_num', 'eta.hk.zustand': 'eta.hk.zustand_num' };
+createState('eta.fbh.zustand_num', 2, { name: 'FBH Zustand (1 Heizen / 0 Absenken / 2 sonst)', type: 'number', role: 'value', read: true, write: false });
+createState('eta.hk.zustand_num',  2, { name: 'HK Zustand (1 Heizen / 0 Absenken / 2 sonst)',  type: 'number', role: 'value', read: true, write: false });
+var zustandGemeldet = {};
+
+function zustandAlsZahl(text) {
+    var t = String(text).toLowerCase();
+    if (t.indexOf('absenk') >= 0) return 0;
+    if (t.indexOf('heiz') >= 0)   return 1;
+    return 2;
+}
+
 function etaLesen(uri, statePath, isString) {
     var options = { host: ETA_IP, port: ETA_PORT, path: '/user/var' + uri, method: 'GET' };
     var req = http.request(options, function(res) {
@@ -105,6 +119,15 @@ function etaLesen(uri, statePath, isString) {
             if (!match) return;
             if (isString) {
                 setState('javascript.0.' + statePath, {val: match[1], ack: true});
+                if (ZUSTAND_NUM[statePath]) {
+                    var num = zustandAlsZahl(match[1]);
+                    setState('javascript.0.' + ZUSTAND_NUM[statePath], {val: num, ack: true});
+                    // Unbekannte Texte einmalig loggen → Zuordnung bei Bedarf nachschärfen
+                    if (num === 2 && !zustandGemeldet[statePath + match[1]]) {
+                        zustandGemeldet[statePath + match[1]] = true;
+                        log('ETA ' + statePath + ': Zustand "' + match[1] + '" → 2 (sonstiger)');
+                    }
+                }
             } else {
                 var val = parseFloat(match[1].replace(',', '.'));
                 if (!isNaN(val)) {
