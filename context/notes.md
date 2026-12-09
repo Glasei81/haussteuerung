@@ -282,3 +282,5 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
   wegen Heizgrenze (nicht weil Absenken an sich = Pumpe aus). Bei Frost läuft die Pumpe in der
   Absenkung vermutlich mit reduziertem Vorlauf. eta.*.zustand_num: 0 Aus/Pumpe steht, 1 Heizen,
   2 Absenken mit Pumpe, 3 sonst (seit 09.12.2026, unbekannte Texte → ioBroker-Log).
+- 09.12.2026 morgens: Bad OG nach Duschen gelüftet (Fenster stark beschlagen) → Temperaturabfall
+  Bad an diesem Morgen NICHT repräsentativ für die Absenkung (Ausreißer bei der Auswertung).
