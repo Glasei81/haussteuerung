@@ -233,6 +233,20 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
       Vorher prüfen: Durchflussmesser am Verteiler – ist der Bad-Kreis evtl. gedrosselt
       (hydr. Abgleich)? Dann erst Durchfluss Bad öffnen, das kostet nichts.
       Vorgehen: in kleinen Schritten, je 2–3 Tage im FBH-Dashboard beobachten.
+      ENTSCHEIDUNG Stefan 09.12.: Vorlauf NICHT senken (geht nicht), eher höher – dafür das
+      Nachheizen des Estrichs einrechnen → selbstlernende Nachlauf-Kompensation je Raum:
+      - Ereignis = Thermostat schaltet heat→idle (Stellantrieb zu). Merken: T_aus (TH01,
+        sonst Thermostat), dann Tmax in den nächsten ~3 h → Nachlauf = Tmax − T_aus.
+      - Je Raum gleitender Mittelwert der letzten ~7 Ereignisse (+ Außentemp./Vorlauf mitloggen,
+        Sonne/Lüften als Ausreißer verwerfen: Sprung > 1 K, Abfall statt Anstieg).
+      - Soll am Thermostat = Zieltemp − Nachlauf, auf 0,5 K gerundet (Gerät kann nur 0,5),
+        max. −1,0 K, höchstens 1 Änderung/Tag. Fällt ioBroker aus, bleibt der letzte Soll
+        stehen → Raum höchstens etwas kühler, nie überhitzt.
+      - Grafana: Nachlauf je Ereignis + aktueller Abzug je Raum.
+      - Erst NUR loggen (2–3 Wochen), dann Abzug scharf schalten.
+      VORAUSSETZUNG klären: liefert BHT-002 einen Heiz-Status (running_state / heat/idle /
+      Relais)? Und gibt es deadzone/Hysterese-Einstellung? → Objektbaum eines BHT-002 ansehen.
+      Neue Thermostate (3 Stk.) ggf. anders – am 1. Gerät klären.
 - [ ] GRAFANA-KONSISTENZCHECK in einer Chrome-Session mit Claude (Claude in Chrome, am PC
       im Heimnetz/Tailscale, Grafana http://192.168.178.130:3001). Alle Dashboards durchgehen:
       - Liste aller Dashboards in Grafana vs. Repo-Ordner grafana/ (fehlende exportieren →
