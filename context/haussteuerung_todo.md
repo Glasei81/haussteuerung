@@ -224,6 +224,15 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
       Beim Anlernen: je Gerät IEEE-ID + Raum + Typ notieren → notes.md „Raumfühler“.
       Dann: Mapping-Tabelle Raum → {th01, thermostat} in EINEM Script (Calibration-Nachführung),
       Morgenbriefing/Grafana auf TH01-Werte je Raum umstellen.
+- [ ] IDEE FBH: VORLAUF HOCH + RÄUME BEGRENZEN (Stefan 09.12.): FBH-Thermostate mit Zeitplan/
+      Zieltemp je Raum (Bad z. B. 23 °C, Rest 21 °C), Vorlauf (Heizkurve) um 2–3 K anheben →
+      Bad wird wärmer, andere Räume schließen ihre Stellantriebe. Grundsätzlich richtig.
+      Zu beachten: Überschwingen (Estrich speichert nach dem Zumachen weiter, höherer Vorlauf =
+      größere Schwankung, 0,5-K-Fühler), Puffer muss höher temperiert sein → weniger nutzbare
+      Pufferkapazität/mehr Kesselstarts, Oberfläche max. ~29 °C Wohnräume / 33 °C Bad (EN 1264).
+      Vorher prüfen: Durchflussmesser am Verteiler – ist der Bad-Kreis evtl. gedrosselt
+      (hydr. Abgleich)? Dann erst Durchfluss Bad öffnen, das kostet nichts.
+      Vorgehen: in kleinen Schritten, je 2–3 Tage im FBH-Dashboard beobachten.
 - [ ] GRAFANA-KONSISTENZCHECK in einer Chrome-Session mit Claude (Claude in Chrome, am PC
       im Heimnetz/Tailscale, Grafana http://192.168.178.130:3001). Alle Dashboards durchgehen:
       - Liste aller Dashboards in Grafana vs. Repo-Ordner grafana/ (fehlende exportieren →
