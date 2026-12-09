@@ -36,7 +36,8 @@ var SCRIPTS_MAP = {
     'klima_treppe.js':                 'script.js.klima_treppe',
     'trv_heizkoerper.js':              'script.js.trv_heizkoerper',
     'wasser_zaehler.js':               'script.js.wasser_zaehler',
-    'morgenbriefing.js':               'script.js.morgenbriefing'
+    'morgenbriefing.js':               'script.js.morgenbriefing',
+    'fbh_nachlauf.js':                 'script.js.fbh_nachlauf'
     // deploy_listener.js NICHT hier eintragen — kann sich nicht selbst deployen
 };
 

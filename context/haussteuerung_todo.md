@@ -244,9 +244,15 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
         stehen → Raum höchstens etwas kühler, nie überhitzt.
       - Grafana: Nachlauf je Ereignis + aktueller Abzug je Raum.
       - Erst NUR loggen (2–3 Wochen), dann Abzug scharf schalten.
-      VORAUSSETZUNG klären: liefert BHT-002 einen Heiz-Status (running_state / heat/idle /
-      Relais)? Und gibt es deadzone/Hysterese-Einstellung? → Objektbaum eines BHT-002 ansehen.
-      Neue Thermostate (3 Stk.) ggf. anders – am 1. Gerät klären.
+      GEKLÄRT 09.12. (Objektbaum Wohnzimmer-BHT-002): running_state, current_heating_setpoint,
+      deadzone_temperature, local_temperature_calibration, sensor, program, preset, system_mode
+      vorhanden. → PHASE 1 LÄUFT: scripts/fbh_nachlauf.js (nur Messung, kein Eingriff).
+      - [ ] SCRIPTS_MAP im ioBroker Admin um fbh_nachlauf.js ergänzen, /deploy, Log prüfen:
+            "running_state = ..." (welcher Text bei heat/idle?)
+      - [ ] deadzone_temperature beider BHT-002 ablesen (= Schalt-Hysterese) → notes.md
+      - [ ] sensor-Einstellung ablesen (IN/AL/OU: Raum-/Boden-/beide Fühler?) → notes.md
+      - [ ] nach 2–3 Wochen: ereignisse_json auswerten, Grafana-Panel Nachlauf je Raum
+      - [ ] PHASE 2: Soll = Ziel − abzug_vorschlag setzen (1×/Tag), erst Bad
 - [ ] GRAFANA-KONSISTENZCHECK in einer Chrome-Session mit Claude (Claude in Chrome, am PC
       im Heimnetz/Tailscale, Grafana http://192.168.178.130:3001). Alle Dashboards durchgehen:
       - Liste aller Dashboards in Grafana vs. Repo-Ordner grafana/ (fehlende exportieren →

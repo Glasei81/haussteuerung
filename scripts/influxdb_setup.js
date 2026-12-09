@@ -232,6 +232,15 @@ var DATENPUNKTE = [
     // Thermostate (BHT-002) — local_temperature = gemessene Raumtemperatur
     { id: 'zigbee.0.9035eafffe2a7ad9.local_temperature', opt: OPT_NORMAL },
     { id: 'zigbee.0.2c1165fffe52fc24.local_temperature', opt: OPT_NORMAL },
+    { id: 'zigbee.0.9035eafffe2a7ad9.current_heating_setpoint', opt: OPT_COUNTER },  // Bad OG FBH Soll
+    { id: 'zigbee.0.2c1165fffe52fc24.current_heating_setpoint', opt: OPT_COUNTER },  // Wohnzimmer OG FBH Soll
+    // FBH-Nachlauf (fbh_nachlauf.js) — Stellantrieb auf/zu + gelernter Nachlauf je Raum
+    { id: 'javascript.0.fbh.bad_og.heizt',                    opt: OPT_COUNTER },
+    { id: 'javascript.0.fbh.wohnzimmer_og.heizt',             opt: OPT_COUNTER },
+    { id: 'javascript.0.fbh.bad_og.nachlauf_letzter',         opt: OPT_COUNTER },
+    { id: 'javascript.0.fbh.wohnzimmer_og.nachlauf_letzter',  opt: OPT_COUNTER },
+    { id: 'javascript.0.fbh.bad_og.nachlauf_mittel',          opt: OPT_COUNTER },
+    { id: 'javascript.0.fbh.wohnzimmer_og.nachlauf_mittel',   opt: OPT_COUNTER },
 
     // Thermostate (ZHT-002) — Gang/Treppenhaus + Gang/Schlafzimmer (neu)
     { id: 'zigbee.0.a4c1387b40e90364.local_temperature', opt: OPT_NORMAL },

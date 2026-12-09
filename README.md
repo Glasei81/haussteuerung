@@ -33,6 +33,7 @@ Alle ioBroker-Scripts. Werden via `/deploy` Telegram-Befehl auf hauspi eingespie
 | zirkulation_monitor.js | Zirkulationspumpe Überwachung |
 | wasser_zaehler.js | Wasserzähler /zaehler /verbrauch inkl. Kosten OG/EG |
 | morgenbriefing.js | Morgenbriefing täglich 06:30 per Telegram, /briefing |
+| fbh_nachlauf.js | FBH OG: misst je Raum das Nachheizen des Estrichs nach dem Abschalten (Phase 1, nur Messung) |
 | eta_uri_scan.js | ETA URI Diagnose (nur bei Bedarf ausführen) |
 
 ### docs/
