@@ -199,6 +199,17 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
 ---
 
 ## Kurzfristig (naechste Session am PC)
+- [ ] GRAFANA-KONSISTENZCHECK in einer Chrome-Session mit Claude (Claude in Chrome, am PC
+      im Heimnetz/Tailscale, Grafana http://192.168.178.130:3001). Alle Dashboards durchgehen:
+      - Liste aller Dashboards in Grafana vs. Repo-Ordner grafana/ (fehlende exportieren →
+        Repo = Quelle der Wahrheit; doppelte/veraltete löschen)
+      - Datenquelle einheitlich (InfluxDB uid ffmnuysecgu0wd, Bucket wetter), keine kaputten
+        Queries / „No data“-Panels
+      - Namen/Beschriftungen einheitlich zu ioBroker-Klarnamen (Räume, Sensoren), Einheiten,
+        Farben (z. B. Vorlauf rot, Rücklauf blau, Außen grau gestrichelt), Zeitzone
+      - Handy-Tauglichkeit: welche Dashboards brauchen eine Kachel-Version
+      - Prüfen: Zustands-Balken FBH (eta.fbh.zustand_num) liefert Daten (Deploy 09.12.,
+        am 09.12. vormittags noch leer) — sonst Objekt/History in ioBroker checken
 - [x] Grafana Panel Wind + Windböe kombiniert ergänzt ✓
 - [x] Tailscale auf hauspi einrichten ✓ (07.06.2026)
       ioBroker erreichbar als http://hauspi:8081 von überall
