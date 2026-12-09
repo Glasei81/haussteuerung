@@ -268,4 +268,6 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
 - NUR INFO: Bad-OG-TRV (0xf044d3fffe4dff46) misst am Heizkörper → zu hoch.
 - TH01 0xa4c1388f0b92eb71 hängt jetzt dauerhaft im BAD (nicht mehr Schlafzimmer).
   ACHTUNG: klima_logik.js nutzt ihn noch als Schlafzimmer-Temperatur (ZIGBEE_SCHLAFEN)!
+  → Entscheidung Stefan 09.12.2026: so lassen, Midea-Adapter funktioniert eh nicht
+    (Klima kann nicht schalten). Vor Reaktivierung Klima: Schlafzimmer-Fühler klären!
 - Grafana: dashboard_fbh_og.json (Detail) + dashboard_fbh_og_handy.json (Kacheln für Handy).
