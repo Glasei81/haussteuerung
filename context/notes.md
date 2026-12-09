@@ -255,6 +255,10 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
   bessere Wärmeübergabe. Materialwerte (λ, Wärmekapazität) ähnlich wie Zement.
   → Aufheizzeit nach Absenkung grob 1–2 h statt 2–4 h (Schätzung, mit Grafana prüfen).
 - ETA-Zeitautomatik FBH (Screenshot 08.12.): Heizen ~01:30–06:45 + ~13:30–22:30, sonst Absenken.
+  BESTÄTIGT 09.12. (ETA-App, Mittwoch): Heizzeit 2 = 01:30–06:45, Heizzeit 1 = 13:30–22:30
+  (gilt für die 2 Tage, an denen die Familie erst 14:00 heimkommt). Do–So: tagsüber KEINE
+  Absenkung (Vorlauf bleibt an). Stefan lässt die Zeiten vorerst so und entscheidet nach Daten.
+  → Natürlicher Vergleich in Grafana: Tage mit vs. ohne Absenkung tagsüber.
   Familie an diesen Tagen erst 14:00 daheim → Vorschlag Heizbeginn ~12:00 (statt 13:30),
   Feinjustage über grafana/dashboard_fbh_og.json (Abfall je Tag + Aufheizdauer).
 
