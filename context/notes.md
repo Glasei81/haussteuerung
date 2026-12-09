@@ -257,3 +257,15 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
 - ETA-Zeitautomatik FBH (Screenshot 08.12.): Heizen ~01:30–06:45 + ~13:30–22:30, sonst Absenken.
   Familie an diesen Tagen erst 14:00 daheim → Vorschlag Heizbeginn ~12:00 (statt 13:30),
   Feinjustage über grafana/dashboard_fbh_og.json (Abfall je Tag + Aufheizdauer).
+
+## Raumfühler OG — was zählt (09.12.2026, Stefan)
+- MASSGEBLICH: FBH-Thermostate (BHT-002) — Bad OG = 0x9035eafffe2a7ad9 (aktuell ~21,5 °C),
+  Wohnzimmer OG = 0x2c1165fffe52fc24. (Zuordnung aus Werten abgeleitet, Stefan bestätigt Bad-Wert.)
+  Messen in 0,5-K-Schritten, melden nur bei Änderung.
+- NUR INFO: Gang-Thermostate (ZHT-002 0xa4c138d0a5ca4495 Treppenhaus, 0xa4c1387b40e90364 Gang/
+  Schlafzimmer) immer 24–26 °C: Verteiler + Versorgungsleitungen aller Räume laufen dort vorbei,
+  Gang hat kaum Außenwand → kein Regel-/Komfortproblem.
+- NUR INFO: Bad-OG-TRV (0xf044d3fffe4dff46) misst am Heizkörper → zu hoch.
+- TH01 0xa4c1388f0b92eb71 hängt jetzt dauerhaft im BAD (nicht mehr Schlafzimmer).
+  ACHTUNG: klima_logik.js nutzt ihn noch als Schlafzimmer-Temperatur (ZIGBEE_SCHLAFEN)!
+- Grafana: dashboard_fbh_og.json (Detail) + dashboard_fbh_og_handy.json (Kacheln für Handy).

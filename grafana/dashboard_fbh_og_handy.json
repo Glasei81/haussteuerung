@@ -1,0 +1,515 @@
+{
+  "title": "FBH OG – Handy",
+  "uid": "fbh-og-handy",
+  "tags": [
+    "heizung",
+    "fbh",
+    "handy"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "5m",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Bad OG",
+      "description": "",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.9035eafffe2a7ad9.local_temperature\" and r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: last, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Bad OG (FBH)\"})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 20
+              },
+              {
+                "color": "orange",
+                "value": 23.5
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Wohnzimmer OG",
+      "description": "",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.2c1165fffe52fc24.local_temperature\" and r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: last, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Wohnzimmer OG (FBH)\"})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 20
+              },
+              {
+                "color": "orange",
+                "value": 23.5
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Abfall heute Bad",
+      "description": "Letzter Wert vor 07 Uhr → Tiefstwert 07–14 Uhr (K).",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "import \"date\"\nimport \"timezone\"\nimport \"strings\"\nloc = timezone.location(name: \"Europe/Berlin\")\n\nbase = from(bucket: \"wetter\")\n  |> range(start: date.truncate(t: now(), unit: 1d, location: loc), stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._field == \"value\" and contains(value: r._measurement, set: [\"zigbee.0.9035eafffe2a7ad9.local_temperature\"]))\n  |> map(fn: (r) => ({r with\n        h: date.hour(t: r._time, location: loc),\n        Tag: strings.substring(v: string(v: date.add(d: 12h, to: date.truncate(t: r._time, unit: 1d, location: loc))), start: 0, end: 10)}))\n  |> keep(columns: [\"_time\", \"_value\", \"_measurement\", \"h\", \"Tag\"])\n\nstart = base\n  |> filter(fn: (r) => r.h < 7)\n  |> group(columns: [\"_measurement\", \"Tag\"])\n  |> last()\n  |> set(key: \"phase\", value: \"start\")\n\ntief = base\n  |> filter(fn: (r) => r.h >= 7 and r.h < 14)\n  |> group(columns: [\"_measurement\", \"Tag\"])\n  |> min()\n  |> set(key: \"phase\", value: \"tief\")\n\nunion(tables: [start, tief])\n  |> keep(columns: [\"_measurement\", \"Tag\", \"phase\", \"_value\"])\n  |> group()\n  |> pivot(rowKey: [\"_measurement\", \"Tag\"], columnKey: [\"phase\"], valueColumn: \"_value\")\n  |> filter(fn: (r) => exists r.start)\n  |> map(fn: (r) => ({\n        Tag: r.Tag,\n        Raum: if r._measurement == \"zigbee.0.9035eafffe2a7ad9.local_temperature\" then \"Bad OG (FBH)\"\n\n    else r._measurement,\n        Start: r.start,\n        Tief: if exists r.tief and r.tief < r.start then r.tief else r.start,\n        Abfall: if exists r.tief and r.tief < r.start then r.start - r.tief else 0.0}))\n  |> sort(columns: [\"Tag\", \"Raum\"], desc: true)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: K",
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 0.5
+              },
+              {
+                "color": "red",
+                "value": 1.5
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^Abfall$/",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Abfall heute Wohnz.",
+      "description": "Letzter Wert vor 07 Uhr → Tiefstwert 07–14 Uhr (K).",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "import \"date\"\nimport \"timezone\"\nimport \"strings\"\nloc = timezone.location(name: \"Europe/Berlin\")\n\nbase = from(bucket: \"wetter\")\n  |> range(start: date.truncate(t: now(), unit: 1d, location: loc), stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._field == \"value\" and contains(value: r._measurement, set: [\"zigbee.0.2c1165fffe52fc24.local_temperature\"]))\n  |> map(fn: (r) => ({r with\n        h: date.hour(t: r._time, location: loc),\n        Tag: strings.substring(v: string(v: date.add(d: 12h, to: date.truncate(t: r._time, unit: 1d, location: loc))), start: 0, end: 10)}))\n  |> keep(columns: [\"_time\", \"_value\", \"_measurement\", \"h\", \"Tag\"])\n\nstart = base\n  |> filter(fn: (r) => r.h < 7)\n  |> group(columns: [\"_measurement\", \"Tag\"])\n  |> last()\n  |> set(key: \"phase\", value: \"start\")\n\ntief = base\n  |> filter(fn: (r) => r.h >= 7 and r.h < 14)\n  |> group(columns: [\"_measurement\", \"Tag\"])\n  |> min()\n  |> set(key: \"phase\", value: \"tief\")\n\nunion(tables: [start, tief])\n  |> keep(columns: [\"_measurement\", \"Tag\", \"phase\", \"_value\"])\n  |> group()\n  |> pivot(rowKey: [\"_measurement\", \"Tag\"], columnKey: [\"phase\"], valueColumn: \"_value\")\n  |> filter(fn: (r) => exists r.start)\n  |> map(fn: (r) => ({\n        Tag: r.Tag,\n        Raum: if r._measurement == \"zigbee.0.2c1165fffe52fc24.local_temperature\" then \"Wohnzimmer OG (FBH)\"\n\n    else r._measurement,\n        Start: r.start,\n        Tief: if exists r.tief and r.tief < r.start then r.tief else r.start,\n        Abfall: if exists r.tief and r.tief < r.start then r.start - r.tief else 0.0}))\n  |> sort(columns: [\"Tag\", \"Raum\"], desc: true)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: K",
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 0.5
+              },
+              {
+                "color": "red",
+                "value": 1.5
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^Abfall$/",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "FBH Vorlauf",
+      "description": "",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.eta.fbh.vorlauf\" and r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: last, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"FBH Vorlauf\"})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "red"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Außen",
+      "description": "",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.wetter.aktuell.temperatur_korrigiert\" and r._field == \"value\")\n  |> aggregateWindow(every: 15m, fn: last, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Außen\"})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#A0A0A0"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Bad + Wohnzimmer OG · Vorlauf (24 h)",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 24,
+        "h": 11
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.9035eafffe2a7ad9.local_temperature\" and r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Bad OG (FBH)\"})"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.2c1165fffe52fc24.local_temperature\" and r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Wohnzimmer OG (FBH)\"})"
+        },
+        {
+          "refId": "V",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.eta.fbh.vorlauf\" and r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"FBH Vorlauf\"})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "decimals": 1,
+          "custom": {
+            "lineWidth": 2,
+            "spanNulls": 3600000,
+            "showPoints": "never",
+            "axisLabel": ""
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Bad OG (FBH)"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Wohnzimmer OG (FBH)"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "yellow"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "FBH Vorlauf"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    }
+  ],
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  }
+}
