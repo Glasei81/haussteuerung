@@ -247,7 +247,8 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
       GEKLÄRT 09.12. (Objektbaum Wohnzimmer-BHT-002): running_state, current_heating_setpoint,
       deadzone_temperature, local_temperature_calibration, sensor, program, preset, system_mode
       vorhanden. → PHASE 1 LÄUFT: scripts/fbh_nachlauf.js (nur Messung, kein Eingriff).
-      - [ ] SCRIPTS_MAP im ioBroker Admin um fbh_nachlauf.js ergänzen, /deploy, Log prüfen:
+      - [x] SCRIPTS_MAP im Admin ergänzt (fbh_nachlauf + morgenbriefing, fehlte bis dahin!), /deploy ok 09.12.
+      - [ ] Log prüfen:
             "running_state = ..." (welcher Text bei heat/idle?)
       - [ ] deadzone_temperature beider BHT-002 ablesen (= Schalt-Hysterese) → notes.md
       - [ ] sensor-Einstellung ablesen (IN/AL/OU: Raum-/Boden-/beide Fühler?) → notes.md
