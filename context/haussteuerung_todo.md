@@ -208,8 +208,12 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
       - Namen/Beschriftungen einheitlich zu ioBroker-Klarnamen (Räume, Sensoren), Einheiten,
         Farben (z. B. Vorlauf rot, Rücklauf blau, Außen grau gestrichelt), Zeitzone
       - Handy-Tauglichkeit: welche Dashboards brauchen eine Kachel-Version
-      - Prüfen: Zustands-Balken FBH (eta.fbh.zustand_num) liefert Daten (Deploy 09.12.,
-        am 09.12. vormittags noch leer) — sonst Objekt/History in ioBroker checken
+      - Zustands-Balken FBH (eta.fbh.zustand_num): läuft seit 09.12. 09:25 (blau = Aus).
+        Beschriftung zeigt „< 1 / 1+ …“ statt Namen → Repo-Version (Titel mit Farberklärung,
+        Legende aus) importieren; prüfen, warum Value-/Range-Mappings nicht greifen
+      - NEU in dashboard_fbh_og.json: Bad-Luftfeuchte (TH01 zigbee.0.a4c1388f0b92eb71.humidity,
+        wird schon geloggt) als dünne Linie → Duschen/Lüften als Ausreißer erkennbar
+      - Updates/Importe gesammelt am Rechner machen (am Handy zu umständlich)
 - [x] Grafana Panel Wind + Windböe kombiniert ergänzt ✓
 - [x] Tailscale auf hauspi einrichten ✓ (07.06.2026)
       ioBroker erreichbar als http://hauspi:8081 von überall
