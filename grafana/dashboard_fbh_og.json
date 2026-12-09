@@ -19,7 +19,7 @@
       "id": 1,
       "type": "timeseries",
       "title": "FBH OG – Raumtemperatur vs. Vorlauf",
-      "description": "Grün/Gelb = maßgebliche FBH-Raumfühler (Bad, Wohnzimmer). Grau gepunktet = nur zur Info: Gang-Fühler sitzen am Verteiler/Versorgungsleitungen (immer warm), Bad-TRV misst am Heizkörper.\nRechte Achse: FBH Vor-/Rücklauf (ETA) + Außentemperatur. Absenkphasen = fallender Vorlauf.",
+      "description": "Grün/Gelb = maßgebliche FBH-Raumfühler (Bad, Wohnzimmer). Grau gepunktet = nur zur Info: Gang-Fühler sitzen am Verteiler/Versorgungsleitungen (immer warm), Bad-TRV misst am Heizkörper.\nRechte Achse: FBH Vor-/Rücklauf (ETA) + Außentemperatur. ACHTUNG: In 'Absenken' steht die FBH-Pumpe → Vorlauffühler misst stehendes Wasser, sinkt nur langsam. Vorlauf zeigt die Absenkphasen also NICHT zuverlässig.",
       "datasource": {
         "type": "influxdb",
         "uid": "ffmnuysecgu0wd"

@@ -271,3 +271,6 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
   → Entscheidung Stefan 09.12.2026: so lassen, Midea-Adapter funktioniert eh nicht
     (Klima kann nicht schalten). Vor Reaktivierung Klima: Schlafzimmer-Fühler klären!
 - Grafana: dashboard_fbh_og.json (Detail) + dashboard_fbh_og_handy.json (Kacheln für Handy).
+- FBH „Absenken“ = Umwälzpumpe AUS (Stefan 09.12.2026) → keine Wärmeabgabe; eta.fbh.vorlauf misst
+  dann stehendes Wasser und sinkt nur langsam → Vorlauf taugt NICHT als Indikator für Absenkphasen.
+  Erste Daten: Räume fallen in ~7 h ohne Wärmezufuhr nur 0–0,5 K (Estrich-Speicher + Verteiler-Abwärme).
