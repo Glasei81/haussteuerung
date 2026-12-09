@@ -8,7 +8,7 @@
 //
 // PHASE 1 = NUR MESSEN. Es wird NICHTS am Thermostat verstellt.
 //
-// Ereignis: running_state heat → idle
+// Ereignis: Status heizt → aus (BHT-002 running_state, ZHT-002 valve_state)
 //   T_aus  = Raumtemp im Moment des Abschaltens (Referenzfühler)
 //   Tmax   = höchster Wert danach, bis wieder heat oder max. 3 h
 //   Nachlauf = Tmax − T_aus
@@ -23,8 +23,12 @@
 // ============================================
 
 var RAEUME = [
-    { raum: 'bad_og',        name: 'Bad OG',        thermo: 'zigbee.0.9035eafffe2a7ad9', ref: 'zigbee.0.a4c1388f0b92eb71.temperature' }, // BHT-002 + TH01
-    { raum: 'wohnzimmer_og', name: 'Wohnzimmer OG', thermo: 'zigbee.0.2c1165fffe52fc24', ref: null }  // BHT-002, noch kein TH01 → local_temperature
+    // status: Datenpunkt für "heizt" — BHT-002 = running_state, ZHT-002 = valve_state
+    { raum: 'bad_og',        name: 'Bad OG',        thermo: 'zigbee.0.9035eafffe2a7ad9', status: 'running_state', ref: 'zigbee.0.a4c1388f0b92eb71.temperature' }, // BHT-002 + TH01
+    { raum: 'wohnzimmer_og', name: 'Wohnzimmer OG', thermo: 'zigbee.0.2c1165fffe52fc24', status: 'running_state', ref: null }, // BHT-002, noch kein TH01 → local_temperature
+    // Gang-Thermostate (ZHT-002): nur Info — wie oft öffnen die Gang-Kreise? (Gang ist eh warm durch Verteiler)
+    { raum: 'gang_treppe_og',   name: 'Gang Treppenhaus OG',   thermo: 'zigbee.0.a4c138d0a5ca4495', status: 'valve_state', ref: null },
+    { raum: 'gang_schlafzi_og', name: 'Gang Schlafzimmer OG',  thermo: 'zigbee.0.a4c1387b40e90364', status: 'valve_state', ref: null }
 ];
 
 var AUSSEN   = 'javascript.0.wetter.aktuell.temperatur_korrigiert';
@@ -42,7 +46,7 @@ function r1(x) { return Math.round(x * 10) / 10; }
 function istHeat(v) {
     if (v === true || v === 1) return true;
     var t = String(v).toLowerCase();
-    return t === 'heat' || t === 'heating' || t === 'on' || t === 'true' || t === '1';
+    return t === 'heat' || t === 'heating' || t === 'on' || t === 'open' || t === 'opened' || t === 'true' || t === '1';
 }
 function jsonLesen(id, def) {
     try { var s = getState(id); if (s && s.val) return JSON.parse(s.val); } catch (e) {}
@@ -53,6 +57,7 @@ var bekannteWerte = {};
 
 RAEUME.forEach(function (R) {
     var P = 'fbh.' + R.raum + '.';
+    var STATUS = R.thermo + '.' + R.status;
     var refId = R.ref || (R.thermo + '.local_temperature');
 
     createState(P + 'heizt',            0,    { name: R.name + ' FBH heizt (1/0)', type: 'number', role: 'value', read: true, write: false });
@@ -100,7 +105,7 @@ RAEUME.forEach(function (R) {
 
     function zustand(val) {
         var key = R.raum + ':' + String(val);
-        if (!bekannteWerte[key]) { bekannteWerte[key] = true; log('FBH-Nachlauf ' + R.name + ': running_state = "' + val + '"'); }
+        if (!bekannteWerte[key]) { bekannteWerte[key] = true; log('FBH-Nachlauf ' + R.name + ': ' + R.status + ' = "' + val + '"'); }
         var heat = istHeat(val);
         setState('javascript.0.' + P + 'heizt', heat ? 1 : 0, true);
         var a = aktivLesen();
@@ -118,7 +123,7 @@ RAEUME.forEach(function (R) {
     }
 
     // Abschalten / Einschalten — ack und change:'ne', damit nur echte Wechsel zählen
-    on({ id: R.thermo + '.running_state', change: 'ne', ack: true }, function (obj) { zustand(obj.state.val); });
+    on({ id: STATUS, change: 'ne', ack: true }, function (obj) { zustand(obj.state.val); });
 
     // Referenztemperatur verfolgen, solange ein Ereignis läuft
     on({ id: refId, change: 'any' }, function (obj) {
@@ -136,9 +141,9 @@ RAEUME.forEach(function (R) {
     });
 
     // Start: heizt-Status setzen; laufendes Ereignis nach Neustart weiterführen
-    var rs = getState(R.thermo + '.running_state');
+    var rs = getState(STATUS);
     if (rs && rs.val !== null) setState('javascript.0.' + P + 'heizt', istHeat(rs.val) ? 1 : 0, true);
-    else log('FBH-Nachlauf ' + R.name + ': running_state nicht lesbar', 'warn');
+    else log('FBH-Nachlauf ' + R.name + ': ' + R.status + ' nicht lesbar', 'warn');
 });
 
 log('FBH-Nachlauf gestartet (nur Messung) — ' + RAEUME.map(function (r) { return r.name; }).join(', '));

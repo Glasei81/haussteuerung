@@ -270,6 +270,9 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
   (Soll), local_temperature, local_temperature_calibration, deadzone_temperature (Hysterese),
   sensor (Raum/Boden/beide), program, preset, system_mode, min/max_temperature_limit, child_lock.
   Werte von running_state/deadzone/sensor noch ablesen.
+  Gang-ZHT-002 (Objektbaum 09.12.): KEIN running_state, stattdessen valve_state (Ventil auf/zu),
+  dazu state, eco_mode, programming_mode, workdays_schedule, min/max_temperature.
+  fbh_nachlauf.js loggt valve_state als fbh.gang_*.heizt (nur Info).
 - NUR INFO: Gang-Thermostate (ZHT-002 0xa4c138d0a5ca4495 Treppenhaus, 0xa4c1387b40e90364 Gang/
   Schlafzimmer) immer 24–26 °C: Verteiler + Versorgungsleitungen aller Räume laufen dort vorbei,
   Gang hat kaum Außenwand → kein Regel-/Komfortproblem.

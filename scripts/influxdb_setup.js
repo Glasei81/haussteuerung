@@ -237,6 +237,8 @@ var DATENPUNKTE = [
     // FBH-Nachlauf (fbh_nachlauf.js) — Stellantrieb auf/zu + gelernter Nachlauf je Raum
     { id: 'javascript.0.fbh.bad_og.heizt',                    opt: OPT_COUNTER },
     { id: 'javascript.0.fbh.wohnzimmer_og.heizt',             opt: OPT_COUNTER },
+    { id: 'javascript.0.fbh.gang_treppe_og.heizt',            opt: OPT_COUNTER },  // ZHT-002 valve_state
+    { id: 'javascript.0.fbh.gang_schlafzi_og.heizt',          opt: OPT_COUNTER },  // ZHT-002 valve_state
     { id: 'javascript.0.fbh.bad_og.nachlauf_letzter',         opt: OPT_COUNTER },
     { id: 'javascript.0.fbh.wohnzimmer_og.nachlauf_letzter',  opt: OPT_COUNTER },
     { id: 'javascript.0.fbh.bad_og.nachlauf_mittel',          opt: OPT_COUNTER },
