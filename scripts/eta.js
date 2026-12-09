@@ -95,18 +95,22 @@ createState('eta.puffer.oben', 0, {
     role: 'value.temperature', read: true, write: false
 });
 
-// Heizkreis-Zustand als Zahl (für InfluxDB/Grafana-Balken): 1 = Heizen, 0 = Absenken,
-// 2 = sonstiger Zustand (Aus, Bereit, Sommer …). Bei FBH ist "Absenken" = Pumpe aus.
+// Heizkreis-Zustand als Zahl (für InfluxDB/Grafana-Balken):
+//   0 = Aus / Pumpe steht   (z. B. "Aus Heizgrenze [Absenken]" — Text beginnt mit "Aus")
+//   1 = Heizen
+//   2 = Absenken mit laufender Pumpe (reduzierter Vorlauf, z. B. bei Frost)
+//   3 = sonstiger Zustand (wird einmalig geloggt)
 var ZUSTAND_NUM = { 'eta.fbh.zustand': 'eta.fbh.zustand_num', 'eta.hk.zustand': 'eta.hk.zustand_num' };
-createState('eta.fbh.zustand_num', 2, { name: 'FBH Zustand (1 Heizen / 0 Absenken / 2 sonst)', type: 'number', role: 'value', read: true, write: false });
-createState('eta.hk.zustand_num',  2, { name: 'HK Zustand (1 Heizen / 0 Absenken / 2 sonst)',  type: 'number', role: 'value', read: true, write: false });
+createState('eta.fbh.zustand_num', 3, { name: 'FBH Zustand (0 Aus / 1 Heizen / 2 Absenken / 3 sonst)', type: 'number', role: 'value', read: true, write: false });
+createState('eta.hk.zustand_num',  3, { name: 'HK Zustand (0 Aus / 1 Heizen / 2 Absenken / 3 sonst)',  type: 'number', role: 'value', read: true, write: false });
 var zustandGemeldet = {};
 
 function zustandAlsZahl(text) {
-    var t = String(text).toLowerCase();
-    if (t.indexOf('absenk') >= 0) return 0;
+    var t = String(text).toLowerCase().trim();
+    if (t.indexOf('aus') === 0)   return 0;   // "Aus …" → Pumpe steht (vor "absenk"/"heiz" prüfen!)
+    if (t.indexOf('absenk') >= 0) return 2;
     if (t.indexOf('heiz') >= 0)   return 1;
-    return 2;
+    return 3;
 }
 
 function etaLesen(uri, statePath, isString) {
@@ -123,9 +127,9 @@ function etaLesen(uri, statePath, isString) {
                     var num = zustandAlsZahl(match[1]);
                     setState('javascript.0.' + ZUSTAND_NUM[statePath], {val: num, ack: true});
                     // Unbekannte Texte einmalig loggen → Zuordnung bei Bedarf nachschärfen
-                    if (num === 2 && !zustandGemeldet[statePath + match[1]]) {
+                    if (num === 3 && !zustandGemeldet[statePath + match[1]]) {
                         zustandGemeldet[statePath + match[1]] = true;
-                        log('ETA ' + statePath + ': Zustand "' + match[1] + '" → 2 (sonstiger)');
+                        log('ETA ' + statePath + ': Zustand "' + match[1] + '" → 3 (sonstiger)');
                     }
                 }
             } else {

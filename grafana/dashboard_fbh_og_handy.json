@@ -8,7 +8,7 @@
   ],
   "timezone": "browser",
   "schemaVersion": 39,
-  "version": 2,
+  "version": 3,
   "editable": true,
   "refresh": "5m",
   "time": {
@@ -508,12 +508,12 @@
     {
       "id": 8,
       "type": "state-timeline",
-      "title": "FBH-Pumpe: Heizen / Absenken",
+      "title": "FBH-Pumpe: Heizen / Aus",
       "datasource": {
         "type": "influxdb",
         "uid": "ffmnuysecgu0wd"
       },
-      "description": "Aus ETA-Zustand (eta.fbh.zustand_num). Absenken = Umwälzpumpe aus, keine Wärmeabgabe.",
+      "description": "Aus ETA-Zustand (eta.fbh.zustand_num): orange = Heizen, blau = Aus/Pumpe steht (z. B. 'Aus Heizgrenze [Absenken]'), violett = Absenken mit laufender Pumpe, grau = sonstiger Zustand.",
       "gridPos": {
         "x": 0,
         "y": 23,
@@ -535,33 +535,74 @@
           "color": {
             "mode": "thresholds"
           },
+          "decimals": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "#808080",
+                "color": "blue",
                 "value": null
+              },
+              {
+                "color": "orange",
+                "value": 0.5
+              },
+              {
+                "color": "purple",
+                "value": 1.5
+              },
+              {
+                "color": "#808080",
+                "value": 2.5
               }
             ]
           },
           "mappings": [
             {
-              "type": "value",
+              "type": "range",
               "options": {
-                "1": {
+                "from": -0.5,
+                "to": 0.5,
+                "result": {
+                  "text": "Aus (Pumpe steht)",
+                  "color": "blue",
+                  "index": 0
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 0.5,
+                "to": 1.5,
+                "result": {
                   "text": "Heizen",
                   "color": "orange",
-                  "index": 0
-                },
-                "0": {
-                  "text": "Absenken",
-                  "color": "blue",
                   "index": 1
-                },
-                "2": {
-                  "text": "Sonst/Aus",
-                  "color": "#808080",
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 1.5,
+                "to": 2.5,
+                "result": {
+                  "text": "Absenken (Pumpe läuft)",
+                  "color": "purple",
                   "index": 2
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 2.5,
+                "to": 10,
+                "result": {
+                  "text": "Sonstiges",
+                  "color": "#808080",
+                  "index": 3
                 }
               }
             }

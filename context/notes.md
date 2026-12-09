@@ -278,3 +278,7 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
 - FBH „Absenken“ = Umwälzpumpe AUS (Stefan 09.12.2026) → keine Wärmeabgabe; eta.fbh.vorlauf misst
   dann stehendes Wasser und sinkt nur langsam → Vorlauf taugt NICHT als Indikator für Absenkphasen.
   Erste Daten: Räume fallen in ~7 h ohne Wärmezufuhr nur 0–0,5 K (Estrich-Speicher + Verteiler-Abwärme).
+- ETA FBH-Zustandstext bei Absenkzeit + mildem Wetter: „Aus Heizgrenze [Absenken]“ → Pumpe steht
+  wegen Heizgrenze (nicht weil Absenken an sich = Pumpe aus). Bei Frost läuft die Pumpe in der
+  Absenkung vermutlich mit reduziertem Vorlauf. eta.*.zustand_num: 0 Aus/Pumpe steht, 1 Heizen,
+  2 Absenken mit Pumpe, 3 sonst (seit 09.12.2026, unbekannte Texte → ioBroker-Log).
