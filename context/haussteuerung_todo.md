@@ -199,6 +199,17 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
 ---
 
 ## Kurzfristig (naechste Session am PC)
+- [ ] RÜCKLAUF HK/FBH KLÄREN: Laut Stefan (09.12.2026) haben die Heizkreise NUR Vorlauffühler.
+      eta.js liest trotzdem eta.hk.ruecklauf + eta.fbh.ruecklauf (URI …/0/0/12220, gleicher
+      Knoten wie pellets/holz_ruecklauf). In ioBroker/Grafana vergleichen: hk/fbh/pellets/holz
+      _ruecklauf identisch oder konstant? → dann ist es kein Kreis-Rücklauf: aus eta.js,
+      influxdb_setup.js, telegram.js /status („VL→RL“) und Dashboards entfernen bzw. umbenennen.
+- [ ] IDEE TH01 IN JEDEM RAUM (Stefan 09.12.2026): echte Raumtemp mit 0,1 K statt 0,5-K-Wand-
+      thermostat. Regelung robust über local_temperature_calibration am Thermostat (Offset
+      = TH01 − Thermostat, nur bei Abweichung ≥ 0,5 K nachführen) → Thermostat regelt weiter
+      selbständig, auch wenn ioBroker ausfällt. Alternative Ein/Aus bzw. Soll per Script nur
+      mit Rückfallebene. Passt zum Plan „alle Räume tracken“ (Raumverteilung, Abgleich-Feedback).
+      Platzierung: Innenwand, ~1,5 m, nicht am Fenster/Heizkörper/Verteiler.
 - [ ] GRAFANA-KONSISTENZCHECK in einer Chrome-Session mit Claude (Claude in Chrome, am PC
       im Heimnetz/Tailscale, Grafana http://192.168.178.130:3001). Alle Dashboards durchgehen:
       - Liste aller Dashboards in Grafana vs. Repo-Ordner grafana/ (fehlende exportieren →
