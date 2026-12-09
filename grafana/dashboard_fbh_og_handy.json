@@ -508,7 +508,7 @@
     {
       "id": 8,
       "type": "state-timeline",
-      "title": "FBH-Pumpe: Heizen / Aus",
+      "title": "FBH-Pumpe · 🟦 Aus  🟧 Heizen  🟪 Absenken",
       "datasource": {
         "type": "influxdb",
         "uid": "ffmnuysecgu0wd"
@@ -619,7 +619,7 @@
         "mergeValues": true,
         "rowHeight": 0.9,
         "legend": {
-          "showLegend": true,
+          "showLegend": false,
           "displayMode": "list",
           "placement": "bottom"
         },
