@@ -254,6 +254,16 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
       - [ ] sensor-Einstellung ablesen (IN/AL/OU: Raum-/Boden-/beide Fühler?) → notes.md
       - [ ] nach 2–3 Wochen: ereignisse_json auswerten, Grafana-Panel Nachlauf je Raum
       - [ ] PHASE 2: Soll = Ziel − abzug_vorschlag setzen (1×/Tag), erst Bad
+- [ ] GRAFANA ↔ GITHUB (Frage Stefan 09.12.): Ziel = kein manueller JSON-Import mehr.
+      Empfehlung: Dashboard-Provisioning (stabil, alle Grafana-Versionen):
+      Dell: Repo klonen (z. B. ~/haussteuerung), Cronjob alle 5 min `git pull`;
+      Grafana-Docker: Ordner grafana/ read-only nach /var/lib/grafana/dashboards mounten +
+      provisioning/dashboards/haussteuerung.yaml (path, foldersFromFilesStructure,
+      updateIntervalSeconds: 60, allowUiUpdates: false). → Repo ist maßgeblich, Änderung
+      in der UI nur zum Testen, dann als JSON ins Repo.
+      Alternative Git Sync (Grafana 12+, Feature-Flag, noch experimentell, beidseitig) – erst
+      wenn stabil. Vorher klären: Grafana-Version, docker run vs. compose (Mounts).
+      Mit dem Konsistenzcheck zusammen machen (Dashboards müssen feste uid haben, kein id).
 - [ ] GRAFANA-KONSISTENZCHECK in einer Chrome-Session mit Claude (Claude in Chrome, am PC
       im Heimnetz/Tailscale, Grafana http://192.168.178.130:3001). Alle Dashboards durchgehen:
       - Liste aller Dashboards in Grafana vs. Repo-Ordner grafana/ (fehlende exportieren →
