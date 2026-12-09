@@ -211,8 +211,13 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
       - Zustands-Balken FBH (eta.fbh.zustand_num): läuft seit 09.12. 09:25 (blau = Aus).
         Beschriftung zeigt „< 1 / 1+ …“ statt Namen → Repo-Version (Titel mit Farberklärung,
         Legende aus) importieren; prüfen, warum Value-/Range-Mappings nicht greifen
-      - NEU in dashboard_fbh_og.json: Bad-Luftfeuchte (TH01 zigbee.0.a4c1388f0b92eb71.humidity,
-        wird schon geloggt) als dünne Linie → Duschen/Lüften als Ausreißer erkennbar
+      - BAD OG ZUSAMMENFASSEN (3 Fühler: FBH-Thermostat 0x9035eafffe2a7ad9 [0,5-K-Schritte,
+        Wand], TRV 0xf044d3fffe4dff46 [am Handtuchheizkörper, zu warm wenn HK läuft], TH01
+        0xa4c1388f0b92eb71 [0,1 K, + Luftfeuchte]) → EINE Linie „Bad OG“ = Median der 3
+        (robust gegen TRV-Ausreißer) + schattiertes Band min–max. Einzel-Fühler raus.
+        (TH01 = Bad OG? — Stefan bestätigen)
+      - Bad-Luftfeuchte (TH01 …humidity, wird schon geloggt) als kleines eigenes Panel
+        darunter (eigene %-Achse) → Duschen/Lüften als Ausreißer erkennbar
       - Updates/Importe gesammelt am Rechner machen (am Handy zu umständlich)
 - [x] Grafana Panel Wind + Windböe kombiniert ergänzt ✓
 - [x] Tailscale auf hauspi einrichten ✓ (07.06.2026)
