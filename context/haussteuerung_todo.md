@@ -215,7 +215,7 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
         Wand], TRV 0xf044d3fffe4dff46 [am Handtuchheizkörper, zu warm wenn HK läuft], TH01
         0xa4c1388f0b92eb71 [0,1 K, + Luftfeuchte]) → EINE Linie „Bad OG“ = Median der 3
         (robust gegen TRV-Ausreißer) + schattiertes Band min–max. Einzel-Fühler raus.
-        (TH01 = Bad OG? — Stefan bestätigen)
+        (TH01 = Bad OG — von Stefan bestätigt 09.12.2026)
       - Bad-Luftfeuchte (TH01 …humidity, wird schon geloggt) als kleines eigenes Panel
         darunter (eigene %-Achse) → Duschen/Lüften als Ausreißer erkennbar
       - Updates/Importe gesammelt am Rechner machen (am Handy zu umständlich)

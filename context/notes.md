@@ -270,7 +270,8 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
   Schlafzimmer) immer 24–26 °C: Verteiler + Versorgungsleitungen aller Räume laufen dort vorbei,
   Gang hat kaum Außenwand → kein Regel-/Komfortproblem.
 - NUR INFO: Bad-OG-TRV (0xf044d3fffe4dff46) misst am Heizkörper → zu hoch.
-- TH01 0xa4c1388f0b92eb71 hängt jetzt dauerhaft im BAD (nicht mehr Schlafzimmer).
+- TH01 0xa4c1388f0b92eb71 hängt jetzt dauerhaft im BAD OG (bestätigt 09.12.; nicht mehr Schlafzimmer).
+  Bad OG hat damit 3 Fühler: FBH-Thermostat, TRV am Handtuchheizkörper, TH01 (+ Luftfeuchte).
   ACHTUNG: klima_logik.js nutzt ihn noch als Schlafzimmer-Temperatur (ZIGBEE_SCHLAFEN)!
   → Entscheidung Stefan 09.12.2026: so lassen, Midea-Adapter funktioniert eh nicht
     (Klima kann nicht schalten). Vor Reaktivierung Klima: Schlafzimmer-Fühler klären!
