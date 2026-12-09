@@ -16,6 +16,8 @@
 //   - kürzer als 60 min beobachtet (Thermostat gleich wieder an)
 //   - Nachlauf > 1,5 K (Sonne o. ä.)
 //   - Tmin < T_aus − 0,5 K (gelüftet)
+//   - FBH-Pumpe lief beim Abschalten nicht (ETA Aus/Absenken) → kein Wasser geflossen
+// Status-Texte (09.12.): BHT-002 running_state heat/idle, ZHT-002 valve_state open/closed
 //
 // Referenzfühler: TH01 (0,1 K) wo vorhanden, sonst Thermostat (0,5 K).
 // Neue Räume (neue Thermostate/TH01): eine Zeile in RAEUME.
@@ -33,6 +35,7 @@ var RAEUME = [
 
 var AUSSEN   = 'javascript.0.wetter.aktuell.temperatur_korrigiert';
 var VORLAUF  = 'javascript.0.eta.fbh.vorlauf';
+var PUMPE    = 'javascript.0.eta.fbh.zustand_num';  // 0 Aus / 1 Heizen / 2 Absenken (= Pumpe steht) / 3 sonst
 var MAX_MIN  = 180;   // Beobachtung max. 3 h
 var MIN_MIN  = 60;    // kürzer = verworfen
 var N_MITTEL = 7;     // gleitender Mittelwert über die letzten 7 gültigen
@@ -84,13 +87,14 @@ RAEUME.forEach(function (R) {
         var nl = r1(a.max - a.tAus);
         var ok = true, warum = '';
         if (dauer < MIN_MIN)            { ok = false; warum = 'zu kurz'; }
+        else if (a.pumpe !== null && a.pumpe !== undefined && a.pumpe !== 1) { ok = false; warum = 'FBH-Pumpe aus (ETA ' + a.pumpe + ')'; }
         else if (nl > 1.5)              { ok = false; warum = 'Sprung > 1,5 K (Sonne?)'; }
         else if (a.min < a.tAus - 0.5)  { ok = false; warum = 'Abfall (gelüftet?)'; }
         var e = {
             t: formatDate(new Date(a.t0), 'DD.MM. hh:mm'), ts: a.t0,
             tAus: a.tAus, tMax: a.max, tMin: a.min, nachlauf: nl, dauer: dauer,
             tMaxNach: a.tMaxTs ? Math.round((a.tMaxTs - a.t0) / 60000) : 0,
-            soll: a.soll, aussen: a.aussen, vorlauf: a.vorlauf,
+            soll: a.soll, aussen: a.aussen, vorlauf: a.vorlauf, pumpe: a.pumpe,
             ende: grund, ok: ok, warum: warum
         };
         var liste = jsonLesen('javascript.0.' + P + 'ereignisse_json', []);
@@ -117,7 +121,7 @@ RAEUME.forEach(function (R) {
             aktivSchreiben({
                 t0: Date.now(), tAus: t, max: t, min: t, tMaxTs: 0,
                 soll: num(R.thermo + '.current_heating_setpoint'),
-                aussen: num(AUSSEN), vorlauf: num(VORLAUF)
+                aussen: num(AUSSEN), vorlauf: num(VORLAUF), pumpe: num(PUMPE)
             });
         }
     }
