@@ -262,7 +262,9 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
       updateIntervalSeconds: 60, allowUiUpdates: false). → Repo ist maßgeblich, Änderung
       in der UI nur zum Testen, dann als JSON ins Repo.
       Alternative Git Sync (Grafana 12+, Feature-Flag, noch experimentell, beidseitig) – erst
-      wenn stabil. Vorher klären: Grafana-Version, docker run vs. compose (Mounts).
+      wenn stabil. Grafana = v13.0.1 (09.12.) → Git Sync am PC prüfen, ob dort inzwischen
+      ohne Feature-Flag/stabil verfügbar (Administration → Provisioning). Noch offen:
+      docker run vs. compose (Mounts) → docker ps / docker inspect auf dem Dell.
       Mit dem Konsistenzcheck zusammen machen (Dashboards müssen feste uid haben, kein id).
 - [ ] GRAFANA-KONSISTENZCHECK in einer Chrome-Session mit Claude (Claude in Chrome, am PC
       im Heimnetz/Tailscale, Grafana http://192.168.178.130:3001). Alle Dashboards durchgehen:

@@ -36,7 +36,9 @@ Datei: `/etc/systemd/system/iobroker.service.d/override.conf`
 - ioBroker InfluxDB-Adapter schreibt auf Dell Laptop (nicht lokal auf hauspi!)
 
 ### Grafana
-- URL: http://192.168.178.130:3001
+- URL: http://192.168.178.130:3001 (unterwegs per Tailscale: http://100.95.53.64:3001)
+- Version: v13.0.1+security-01 (Stand 09.12.2026), läuft als Docker auf dem Dell
+  (docker run vs. compose noch offen → docker inspect)
 - Dashboard vorhanden: 10 Panels (Stand 21.05.2026)
 
 ---
