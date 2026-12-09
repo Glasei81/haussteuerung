@@ -253,3 +253,12 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
 - eta.js: eta.fbh.zustand_num + eta.hk.zustand_num (1 Heizen / 0 Absenken / 2 sonst),
   unbekannte Zustandstexte werden einmalig geloggt. influxdb_setup.js loggt beide.
 - Grafana: Zustands-Balken „FBH-Pumpe: Heizen / Absenken“ in beiden Dashboards.
+
+## 09.12.2026 — FBH-Nachlauf (Phase 1: Messung)
+- Neues Script `fbh_nachlauf.js`: je Raum (Bad OG mit TH01, Wohnzimmer OG mit Thermostat-Fühler)
+  wird beim Wechsel running_state heat→idle die Raumtemp gemerkt und bis zu 3 h das Maximum
+  verfolgt → Nachlauf in K. Ausreißer (zu kurz, Sonne, Lüften) verworfen. Mittel der letzten 7,
+  Abzug-Vorschlag auf 0,5 K gerundet (max. 1 K). Noch KEIN Eingriff am Thermostat.
+- States `javascript.0.fbh.<raum>.{heizt,nachlauf_letzter,nachlauf_mittel,abzug_vorschlag,ereignisse_json}`.
+- influxdb_setup.js: heizt, Nachlauf und current_heating_setpoint beider BHT-002 ergänzt.
+- deploy_listener.js: SCRIPTS_MAP + fbh_nachlauf.js (manuell im Admin nachtragen!).
