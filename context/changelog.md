@@ -250,7 +250,7 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
 - Grafana: dashboard_fbh_og.json (Detail) + dashboard_fbh_og_handy.json (Kacheln) —
   Raumtemp Bad/Wohnzimmer OG (FBH-Thermostate), Abfall in der Absenkung je Tag, Gang/TRV nur Info.
 - Erkenntnis: FBH „Absenken“ = Pumpe aus → Vorlauffühler kein Indikator. Daher:
-- eta.js: eta.fbh.zustand_num + eta.hk.zustand_num (1 Heizen / 0 Absenken / 2 sonst),
+- eta.js: eta.fbh.zustand_num + eta.hk.zustand_num (0 Aus / 1 Heizen / 2 Absenken / 3 sonst),
   unbekannte Zustandstexte werden einmalig geloggt. influxdb_setup.js loggt beide.
 - Grafana: Zustands-Balken „FBH-Pumpe: Heizen / Absenken“ in beiden Dashboards.
 
