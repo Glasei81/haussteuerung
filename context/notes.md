@@ -266,6 +266,10 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
 - MASSGEBLICH: FBH-Thermostate (BHT-002) — Bad OG = 0x9035eafffe2a7ad9 (aktuell ~21,5 °C),
   Wohnzimmer OG = 0x2c1165fffe52fc24. (Zuordnung aus Werten abgeleitet, Stefan bestätigt Bad-Wert.)
   Messen in 0,5-K-Schritten, melden nur bei Änderung.
+  Datenpunkte (beide identisch, Objektbaum 09.12.): running_state (Heiz-Status), current_heating_setpoint
+  (Soll), local_temperature, local_temperature_calibration, deadzone_temperature (Hysterese),
+  sensor (Raum/Boden/beide), program, preset, system_mode, min/max_temperature_limit, child_lock.
+  Werte von running_state/deadzone/sensor noch ablesen.
 - NUR INFO: Gang-Thermostate (ZHT-002 0xa4c138d0a5ca4495 Treppenhaus, 0xa4c1387b40e90364 Gang/
   Schlafzimmer) immer 24–26 °C: Verteiler + Versorgungsleitungen aller Räume laufen dort vorbei,
   Gang hat kaum Außenwand → kein Regel-/Komfortproblem.
