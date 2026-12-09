@@ -218,6 +218,12 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
       selbständig, auch wenn ioBroker ausfällt. Alternative Ein/Aus bzw. Soll per Script nur
       mit Rückfallebene. Passt zum Plan „alle Räume tracken“ (Raumverteilung, Abgleich-Feedback).
       Platzierung: Innenwand, ~1,5 m, nicht am Fenster/Heizkörper/Verteiler.
+      BESTELLT 09.12.: 3× Zigbee-Thermostat (à ~33 €, für die Haupträume → steuerbar) +
+      4er-Pack TH01. Vorhandene, nicht mehr gebrauchte TH01 werden umbenannt/umgehängt.
+      Ziel: jeder Raum hat einen TH01 (Ist-Wert), Haupträume zusätzlich steuerbar.
+      Beim Anlernen: je Gerät IEEE-ID + Raum + Typ notieren → notes.md „Raumfühler“.
+      Dann: Mapping-Tabelle Raum → {th01, thermostat} in EINEM Script (Calibration-Nachführung),
+      Morgenbriefing/Grafana auf TH01-Werte je Raum umstellen.
 - [ ] GRAFANA-KONSISTENZCHECK in einer Chrome-Session mit Claude (Claude in Chrome, am PC
       im Heimnetz/Tailscale, Grafana http://192.168.178.130:3001). Alle Dashboards durchgehen:
       - Liste aller Dashboards in Grafana vs. Repo-Ordner grafana/ (fehlende exportieren →
