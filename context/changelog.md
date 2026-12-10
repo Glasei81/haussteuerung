@@ -268,3 +268,5 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
   deadzone/calibration/Limits bleiben null (Gerät meldet sie nicht). Bad-Sensor null, Wohnzimmer IN.
 - Soll am BHT-002 nur ganzzahlig (DP16) → Bad 22,5 °C nicht möglich, nur 22 oder 23.
 - Gang-ZHT-002 + link_quality aller Zigbee-Geräte in notes.md festgehalten.
+- GESETZT (OK Stefan, 15:20): Bad-BHT-002 sensor IN, deadzone 1, Kalibrierung 0, Soll 23 °C;
+  Wohnzimmer-BHT-002 deadzone 1, Kalibrierung 0. Limits unverändert. Alle Befehle ack=true.

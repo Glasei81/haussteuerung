@@ -306,6 +306,11 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
   link_quality (schwankt stark je Meldung): Bad-BHT 6–18, Wohnzimmer-BHT 3, Gang Treppenhaus 3,
   Gang 1. OG 57. Vergleich: TRV Bad OG 60, EG-TRVs 57–63, viele TH0x/ZTH 3. Werte 3 kommen bei
   vielen Geräten vor → einzelne LQ-Werte wenig aussagekräftig; Trend in InfluxDB loggen wäre besser.
+  GESETZT 10.12.2026 15:20 (OK Stefan, alle ack=true):
+    Bad OG: sensor IN, deadzone 1 K, calibration 0, Soll 22 → 23 °C.
+    Wohnzimmer OG: deadzone 1 K, calibration 0 (sensor IN + Soll 23 unverändert).
+    min/max_temperature_limit bewusst NICHT gesetzt (Werkseinstellung, 23 °C geht).
+    Kalibrierung später ggf. per TH01-Nachführung (Idee „TH01 in jedem Raum“).
 - NUR INFO: Gang-Thermostate (ZHT-002 0xa4c138d0a5ca4495 Treppenhaus, 0xa4c1387b40e90364 Gang/
   Schlafzimmer) immer 24–26 °C: Verteiler + Versorgungsleitungen aller Räume laufen dort vorbei,
   Gang hat kaum Außenwand → kein Regel-/Komfortproblem.

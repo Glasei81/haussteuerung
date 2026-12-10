@@ -250,11 +250,11 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
       - [x] SCRIPTS_MAP im Admin ergänzt (fbh_nachlauf + morgenbriefing, fehlte bis dahin!), /deploy ok 09.12.
       - [ ] Log prüfen:
             "running_state = ..." (welcher Text bei heat/idle?)
-      - [ ] deadzone_temperature beider BHT-002 ablesen (= Schalt-Hysterese) → notes.md
-      - [ ] sensor-Einstellung ablesen (IN/AL/OU: Raum-/Boden-/beide Fühler?) → notes.md
+      - [x] deadzone_temperature beider BHT-002 gesetzt (1 K, 10.12.) (= Schalt-Hysterese) → notes.md
+      - [x] sensor-Einstellung gesetzt (IN, 10.12.) (IN/AL/OU: Raum-/Boden-/beide Fühler?) → notes.md
       - [ ] nach 2–3 Wochen: ereignisse_json auswerten, Grafana-Panel Nachlauf je Raum
       - [ ] PHASE 2: Soll = Ziel − abzug_vorschlag setzen (1×/Tag), erst Bad
-- [ ] FBH-THERMOSTATE GRUNDEINSTELLUNG (Browser-Session, Claude verantwortlich, Stefan 10.12.):
+- [x] FBH-THERMOSTATE GRUNDEINSTELLUNG — ERLEDIGT 10.12. (Werte in notes.md) (Browser-Session, Claude verantwortlich, Stefan 10.12.):
       Bad + Wohnzimmer BHT-002 (+ neue): deadzone, sensor, local_temperature_calibration,
       min/max_temperature_limit melden alle (null) = Werkseinstellung, nie ausgelesen.
       1. device_query auslösen → echte Werte lesen, in notes.md festhalten.
