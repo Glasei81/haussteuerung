@@ -286,3 +286,7 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
   neue Holz-Zustandstexte werden geloggt. influxdb_setup.js loggt Kessel-Werte statt HK/FBH-Rücklauf.
   telegram.js /status: HK/FBH nur Vorlauf, Kessel-Zeile mit RL, Δ und Abgas.
   Alte States eta.hk/fbh/pellets/holz.ruecklauf bleiben als Leichen in ioBroker (manuell löschbar).
+- /deploy 16:04 (Stefan): „Deploy: 20 OK, 0 Fehler“. Live im ioBroker-Log geprüft: InfluxDB loggt
+  eta.kessel.temperatur/ruecklauf/spreizung/abgas; erste Werte 16:05: Kessel 48, Soll 80, RL 44,
+  WMZ 48,0/43,5, Abgas 42 °C, Spreizung 4 K (zu_hoch false). Holz-Zustand „Bereit“ = kein Holzbetrieb.
+  Einzige Warnungen: klima_logik/klima_treppe (bekannt, Klima-Geräte fehlen).
