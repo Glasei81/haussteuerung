@@ -409,3 +409,5 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
   Bad-Nachlauf-Werte ungültig (Ausreißer).
 - Weitere Temp-Fühler im Netz (Ort unklar, 10.12. 16:16): TH02Z a4c13829dfc9b6a6 7,2 °C,
   ZTH05_1 a4c138a8b3f53353 19,1 °C, ZTH05_1 a4c1388161f407cf 11 °C → Standorte von Stefan erfragen.
+- UMZUG-LOG TH01 a4c1388f0b92eb71 (für Auswertung + Ausreißer fbh_nachlauf Bad):
+  - 10.12.2026 16:19 Bad OG → WOHNZIMMER OG (neben BHT-002 2c11…). Referenz-Auswertung ab ~18:30.
