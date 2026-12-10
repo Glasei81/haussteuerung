@@ -414,7 +414,8 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
     AUSWERTUNG 19:20 (InfluxDB, 15-min-Raster, 16:45–19:15, 11 Werte): Wohnzimmer-BHT (cal −3) − TH01
     = −0,32 … +0,18 K, Mittel −0,03 K → Kalibrierung −3 STIMMT (BHT misst in 0,5-K-Schritten, TH01 meldet
     nur bei Änderung). Raum 22,5 → 22,8 °C, BHT erreichte Soll 23 gegen 19:00. → TH01 kann zurück ins Bad.
-  - 10.12.2026 ~19:32 WOHNZIMMER OG → GANG (welcher Gang: OG oder Treppenhaus? offen). Auswertung ab ~20:00.
+  - 10.12.2026 ~19:32 WOHNZIMMER OG → GANG 1. OG (neben ZHT-002 a4c1387b40e90364, Stefan 20:10). Auswertung 11.12.
+    Gang Treppenhaus (a4c138d0a5ca4495) hängt WEITER weg vom Verteiler als Gang 1. OG.
     ZWISCHENSTAND 20:08: TH01 23,6 °C (nur 2 Meldungen, ändert sich kaum), Gang 1. OG 25,0, Gang Treppenhaus 24,5
     (beide cal −3) → Thermostate zeigen 0,9–1,4 K MEHR als TH01 (passt zu „Verteiler heizt die Fühler“). Zu wenig
     Daten + Gang unklar → TH01 über Nacht liegen lassen, Auswertung 11.12.; Kalibrierung erst dann (ggf. −4).
