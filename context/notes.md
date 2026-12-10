@@ -486,3 +486,11 @@ Bis Schritt 3/4 erledigt sind: Änderungen auf BEIDE Branches pushen (sonst sehe
   getauschte/defekte bzw. Ersatz-Fühler (Außen Süd getauscht; Juni-Chat: TH02Z 30 K daneben, Ersatz übrig).
 - 10.12. ~19:31: einer der beiden offenen Fühler (TH02Z dfc9b6a6 oder ZTH05_1 f407cf) hing in der WASCHKÜCHE EG (kalt),
   ~19:33 testweise ins Wohnzimmer gelegt → wer springt, ist „Waschküche EG“.
+- 10.12. 19:38 Vollsuche aller Temperatur-States in ioBroker (alle Adapter): Temp-Fühler gibt es NUR bei zigbee
+  (TH02Z dfc9b6a6, Außen Nord, Treppenhaus Speicher, ZTH05_1 f407cf, TH01, Außen Süd) + Midea-Klima
+  (indoorTemperature) + Shelly-Gerätetemperaturen. Kein Tuya-WLAN-Fühler. → Ein Fühler, der hier nicht
+  auftaucht, ist NICHT in ioBroker angelernt (oder Batterie leer).
+- !!! AUSSEN SÜD (TH02Z a4c138b099b0852f): temperature/humidity seit 21.08.2026 13:22 eingefroren (−2,46 °C /
+  79,6 %), Gerät aber available + link_quality frisch (17:44) + Batterie 87 % → meldet sich, liefert aber keine
+  Messwerte mehr (Sensor defekt oder Reporting weg). wetterstation.js nimmt den alten Wert weiter in den Median
+  (nur Bereichsprüfung −40…60, KEINE Altersprüfung) → temperatur_korrigiert seit August verfälscht.

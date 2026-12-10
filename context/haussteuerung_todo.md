@@ -199,6 +199,8 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
 ---
 
 ## Kurzfristig (naechste Session am PC)
+- [ ] !!! AUSSEN SÜD liefert seit 21.08. keine Temperatur mehr (notes.md) → (a) wetterstation.js: Quellen älter
+      als 2 h aus dem Median werfen, (b) Sensor prüfen (Batterie raus/rein, ggf. neu anlernen/tauschen).
 - [ ] AUS GESUNDHEITSCHECK 10.12. (Details notes.md):
       - [x] morgenbriefing.js: Soll für OG-Thermostate über current_heating_setpoint lesen (Bug, Warnungen 06:30).
       - [x] discovery.0 deaktiviert 10.12. (läuft dauernd, 241 MB, wirft Fehler) — nur bei Bedarf starten.
