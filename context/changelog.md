@@ -262,3 +262,9 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
 - States `javascript.0.fbh.<raum>.{heizt,nachlauf_letzter,nachlauf_mittel,abzug_vorschlag,ereignisse_json}`.
 - influxdb_setup.js: heizt, Nachlauf und current_heating_setpoint beider BHT-002 ergänzt.
 - deploy_listener.js: SCRIPTS_MAP + fbh_nachlauf.js (manuell im Admin nachtragen!).
+
+## 10.12.2026 — Browser-Session: FBH-Thermostate auslesen
+- ioBroker per Admin-Socket ausgelesen (IDs ohne „0x“). device_query an beiden BHT-002 →
+  deadzone/calibration/Limits bleiben null (Gerät meldet sie nicht). Bad-Sensor null, Wohnzimmer IN.
+- Soll am BHT-002 nur ganzzahlig (DP16) → Bad 22,5 °C nicht möglich, nur 22 oder 23.
+- Gang-ZHT-002 + link_quality aller Zigbee-Geräte in notes.md festgehalten.

@@ -283,6 +283,29 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
   local_temperature 21,5. deadzone/sensor/calibration/min-max-Limit = null (vom Gerät nie
   gemeldet → Werkseinstellung). link_quality nur 12 (schwach!) → Meldungen können verloren gehen;
   "idle" am 09.12. 19:13 evtl. veraltet. → Funkverbindung beobachten/verbessern.
+- BROWSER-SESSION 10.12.2026 15:17 (Claude in Chrome, ioBroker Admin per Socket gelesen):
+  ACHTUNG Objekt-IDs in ioBroker OHNE „0x“: zigbee.0.9035eafffe2a7ad9 usw.
+  Zigbee-Adapter 3.5.5, Z-Stack an /dev/ttyUSB0.
+  device_query auf beiden BHT-002 ausgelöst → Gerät meldet nur Soll/Ist/Status zurück,
+  deadzone/calibration/min-max-Limit bleiben null (Tuya-dataQuery liefert diese DPs nicht;
+  erst bekannt, wenn einmal gesetzt oder am Gerätemenü abgelesen).
+  | Wert | Bad OG 9035… | Wohnzimmer OG 2c11… |
+  |---|---|---|
+  | current_heating_setpoint | 22 (DP16 = Ganzzahl → nur 1-K-Schritte, 22,5 geht NICHT) | 23 |
+  | local_temperature | 21,5 | 22 |
+  | running_state | idle | heat |
+  | preset / system_mode | hold / heat | hold / heat |
+  | sensor | null (nie gemeldet) | IN (Raumluft) |
+  | deadzone (0..5) / calibration (−30..30) | null / null | null / null |
+  | min_limit (1..5) / max_limit (0..80) | null / null | null / null |
+  | child_lock | null | false |
+  Wohnzimmer hält Soll 23 → Werks-Limit blockiert 23 °C nicht (gleiches Modell) → Limits nicht anfassen.
+  Gang-ZHT-002 (nur notiert): beide Soll 23, Ist 24, calibration −3, deadzone 1, sensor IN,
+  max_temperature_limit 45, min/max_temperature 5/35, valve_state closed (seit Juli/Okt. nicht
+  aktualisiert → valve_state wird offenbar kaum gemeldet).
+  link_quality (schwankt stark je Meldung): Bad-BHT 6–18, Wohnzimmer-BHT 3, Gang Treppenhaus 3,
+  Gang 1. OG 57. Vergleich: TRV Bad OG 60, EG-TRVs 57–63, viele TH0x/ZTH 3. Werte 3 kommen bei
+  vielen Geräten vor → einzelne LQ-Werte wenig aussagekräftig; Trend in InfluxDB loggen wäre besser.
 - NUR INFO: Gang-Thermostate (ZHT-002 0xa4c138d0a5ca4495 Treppenhaus, 0xa4c1387b40e90364 Gang/
   Schlafzimmer) immer 24–26 °C: Verteiler + Versorgungsleitungen aller Räume laufen dort vorbei,
   Gang hat kaum Außenwand → kein Regel-/Komfortproblem.
