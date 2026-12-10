@@ -270,3 +270,6 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
 - Gang-ZHT-002 + link_quality aller Zigbee-Geräte in notes.md festgehalten.
 - GESETZT (OK Stefan, 15:20): Bad-BHT-002 sensor IN, deadzone 1, Kalibrierung 0, Soll 23 °C;
   Wohnzimmer-BHT-002 deadzone 1, Kalibrierung 0. Limits unverändert. Alle Befehle ack=true.
+- Grafana Git Sync eingerichtet (v13, ohne Feature-Flag): Repo-Ordner grafana/ → Grafana-Ordner
+  „Haussteuerung“, read only, 60 s. Alte FBH-Dashboards (UI-Import) gelöscht, aus dem Repo neu angelegt.
+  wetter_pv/niederschlag-JSON vom Sync abgelehnt (v2-spec ohne Metadaten) → in Konsistenzcheck neu exportieren.

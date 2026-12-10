@@ -264,7 +264,7 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
       3. Gang-ZHT-002 gleich mit ansehen.
       Funk: Bad link_quality 12 (schwach). Neue Thermostate (wenn 230 V) wirken als Zigbee-Router
       → danach link_quality erneut prüfen.
-- [ ] GRAFANA ↔ GITHUB (Frage Stefan 09.12.): Ziel = kein manueller JSON-Import mehr.
+- [x] GRAFANA ↔ GITHUB — ERLEDIGT 10.12. per Git Sync (read only, Details notes.md) (Frage Stefan 09.12.): Ziel = kein manueller JSON-Import mehr.
       Empfehlung: Dashboard-Provisioning (stabil, alle Grafana-Versionen):
       Dell: Repo klonen (z. B. ~/haussteuerung), Cronjob alle 5 min `git pull`;
       Grafana-Docker: Ordner grafana/ read-only nach /var/lib/grafana/dashboards mounten +

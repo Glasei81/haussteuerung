@@ -47,6 +47,18 @@ Datei: `/etc/systemd/system/iobroker.service.d/override.conf`
   Repo grafana/: FBH-JSONs klassisch mit uid; niederschlag/wetter_pv nur v2-spec OHNE uid/metadata
   → für Git Sync neu exportieren (vollständige Ressource).
   Default-Branch des Repos = claude/haussteuerung-setup-jm9NM (es gibt kein main).
+- GIT SYNC EINGERICHTET 10.12.2026 15:37: Repository „Haussteuerung“ (name r9g7bv), Typ github,
+  https://github.com/Glasei81/haussteuerung, Branch claude/haussteuerung-setup-jm9NM, Pfad grafana,
+  Ziel = Grafana-Ordner „Haussteuerung“ (uid r9g7bv), Intervall 60 s, READ ONLY (workflows leer),
+  keine Webhooks (Dell von außen nicht erreichbar → Polling).
+  Token: GitHub fine-grained „grafana-gitsync-haussteuerung“, nur Repo haussteuerung,
+  Contents Read+Write (Grafana verlangt Schreibrecht schon beim Verbinden, sonst „write permission
+  denied“), Ablauf ~12/2027 → dann Sync tot, Token erneuern. Token nur in Grafana, nirgends sonst.
+  Alte UI-Kopien fbh-og-absenkung/fbh-og-handy gelöscht (OK Stefan) → jetzt aus dem Repo im Ordner.
+  Erster Sync: 2 Dashboards angelegt, Warnung für dashboard_wetter_pv.json + dashboard_niederschlag.json
+  („file does not contain a valid resource“ = v2-spec ohne apiVersion/kind/metadata).
+  WORKFLOW jetzt: Dashboard-JSON im Repo ändern → push → nach ≤ 60 s in Grafana. Änderungen in der
+  UI sind im Ordner gesperrt. Branch-Wechsel → in Grafana Repository-Einstellungen nachziehen.
 - Dashboard vorhanden: 10 Panels (Stand 21.05.2026)
 
 ---
