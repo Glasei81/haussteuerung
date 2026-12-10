@@ -170,7 +170,9 @@ var spreizungLetzterHinweis = 0;
 var holzZustandGemeldet = {};
 
 function holzHeizt(text) {
-    // Texte im Holzbetrieb noch nicht bestätigt (10.12.: Ruhe = "Bereit") → neue Texte werden geloggt.
+    // "Bereit" (Stefan 10.12.2026) = Holz ist EINGELEGT, Start wartet nur, weil die Pufferladung noch zu
+    // hoch ist → brennt noch nicht, Spreizung hier nicht relevant. Texte während des Abbrands noch
+    // nicht bestätigt → neue Texte werden geloggt.
     var t = String(text || '').toLowerCase();
     return t.indexOf('heiz') >= 0 || t.indexOf('anheiz') >= 0 || t.indexOf('ausbrand') >= 0 || t.indexOf('glut') >= 0;
 }
@@ -188,7 +190,7 @@ function spreizungPruefen() {
     var zustand = hz ? hz.val : '';
     if (zustand && !holzZustandGemeldet[zustand]) {
         holzZustandGemeldet[zustand] = true;
-        log('ETA Holz-Zustand "' + zustand + '" → ' + (holzHeizt(zustand) ? 'Holzbetrieb' : 'kein Holzbetrieb') + ' (Kessel ' + k.val + ' / RL ' + r.val + ' °C)');
+        log('ETA Holz-Zustand "' + zustand + '" → ' + (holzHeizt(zustand) ? 'Holz brennt' : 'Holz brennt nicht') + ' (Kessel ' + k.val + ' / RL ' + r.val + ' °C)');
     }
     var zuHoch = holzHeizt(zustand) && spreizung > SPREIZUNG_MAX_K;
     spreizungZaehler = zuHoch ? spreizungZaehler + 1 : 0;

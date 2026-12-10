@@ -386,6 +386,8 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
   | /272/10921/0/11110/0 | Abgas | 42 °C |
   | /272/10921/0/0/12222 | Meldung „Rücklauftemperatur zu niedrig“ | – |
   → Spreizung Kessel–Rücklauf im Ruhezustand 4 K. Vorgabe Monteur max. 10 K im Holzbetrieb.
+- eta.holz.zustand „Bereit“ (Stefan 10.12.2026) = Holz ist EINGELEGT, Kessel wartet nur, weil die
+  Pufferladung für einen Start noch zu hoch ist (Start bei ca. 10 % Ladung). Brennt also noch nicht.
 - Nebenbefund: weitere ETA-States seit 07.06.2026 eingefroren (ts 07.06. 13:08): pellets.leistung,
   holz.leistung, holz.ertrag_heute/gestern, pellets.kesseldruck, puffer.ladezustand(13:05). eta.js
   schreibt sie offenbar nicht mehr (URI liefert evtl. „xxx“) → separat prüfen.

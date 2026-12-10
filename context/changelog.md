@@ -290,3 +290,5 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
   eta.kessel.temperatur/ruecklauf/spreizung/abgas; erste Werte 16:05: Kessel 48, Soll 80, RL 44,
   WMZ 48,0/43,5, Abgas 42 °C, Spreizung 4 K (zu_hoch false). Holz-Zustand „Bereit“ = kein Holzbetrieb.
   Einzige Warnungen: klima_logik/klima_treppe (bekannt, Klima-Geräte fehlen).
+- Korrektur Stefan: Holz-Zustand „Bereit“ = Holz eingelegt, wartet auf niedrigere Pufferladung (brennt nicht).
+  eta.js: Kommentar + Logtext („Holz brennt / brennt nicht“) angepasst, Logik unverändert.
