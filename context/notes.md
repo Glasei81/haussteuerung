@@ -479,3 +479,7 @@ Bis Schritt 3/4 erledigt sind: Änderungen auf BEIDE Branches pushen (sonst sehe
   „<Raum> <Funktion>“ (z. B. „Bad OG Raumfühler“, „Küche EG TRV“) + Eintrag IEEE-ID/Raum/Typ in notes.md
   „Raumfühler“. Kein Gerät bleibt mit Modellnamen (TH02Z, ZTH05_1 …) stehen. Mobile Referenzfühler
   heißen „<Typ> mobil“ und ihr Standortwechsel kommt ins Umzug-Log.
+- Namen-Historie der 3 Fühler: seit Zigbee-Audit 28.11. offen („Stefan ordnet beim Batteriecheck zu“), nirgends
+  Klarname (nur IDs in influxdb_setup.js, nicht in Grafana). Werte 28.11.: TH02Z dfc9b6a6 7,6 °C/52 %,
+  ZTH05_1 f53353 18,5/38 (= Treppenhaus Speicher), ZTH05_1 f407cf 8,5/66. Spur: TH02Z evtl. der im Mai/Juni
+  getauschte/defekte bzw. Ersatz-Fühler (Außen Süd getauscht; Juni-Chat: TH02Z 30 K daneben, Ersatz übrig).
