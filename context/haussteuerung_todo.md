@@ -237,7 +237,8 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
       BESTELLT 09.12.: 3× Zigbee-Thermostat (à ~33 €, für die Haupträume → steuerbar) +
       4er-Pack TH01. Vorhandene, nicht mehr gebrauchte TH01 werden umbenannt/umgehängt.
       Ziel: jeder Raum hat einen TH01 (Ist-Wert), Haupträume zusätzlich steuerbar.
-      Beim Anlernen: je Gerät IEEE-ID + Raum + Typ notieren → notes.md „Raumfühler“.
+      Beim Anlernen: SOFORT umbenennen „<Raum> <Funktion>“ + IEEE-ID/Raum/Typ → notes.md „Raumfühler“
+      (Benennungsregel notes.md, 10.12.).
       Dann: Mapping-Tabelle Raum → {th01, thermostat} in EINEM Script (Calibration-Nachführung),
       Morgenbriefing/Grafana auf TH01-Werte je Raum umstellen.
 - [ ] IDEE FBH: VORLAUF HOCH + RÄUME BEGRENZEN (Stefan 09.12.): FBH-Thermostate mit Zeitplan/

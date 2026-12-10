@@ -471,3 +471,8 @@ Bis Schritt 3/4 erledigt sind: Änderungen auf BEIDE Branches pushen (sonst sehe
 - IDENTIFIZIERT 10.12. 16:52–16:55 (Wächter): ZTH05_1 a4c138a8b3f53353 = TREPPENHAUS SPEICHER
   (vorher 19,1 °C / 38 %; beim Abnehmen sofort 19,5 → 25,2 °C, Feuchte 38 → 67 %; die anderen zwei unverändert).
   Noch offen: TH02Z a4c13829dfc9b6a6 (7,2 °C / 77 %) und ZTH05_1 a4c1388161f407cf (11 °C / 66 %).
+  UMBENANNT 10.12. 16:57 (OK Stefan, zigbee renameDevice): a4c138a8b3f53353 → „Treppenhaus Speicher“.
+- REGEL ZIGBEE-BENENNUNG (ab 10.12.2026): Jedes Gerät bekommt BEIM ANLERNEN sofort einen Namen
+  „<Raum> <Funktion>“ (z. B. „Bad OG Raumfühler“, „Küche EG TRV“) + Eintrag IEEE-ID/Raum/Typ in notes.md
+  „Raumfühler“. Kein Gerät bleibt mit Modellnamen (TH02Z, ZTH05_1 …) stehen. Mobile Referenzfühler
+  heißen „<Typ> mobil“ und ihr Standortwechsel kommt ins Umzug-Log.
