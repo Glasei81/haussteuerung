@@ -497,3 +497,7 @@ Bis Schritt 3/4 erledigt sind: Änderungen auf BEIDE Branches pushen (sonst sehe
 - 10.12. 19:45 Waschküchen-Fühler (ohne Display, vorher NICHT in ioBroker) angelernt: neue IEEE a4c138064879806e,
   EndDevice, nwk 14965, Interview FAILED (model unknown) → neu anlernen nah an einem Router + Taste wach halten.
   Ausschluss: TH02Z dfc9b6a6 meldete 19:42 weiter 6,6 °C (nicht bewegt); ZTH05_1 f407cf hat LCD (nicht dieser).
+  → 2. Versuch 19:49 SUCCESSFUL: Tuya TS0201 (_TZ3000_bgsigers, Adapter-Modell „ZTH05_1“, OHNE Display), EndDevice,
+  LQ 21. Umbenannt → „Waschküche EG Raumfühler“ (Benennungsregel). influxdb_setup.js ergänzt (wirkt nach /deploy).
+  Erste Werte handwarm 27,6 °C / 36 %. Tipp fürs Anlernen von Tuya-Batteriefühlern: nah an Router + Taste alle
+  paar Sekunden antippen, bis Interview durch ist.

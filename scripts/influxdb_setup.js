@@ -223,10 +223,12 @@ var DATENPUNKTE = [
     // Sensoren (ZTH05_1) — temperature + humidity
     { id: 'zigbee.0.a4c13894b001e9c9.temperature',      opt: OPT_NORMAL  },
     { id: 'zigbee.0.a4c13894b001e9c9.humidity',         opt: OPT_NORMAL  },
-    { id: 'zigbee.0.a4c138a8b3f53353.temperature',      opt: OPT_NORMAL  },
+    { id: 'zigbee.0.a4c138a8b3f53353.temperature',      opt: OPT_NORMAL  },  // Treppenhaus Speicher
     { id: 'zigbee.0.a4c138a8b3f53353.humidity',         opt: OPT_NORMAL  },
     { id: 'zigbee.0.a4c1388161f407cf.temperature',      opt: OPT_NORMAL  },
     { id: 'zigbee.0.a4c1388161f407cf.humidity',         opt: OPT_NORMAL  },
+    { id: 'zigbee.0.a4c138064879806e.temperature',      opt: OPT_NORMAL  },  // Waschküche EG Raumfühler (angelernt 10.12.2026)
+    { id: 'zigbee.0.a4c138064879806e.humidity',         opt: OPT_NORMAL  },
 
     // Sensor (TH01) — Schlafzimmer (bestätigt in klima_logik.js)
     { id: 'zigbee.0.a4c1388f0b92eb71.temperature',      opt: OPT_NORMAL  },
