@@ -468,3 +468,6 @@ Bis Schritt 3/4 erledigt sind: Änderungen auf BEIDE Branches pushen (sonst sehe
   Router-Steckdose (wie Steckdose OG) in den Speicher. Adapter-Config: Kanal 25, PAN 9095, Sendeleistung
   19 dBm (nahe Max.). Kanal 25 (2475 MHz) überlappt WLAN-Kanal 12/13 → Fritzbox-2,4-GHz-Kanal prüfen
   (1 oder 6 ideal). Zigbee-Kanal NICHT wechseln (alle Geräte neu anlernen).
+- IDENTIFIZIERT 10.12. 16:52–16:55 (Wächter): ZTH05_1 a4c138a8b3f53353 = TREPPENHAUS SPEICHER
+  (vorher 19,1 °C / 38 %; beim Abnehmen sofort 19,5 → 25,2 °C, Feuchte 38 → 67 %; die anderen zwei unverändert).
+  Noch offen: TH02Z a4c13829dfc9b6a6 (7,2 °C / 77 %) und ZTH05_1 a4c1388161f407cf (11 °C / 66 %).
