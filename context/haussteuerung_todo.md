@@ -199,6 +199,12 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
 ---
 
 ## Kurzfristig (naechste Session am PC)
+- [ ] AUS GESUNDHEITSCHECK 10.12. (Details notes.md):
+      - morgenbriefing.js: Soll für OG-Thermostate über current_heating_setpoint lesen (Bug, Warnungen 06:30).
+      - discovery.0 deaktivieren (läuft dauernd, 241 MB, wirft Fehler) — nur bei Bedarf starten.
+      - Disk hauspi 13 % frei, Load ~4,9 → beobachten / Umzug vorziehen?
+      - Verwaiste States + Script-Objekt puffer2_heizstab_schutz löschen.
+      - ETA ertrag_heute/leistung URIs neu suchen (liefern „xxx“), eta.solar.leistung ERR.
 - [ ] RÜCKLAUF HK/FBH — GEKLÄRT 10.12. (notes.md): hk/fbh_ruecklauf = kein Fühler („xxx“), einziger
       Rücklauf = Kessel-Rücklauf (pellets == holz). Kessel-Temp-URI /272/10921/0/0/12161 gefunden.
       [x] UMGESETZT + DEPLOYT 10.12. 16:04 (eta.js, influxdb_setup.js, telegram.js), InfluxDB-Logging bestätigt.

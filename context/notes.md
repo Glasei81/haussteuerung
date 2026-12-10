@@ -411,3 +411,28 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
   ZTH05_1 a4c138a8b3f53353 19,1 °C, ZTH05_1 a4c1388161f407cf 11 °C → Standorte von Stefan erfragen.
 - UMZUG-LOG TH01 a4c1388f0b92eb71 (für Auswertung + Ausreißer fbh_nachlauf Bad):
   - 10.12.2026 16:19 Bad OG → WOHNZIMMER OG (neben BHT-002 2c11…). Referenz-Auswertung ab ~18:30.
+
+## ioBroker Gesundheitscheck (10.12.2026 16:30, Browser-Session)
+- Host hauspi: js-controller 7.2.5, Node 22.23.5, Kernel 6.18 (Pi, 4 Kerne, 4 GB). Uptime ~5,9 Tage.
+  Load 4,9 (bei 4 Kernen = voll ausgelastet!), RAM 60 % (1,6 GB frei), Disk 1,9 GB frei von 14,4 GB (~13 %).
+  → Disk + Load beobachten; ioBroker-Umzug auf Dell/Mac mini steht ohnehin im To-do.
+- 17 Instanzen, alle aktiven laufen + verbunden: admin 8.3.15, discovery 5.2.0 (241 MB, läuft dauernd!),
+  backitup 4.0.3, shelly 12.0.0, zigbee 3.5.5, tuya 3.18.2, ws 5.1.4, telegram 6.0.2, javascript 10.4.4,
+  influxdb 5.1.8, midea 0.0.7, simple-api 3.0.7, solarlog 2.4.0. Deaktiviert: modbus, mqtt, iot, node-red.
+  Keine Adapter-Updates offen.
+- Scripts: 22, davon 20 aktiv; aus: eta_uri_scan (gewollt), puffer2_heizstab_schutz (entfernt 13.06., Objekt noch da).
+- Backup (backitup): letztes ioBroker-Backup 10.12. 02:48, nächstes 11.12. 02:48 ✓.
+- Log 10.12. 00:00–16:30: 96 warn/error, davon:
+  - discovery.0: 15× error „Cannot detect wled“ + KNX EACCES → Adapter-Bug, harmlos; discovery braucht nicht dauernd laufen.
+  - morgenbriefing.js: 06:30 getState „…occupied_heating_setpoint not found“ für die 4 OG-Thermostate
+    (BHT-002/ZHT-002 haben current_heating_setpoint) → BUG, Soll fehlt im Briefing für OG-Räume.
+  - zigbee TRV WC EG: Re-Announce + Sonoff-Attribut-Lesefehler (harmlos, beobachten).
+  - zigbee Steckdose OG a4c1380b0ec1ffff: Überlastschutz-Werte 0 < min 0,1 (Adapter-Definition, harmlos).
+  - telegram 02:10: 502 Bad Gateway (Telegram-Server, einmalig, reconnect ok).
+- Verwaiste/eingefrorene javascript.0-States (seit Mai/Juni): eta.puffer.unten/ladezustand/zustand,
+  eta.pellets.kessel/abgas/druck/verbrauch/behaelter/verriegelt, eta.aussen, solar.batterie.laedt/entlaedt,
+  solar.einspeisung.wh/bezug.wh/timestamp, solar.heizstab.puffer.watt, puffer2.heizstab_schutz.* = Reste alter
+  Script-Versionen → können weg.
+  ETA liefert „xxx“ für pellets/holz ertrag_heute + leistung (/…/14877/0/12350 bzw. 2287) und pellets.kesseldruck
+  → Leistung evtl. nur im Betrieb; ertrag_heute seit Juni NIE geliefert → URI falsch. eta.solar.leistung = ERR.
+  WMZ Holz (/272/10921/14877) hat auch: 12488 Spreizung, 2272 Durchfluss, 2274 Wassermenge, 2273 Energie.
