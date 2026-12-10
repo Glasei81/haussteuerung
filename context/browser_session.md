@@ -6,13 +6,14 @@ ioBroker noch Grafana, deshalb läuft das hier lokal.
 
 ## Start-Prompt (zum Einfügen)
 
-> Lies im Repo glasei81/haussteuerung (Branch claude/haussteuerung-setup-jm9NM) zuerst
+> Lies im Repo glasei81/haussteuerung (Branch main) zuerst
 > context/browser_session.md, context/notes.md und context/haussteuerung_todo.md.
 > Dann arbeiten wir die Liste in browser_session.md der Reihe nach ab. Vor jeder Änderung an
 > Geräten oder Grafana kurz sagen, was du änderst, und auf mein OK warten. Ergebnisse sofort in
 > context/notes.md bzw. context/changelog.md festhalten und auf den Branch pushen.
 
 ## Adressen
+- Branch: `main` (seit 10.12.2026; Umstellung Grafana/hauspi siehe notes.md „Git-Branches“).
 - ioBroker Admin: http://<hauspi-IP>:8081 (Heimnetz)
 - Grafana: http://192.168.178.130:3001 (Tailscale: http://100.95.53.64:3001), v13.0.1
 - Repo ist maßgeblich (Files over Tools). Deploy auf hauspi: Telegram `/deploy`.

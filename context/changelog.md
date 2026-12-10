@@ -298,3 +298,5 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
   eta.hk/fbh/pellets/holz.ruecklauf + puffer2.heizstab_schutz.*), Script-Objekt puffer2_heizstab_schutz gelöscht,
   discovery.0 deaktiviert (lief dauernd, 241 MB, WLED/KNX-Fehler). InfluxDB-Historie bleibt erhalten.
 - morgenbriefing.js: Soll der OG-Thermostate über current_heating_setpoint (vorher Warnungen „not found“) → /deploy.
+- Branch `main` angelegt (= Stand claude/haussteuerung-setup-jm9NM). Plan + offene Schritte (GitHub-Default,
+  Grafana Git Sync, hauspi checkout) in notes.md „Git-Branches“. browser_session.md Start-Prompt auf main.

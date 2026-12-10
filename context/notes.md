@@ -436,3 +436,13 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
   ETA liefert „xxx“ für pellets/holz ertrag_heute + leistung (/…/14877/0/12350 bzw. 2287) und pellets.kesseldruck
   → Leistung evtl. nur im Betrieb; ertrag_heute seit Juni NIE geliefert → URI falsch. eta.solar.leistung = ERR.
   WMZ Holz (/272/10921/14877) hat auch: 12488 Spreizung, 2272 Durchfluss, 2274 Wassermenge, 2273 Energie.
+
+## Git-Branches (Umstellung auf main, begonnen 10.12.2026)
+Ziel: EIN fester Branch `main` für alles — Claude-Sessions pushen dorthin, Grafana Git Sync liest ihn,
+hauspi /deploy pullt ihn. Vorher: kein main, Default = claude/haussteuerung-setup-jm9NM (Session-Branch).
+  1. [x] 10.12. main aus claude/haussteuerung-setup-jm9NM angelegt + gepusht (identischer Stand, alter Branch bleibt).
+  2. [ ] GitHub Settings → General → Default branch = main (Stefan).
+  3. [ ] Grafana Git Sync (Repository r9g7bv) Branch → main (Claude, Administration → Provisioning).
+  4. [ ] hauspi: sudo -u iobroker git -C /home/pi/haussteuerung fetch && … checkout main, dann /deploy (Stefan).
+  5. [ ] Danach nur noch auf main arbeiten; alten Branch erst löschen, wenn 2–4 erledigt sind.
+Bis Schritt 3/4 erledigt sind: Änderungen auf BEIDE Branches pushen (sonst sehen Grafana/hauspi sie nicht).
