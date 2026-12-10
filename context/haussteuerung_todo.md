@@ -201,7 +201,7 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
 ## Kurzfristig (naechste Session am PC)
 - [ ] AUS GESUNDHEITSCHECK 10.12. (Details notes.md):
       - [x] morgenbriefing.js: Soll für OG-Thermostate über current_heating_setpoint lesen (Bug, Warnungen 06:30).
-      - [x] discovery.0 deaktiviert 10.12. ( (läuft dauernd, 241 MB, wirft Fehler) — nur bei Bedarf starten.
+      - [x] discovery.0 deaktiviert 10.12. (läuft dauernd, 241 MB, wirft Fehler) — nur bei Bedarf starten.
       - Disk hauspi 13 % frei, Load ~4,9 → beobachten / Umzug vorziehen?
       - [x] erledigt 10.12.: Verwaiste States + Script-Objekt puffer2_heizstab_schutz löschen.
       - ETA ertrag_heute/leistung URIs neu suchen (liefern „xxx“), eta.solar.leistung ERR.
