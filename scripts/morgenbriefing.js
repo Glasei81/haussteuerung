@@ -94,7 +94,9 @@ function raeumeText() {
         var ist = val(id, null);
         if (ist === null) return;
         var dev  = id.substring(0, id.lastIndexOf('.'));
-        var soll = val(dev + '.occupied_heating_setpoint', null);
+        // Sonoff-TRVs: occupied_heating_setpoint, Moes BHT-002/ZHT-002 (OG): current_heating_setpoint
+        var sollId = existsState(dev + '.occupied_heating_setpoint') ? dev + '.occupied_heating_setpoint' : dev + '.current_heating_setpoint';
+        var soll = existsState(sollId) ? val(sollId, null) : null;
         var mark = (soll !== null && ist < soll - RAUM_ABWEICHUNG_K) ? ' ⚠️' : '';
         zeilen.push({ name: geraetName(id), txt: r1(ist) + ' °C' + (soll !== null ? ' (Soll ' + soll + ')' : '') + mark });
     });

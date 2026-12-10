@@ -294,3 +294,7 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
   eta.js: Kommentar + Logtext („Holz brennt / brennt nicht“) angepasst, Logik unverändert.
 - FEHLER + KORREKTUR: Kalibrierung 0 an beiden BHT-002 war falsch (vorher vermutlich −3, Gerät meldete null)
   → Anzeige +3 K, Thermostate idle. 16:15 korrigiert: Bad −2 (= TH01), Wohnzimmer −3. Beide zeigen 22,5 °C.
+- Aufräumen (Stefan „räum auf“, 16:35): 24 verwaiste javascript.0-States gelöscht (alte Script-Versionen +
+  eta.hk/fbh/pellets/holz.ruecklauf + puffer2.heizstab_schutz.*), Script-Objekt puffer2_heizstab_schutz gelöscht,
+  discovery.0 deaktiviert (lief dauernd, 241 MB, WLED/KNX-Fehler). InfluxDB-Historie bleibt erhalten.
+- morgenbriefing.js: Soll der OG-Thermostate über current_heating_setpoint (vorher Warnungen „not found“) → /deploy.
