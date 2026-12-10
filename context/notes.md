@@ -446,3 +446,20 @@ hauspi /deploy pullt ihn. Vorher: kein main, Default = claude/haussteuerung-setu
   4. [ ] hauspi: sudo -u iobroker git -C /home/pi/haussteuerung fetch && … checkout main, dann /deploy (Stefan).
   5. [ ] Danach nur noch auf main arbeiten; alten Branch erst löschen, wenn 2–4 erledigt sind.
 Bis Schritt 3/4 erledigt sind: Änderungen auf BEIDE Branches pushen (sonst sehen Grafana/hauspi sie nicht).
+
+## Zigbee-Netzwerkkarte (getMap 10.12.2026 16:50, nach Neustart hauspi)
+- 21 Geräte, alle Interview SUCCESSFUL. Koordinator Z-Stack 00124b0024c8375a (USB /dev/ttyUSB0).
+- Router (230 V): FBH Bad OG, FBH Wohnzimmer OG, Gang OG, Gang Treppenhaus (alle OG), Steckdose OG,
+  Steckdose EG (= EINZIGER Router im EG). Alle anderen = batteriebetriebene End-Geräte.
+- Koordinator sieht direkt nur: Steckdose OG 53, Steckdose EG 31, Bad OG 18, Wohnzimmer OG 1, Gang OG 1
+  → Verbindung Koordinator ↔ Mesh schwach (Werte ≪ 100). Router untereinander gut (80–168).
+  Verdacht: Dongle direkt am Pi-USB (USB3-/WLAN-Störungen) → USB-Verlängerung 1–2 m, Dongle weg vom Pi/Metall.
+- EG-End-Geräte hängen z. T. an OG-Routern: TRV Schlafzimmer EG → Bad OG (96), TRV Bad EG → Gang OG (54),
+  TRV WC EG → Wohnzimmer OG (nur 22! → erklärt Re-Announce/Lesefehler). Steckdose EG versorgt TRV Gang,
+  Küche, Wohnzimmer EG 1/2 (80–152). → EG braucht 1–2 weitere Router (Zigbee-Steckdose/Thermostat 230 V).
+- Zuordnung/Benennung: KEIN Gerät hat einen Raum (rooms = [] für alle 21, ioBroker-Aufzählung Räume leer).
+  Generische Namen ohne Ort: TH02Z a4c13829dfc9b6a6 (7 °C, Kind von Wohnzimmer OG), ZTH05_1 a4c138a8b3f53353
+  (19 °C), ZTH05_1 a4c1388161f407cf (11 °C) — einer davon Kind von Wohnzimmer OG, einer von Gang OG.
+  TH01 a4c1388f0b92eb71 heißt „Bad“, hängt aber seit 16:19 im Wohnzimmer (Karte bestätigt: Kind von
+  Wohnzimmer OG, LQI 156) → Name passt nicht mehr (Vorschlag „TH01 mobil“).
+  Modell vs. Name: „Außen Süd“ = TH02Z, „Außen Nord“ = ZTH05_1 (stimmt mit Geräten überein).
