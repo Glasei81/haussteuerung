@@ -411,6 +411,9 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
   ZTH05_1 a4c138a8b3f53353 19,1 °C, ZTH05_1 a4c1388161f407cf 11 °C → Standorte von Stefan erfragen.
 - UMZUG-LOG TH01 a4c1388f0b92eb71 (für Auswertung + Ausreißer fbh_nachlauf Bad):
   - 10.12.2026 16:19 Bad OG → WOHNZIMMER OG (neben BHT-002 2c11…). Referenz-Auswertung ab ~18:30.
+    AUSWERTUNG 19:20 (InfluxDB, 15-min-Raster, 16:45–19:15, 11 Werte): Wohnzimmer-BHT (cal −3) − TH01
+    = −0,32 … +0,18 K, Mittel −0,03 K → Kalibrierung −3 STIMMT (BHT misst in 0,5-K-Schritten, TH01 meldet
+    nur bei Änderung). Raum 22,5 → 22,8 °C, BHT erreichte Soll 23 gegen 19:00. → TH01 kann zurück ins Bad.
 
 ## ioBroker Gesundheitscheck (10.12.2026 16:30, Browser-Session)
 - Host hauspi: js-controller 7.2.5, Node 22.23.5, Kernel 6.18 (Pi, 4 Kerne, 4 GB). Uptime ~5,9 Tage.

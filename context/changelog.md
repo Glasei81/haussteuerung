@@ -302,3 +302,4 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
   Grafana Git Sync, hauspi checkout) in notes.md „Git-Branches“. browser_session.md Start-Prompt auf main.
 - Zigbee: Netzwerkkarte ausgewertet (notes.md). ZTH05_1 a4c138a8b3f53353 per Wächter als Treppenhaus Speicher
   identifiziert + umbenannt. Benennungsregel für neue Geräte festgelegt.
+- TH01-Vergleich Wohnzimmer (16:45–19:15): BHT-002 mit Kalibrierung −3 weicht im Mittel −0,03 K ab → passt.
