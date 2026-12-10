@@ -494,3 +494,6 @@ Bis Schritt 3/4 erledigt sind: Änderungen auf BEIDE Branches pushen (sonst sehe
   79,6 %), Gerät aber available + link_quality frisch (17:44) + Batterie 87 % → meldet sich, liefert aber keine
   Messwerte mehr (Sensor defekt oder Reporting weg). wetterstation.js nimmt den alten Wert weiter in den Median
   (nur Bereichsprüfung −40…60, KEINE Altersprüfung) → temperatur_korrigiert seit August verfälscht.
+- 10.12. 19:45 Waschküchen-Fühler (ohne Display, vorher NICHT in ioBroker) angelernt: neue IEEE a4c138064879806e,
+  EndDevice, nwk 14965, Interview FAILED (model unknown) → neu anlernen nah an einem Router + Taste wach halten.
+  Ausschluss: TH02Z dfc9b6a6 meldete 19:42 weiter 6,6 °C (nicht bewegt); ZTH05_1 f407cf hat LCD (nicht dieser).
