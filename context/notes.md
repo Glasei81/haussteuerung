@@ -484,4 +484,5 @@ Bis Schritt 3/4 erledigt sind: Änderungen auf BEIDE Branches pushen (sonst sehe
   Klarname (nur IDs in influxdb_setup.js, nicht in Grafana). Werte 28.11.: TH02Z dfc9b6a6 7,6 °C/52 %,
   ZTH05_1 f53353 18,5/38 (= Treppenhaus Speicher), ZTH05_1 f407cf 8,5/66. Spur: TH02Z evtl. der im Mai/Juni
   getauschte/defekte bzw. Ersatz-Fühler (Außen Süd getauscht; Juni-Chat: TH02Z 30 K daneben, Ersatz übrig).
-- 10.12. ~19:31: Stefan hat einen der beiden offenen Fühler (TH02Z dfc9b6a6 oder ZTH05_1 f407cf) in die WASCHKÜCHE EG gelegt.
+- 10.12. ~19:31: einer der beiden offenen Fühler (TH02Z dfc9b6a6 oder ZTH05_1 f407cf) hing in der WASCHKÜCHE EG (kalt),
+  ~19:33 testweise ins Wohnzimmer gelegt → wer springt, ist „Waschküche EG“.
