@@ -254,6 +254,16 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
       - [ ] sensor-Einstellung ablesen (IN/AL/OU: Raum-/Boden-/beide Fühler?) → notes.md
       - [ ] nach 2–3 Wochen: ereignisse_json auswerten, Grafana-Panel Nachlauf je Raum
       - [ ] PHASE 2: Soll = Ziel − abzug_vorschlag setzen (1×/Tag), erst Bad
+- [ ] FBH-THERMOSTATE GRUNDEINSTELLUNG (Browser-Session, Claude verantwortlich, Stefan 10.12.):
+      Bad + Wohnzimmer BHT-002 (+ neue): deadzone, sensor, local_temperature_calibration,
+      min/max_temperature_limit melden alle (null) = Werkseinstellung, nie ausgelesen.
+      1. device_query auslösen → echte Werte lesen, in notes.md festhalten.
+      2. Sinnvoll setzen: sensor = IN (Raumluft; AL nur wenn Bodenfühler verbaut + gewünscht),
+         deadzone klein (0,5–1 K), Kalibrierung 0 (später per TH01-Nachführung),
+         Limits so, dass Bad 23 °C erlaubt. Soll Bad prüfen (stand 22 statt 22,5).
+      3. Gang-ZHT-002 gleich mit ansehen.
+      Funk: Bad link_quality 12 (schwach). Neue Thermostate (wenn 230 V) wirken als Zigbee-Router
+      → danach link_quality erneut prüfen.
 - [ ] GRAFANA ↔ GITHUB (Frage Stefan 09.12.): Ziel = kein manueller JSON-Import mehr.
       Empfehlung: Dashboard-Provisioning (stabil, alle Grafana-Versionen):
       Dell: Repo klonen (z. B. ~/haussteuerung), Cronjob alle 5 min `git pull`;
