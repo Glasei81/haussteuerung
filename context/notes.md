@@ -350,3 +350,20 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
   2 Absenken mit Pumpe, 3 sonst (seit 09.12.2026, unbekannte Texte → ioBroker-Log).
 - 09.12.2026 morgens: Bad OG nach Duschen gelüftet (Fenster stark beschlagen) → Temperaturabfall
   Bad an diesem Morgen NICHT repräsentativ für die Absenkung (Ausreißer bei der Auswertung).
+
+## Grafana-Konsistenzcheck (Browser-Session 10.12.2026, nur gelesen)
+- Datenquelle überall einheitlich ffmnuysecgu0wd ✓. Zeitzone überall „browser“ (nicht Europe/Berlin).
+- Alle Queries 24 h ausgeführt. Fehler/leer:
+  - Wetter und PV › „Autarkie-Quote (%)“: Flux-Syntaxfehler (r.javascript.0.solar… statt r["…"]);
+    Formel PV/Verbrauch kann > 100 % werden (Batterie/Einspeisung nicht berücksichtigt).
+  - Wetter und PV › „Puffer 1 Temperatur (°C)“: Measurement javascript.0.solar.puffer.temperatur
+    existiert nicht → sollte eta.puffer.fuehler1–5 sein.
+  - FBH OG › Serie „FBH Rücklauf“ (javascript.0.eta.fbh.ruecklauf) leer.
+- InfluxDB (30 d): KEIN eta.hk/fbh/pellets/holz.ruecklauf geloggt (nur eta.solar.ruecklauf) →
+  Rücklauf-Vergleich (Punkt 4) nur in ioBroker möglich, nicht in Grafana.
+- „Niederschlag Raubling“ doppelt: adbnthf (Stern) und ads874c inhaltlich IDENTISCH. Dieselben
+  3 Regen-Panels stecken zusätzlich in „Wetter und PV“ (#10–12).
+- „FBH Vorlauf“-Kachel (fbh-og-handy, Repo-Datei!) fixed red ohne Schwellen.
+- Wetter und PV: 24 Panels, viele mit Default-Schwellen green/red@80 (unsichtbar, harmlos).
+- FBH-Nachlauf: erst 1–4 Werte je State in 3 Tagen → Panel noch zu früh.
+- Bad-Luftfeuchte (zigbee.0.a4c1388f0b92eb71.humidity) + alle 3 Bad-Fühler sind in InfluxDB vorhanden.
