@@ -329,6 +329,10 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
   GESETZT 10.12.2026 15:20 (OK Stefan, alle ack=true):
     Bad OG: sensor IN, deadzone 1 K, calibration 0, Soll 22 → 23 °C.
     Wohnzimmer OG: deadzone 1 K, calibration 0 (sensor IN + Soll 23 unverändert).
+    FEHLER (bemerkt 16:11 durch Stefan): Beide BHT-002 hatten offenbar Kalibrierung −3 (wie die Gang-ZHT-002),
+    Gerät meldete aber null → Setzen auf 0 hob die Anzeige um +3 K: Bad 21,5 → 24,5, Wohnzimmer 22 → 25 °C;
+    beide seither idle (glauben über Soll 23). Referenz 16:11: TH01 Bad 22,35 °C, TRV Bad 24 (am Heizkörper).
+    LEHRE: null bei calibration heißt NICHT 0 — vor dem Setzen am Gerätemenü ablesen.
     min/max_temperature_limit bewusst NICHT gesetzt (Werkseinstellung, 23 °C geht).
     Kalibrierung später ggf. per TH01-Nachführung (Idee „TH01 in jedem Raum“).
 - NUR INFO: Gang-Thermostate (ZHT-002 0xa4c138d0a5ca4495 Treppenhaus, 0xa4c1387b40e90364 Gang/
