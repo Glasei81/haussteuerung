@@ -332,6 +332,9 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
     FEHLER (bemerkt 16:11 durch Stefan): Beide BHT-002 hatten offenbar Kalibrierung −3 (wie die Gang-ZHT-002),
     Gerät meldete aber null → Setzen auf 0 hob die Anzeige um +3 K: Bad 21,5 → 24,5, Wohnzimmer 22 → 25 °C;
     beide seither idle (glauben über Soll 23). Referenz 16:11: TH01 Bad 22,35 °C, TRV Bad 24 (am Heizkörper).
+    KORRIGIERT 16:15 (OK Stefan): Bad calibration −2 (passt zum TH01), Wohnzimmer −3 (alter Wert).
+    Nach device_query 16:16: Bad-BHT 22,5 °C (TH01 22,25–22,35 ✓), Wohnzimmer-BHT 22,5 °C (keine Referenz).
+    Beide idle: mit deadzone 1 K startet das Heizen erst bei Ist ≤ Soll − 1 (Bad: ≤ 22 °C).
     LEHRE: null bei calibration heißt NICHT 0 — vor dem Setzen am Gerätemenü ablesen.
     min/max_temperature_limit bewusst NICHT gesetzt (Werkseinstellung, 23 °C geht).
     Kalibrierung später ggf. per TH01-Nachführung (Idee „TH01 in jedem Raum“).
@@ -395,3 +398,14 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
 - Nebenbefund: weitere ETA-States seit 07.06.2026 eingefroren (ts 07.06. 13:08): pellets.leistung,
   holz.leistung, holz.ertrag_heute/gestern, pellets.kesseldruck, puffer.ladezustand(13:05). eta.js
   schreibt sie offenbar nicht mehr (URI liefert evtl. „xxx“) → separat prüfen.
+
+## Fühler-Abgleich Gang/Wohnzimmer (geplant 10.12.2026)
+- Stefan will Gang-ZHT-002 (beide calibration −3, Anzeige 24–24,5) + Wohnzimmer-BHT gegen eine Referenz prüfen.
+- Außenfühler Nord/Süd NICHT dafür verwenden: wetterstation.js bildet aus ETA/Nord/Süd/WS den Median
+  für wetter.aktuell.temperatur_korrigiert → ein Innen-Fühler verfälscht die Außentemperatur
+  (Grafana, Morgenbriefing, Wärmebedarf-Signatur).
+- Stattdessen TH01 Bad (a4c1388f0b92eb71) reihum umziehen. Achtung: fbh_nachlauf.js nutzt ihn als
+  Bad-Referenz (ref), klima_logik/telegram als „Schlafzimmer“ → solange er woanders hängt, sind
+  Bad-Nachlauf-Werte ungültig (Ausreißer).
+- Weitere Temp-Fühler im Netz (Ort unklar, 10.12. 16:16): TH02Z a4c13829dfc9b6a6 7,2 °C,
+  ZTH05_1 a4c138a8b3f53353 19,1 °C, ZTH05_1 a4c1388161f407cf 11 °C → Standorte von Stefan erfragen.

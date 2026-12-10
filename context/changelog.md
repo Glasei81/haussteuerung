@@ -292,3 +292,5 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
   Einzige Warnungen: klima_logik/klima_treppe (bekannt, Klima-Geräte fehlen).
 - Korrektur Stefan: Holz-Zustand „Bereit“ = Holz eingelegt, wartet auf niedrigere Pufferladung (brennt nicht).
   eta.js: Kommentar + Logtext („Holz brennt / brennt nicht“) angepasst, Logik unverändert.
+- FEHLER + KORREKTUR: Kalibrierung 0 an beiden BHT-002 war falsch (vorher vermutlich −3, Gerät meldete null)
+  → Anzeige +3 K, Thermostate idle. 16:15 korrigiert: Bad −2 (= TH01), Wohnzimmer −3. Beide zeigen 22,5 °C.
