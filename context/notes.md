@@ -414,6 +414,7 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
     AUSWERTUNG 19:20 (InfluxDB, 15-min-Raster, 16:45–19:15, 11 Werte): Wohnzimmer-BHT (cal −3) − TH01
     = −0,32 … +0,18 K, Mittel −0,03 K → Kalibrierung −3 STIMMT (BHT misst in 0,5-K-Schritten, TH01 meldet
     nur bei Änderung). Raum 22,5 → 22,8 °C, BHT erreichte Soll 23 gegen 19:00. → TH01 kann zurück ins Bad.
+  - 10.12.2026 ~19:32 WOHNZIMMER OG → GANG (welcher Gang: OG oder Treppenhaus? offen). Auswertung ab ~20:00.
 
 ## ioBroker Gesundheitscheck (10.12.2026 16:30, Browser-Session)
 - Host hauspi: js-controller 7.2.5, Node 22.23.5, Kernel 6.18 (Pi, 4 Kerne, 4 GB). Uptime ~5,9 Tage.
@@ -483,3 +484,4 @@ Bis Schritt 3/4 erledigt sind: Änderungen auf BEIDE Branches pushen (sonst sehe
   Klarname (nur IDs in influxdb_setup.js, nicht in Grafana). Werte 28.11.: TH02Z dfc9b6a6 7,6 °C/52 %,
   ZTH05_1 f53353 18,5/38 (= Treppenhaus Speicher), ZTH05_1 f407cf 8,5/66. Spur: TH02Z evtl. der im Mai/Juni
   getauschte/defekte bzw. Ersatz-Fühler (Außen Süd getauscht; Juni-Chat: TH02Z 30 K daneben, Ersatz übrig).
+- 10.12. ~19:31: Stefan hat einen der beiden offenen Fühler (TH02Z dfc9b6a6 oder ZTH05_1 f407cf) in die WASCHKÜCHE EG gelegt.
