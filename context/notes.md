@@ -463,3 +463,8 @@ Bis Schritt 3/4 erledigt sind: Änderungen auf BEIDE Branches pushen (sonst sehe
   TH01 a4c1388f0b92eb71 heißt „Bad“, hängt aber seit 16:19 im Wohnzimmer (Karte bestätigt: Kind von
   Wohnzimmer OG, LQI 156) → Name passt nicht mehr (Vorschlag „TH01 mobil“).
   Modell vs. Name: „Außen Süd“ = TH02Z, „Außen Nord“ = ZTH05_1 (stimmt mit Geräten überein).
+- Ergänzung 16:53: Stick hängt bereits an USB-Hub mit ~0,5 m Abstand zum Pi (Stefan). Pi + Koordinator stehen
+  im SPEICHER, alle Router in OG/EG → schwacher Koordinator-Link = Entfernung/Decke. Plan Stefan: Zigbee-
+  Router-Steckdose (wie Steckdose OG) in den Speicher. Adapter-Config: Kanal 25, PAN 9095, Sendeleistung
+  19 dBm (nahe Max.). Kanal 25 (2475 MHz) überlappt WLAN-Kanal 12/13 → Fritzbox-2,4-GHz-Kanal prüfen
+  (1 oder 6 ideal). Zigbee-Kanal NICHT wechseln (alle Geräte neu anlernen).
