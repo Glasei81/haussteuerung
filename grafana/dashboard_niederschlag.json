@@ -16,7 +16,7 @@
           "enable": true,
           "hide": true,
           "iconColor": "rgba(0, 211, 255, 1)",
-          "name": "Annotations \u0026 Alerts",
+          "name": "Annotations & Alerts",
           "type": "dashboard"
         }
       ]
@@ -127,7 +127,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.wetter.aktuell.regen_rate\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.wetter.aktuell.regen_rate\")\n  |> filter(fn: (r) => r._field == \"value\")",
             "refId": "A"
           }
         ],
@@ -229,7 +229,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.wetter.aktuell.regen_gesamt\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.wetter.aktuell.regen_gesamt\")\n  |> filter(fn: (r) => r._field == \"value\")",
             "refId": "A"
           }
         ],
@@ -314,7 +314,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.wetter.aktuell.regen_gesamt\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")\n  |\u003e aggregateWindow(every: 1d, fn: max, createEmpty: false)\n  |\u003e map(fn: (r) =\u003e ({r with _field: \"Tagessumme (mm)\"}))",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.wetter.aktuell.regen_gesamt\")\n  |> filter(fn: (r) => r._field == \"value\")\n  |> aggregateWindow(every: 1d, fn: max, createEmpty: false)\n  |> map(fn: (r) => ({r with _field: \"Tagessumme (mm)\"}))",
             "refId": "A"
           }
         ],
@@ -347,7 +347,7 @@
         "1d"
       ]
     },
-    "timezone": "browser",
+    "timezone": "Europe/Berlin",
     "title": "Niederschlag Raubling"
   }
 }

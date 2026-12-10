@@ -276,7 +276,11 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
       ohne Feature-Flag/stabil verfügbar (Administration → Provisioning). Noch offen:
       docker run vs. compose (Mounts) → docker ps / docker inspect auf dem Dell.
       Mit dem Konsistenzcheck zusammen machen (Dashboards müssen feste uid haben, kein id).
-- [ ] GRAFANA-KONSISTENZCHECK in einer Chrome-Session mit Claude (Claude in Chrome, am PC
+- [x] GRAFANA-KONSISTENZCHECK Teil 1 erledigt 10.12. (Befund notes.md, Fixes changelog.md).
+      OFFEN (bewusst verschoben, neue Funktionen): Bad OG aus 3 Fühlern (Median + Band) +
+      Bad-Luftfeuchte-Panel; FBH-Nachlauf-Panel (erst wenn genug Ereignisse); Puffer-2-Serien
+      mit Klarnamen; Regen-Panels in „Wetter und PV“ doppelt zu „Niederschlag“ → eins davon entfernen?
+- [ ] (ursprüngliche Liste) GRAFANA-KONSISTENZCHECK in einer Chrome-Session mit Claude (Claude in Chrome, am PC
       im Heimnetz/Tailscale, Grafana http://192.168.178.130:3001). Alle Dashboards durchgehen:
       - Liste aller Dashboards in Grafana vs. Repo-Ordner grafana/ (fehlende exportieren →
         Repo = Quelle der Wahrheit; doppelte/veraltete löschen)

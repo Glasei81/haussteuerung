@@ -16,7 +16,7 @@
           "enable": true,
           "hide": true,
           "iconColor": "rgba(0, 211, 255, 1)",
-          "name": "Annotations \u0026 Alerts",
+          "name": "Annotations & Alerts",
           "type": "dashboard"
         }
       ]
@@ -118,7 +118,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.solar.pv.watt\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")\n  |\u003e aggregateWindow(every: 5m, fn: mean, createEmpty: false)",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.solar.pv.watt\")\n  |> filter(fn: (r) => r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)",
             "refId": "A"
           }
         ],
@@ -216,7 +216,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.eta.puffer.oben\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.eta.puffer.oben\")\n  |> filter(fn: (r) => r._field == \"value\")",
             "refId": "A"
           }
         ],
@@ -314,7 +314,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.eta.warmwasser.oben\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.eta.warmwasser.oben\")\n  |> filter(fn: (r) => r._field == \"value\")",
             "refId": "A"
           }
         ],
@@ -413,7 +413,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.eta.aussen.temperatur\" \n      or r._measurement == \"javascript.0.wetter.aktuell.temperatur\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.eta.aussen.temperatur\" \n      or r._measurement == \"javascript.0.wetter.aktuell.temperatur\")\n  |> filter(fn: (r) => r._field == \"value\")",
             "refId": "A"
           }
         ],
@@ -511,7 +511,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.solar.batterie.soc\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")\n  |\u003e aggregateWindow(every: 5m, fn: mean, createEmpty: false)",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.solar.batterie.soc\")\n  |> filter(fn: (r) => r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)",
             "refId": "A"
           }
         ],
@@ -609,7 +609,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.wetter.aktuell.druck\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.wetter.aktuell.druck\")\n  |> filter(fn: (r) => r._field == \"value\")",
             "refId": "A"
           }
         ],
@@ -707,7 +707,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.wetter.aktuell.feuchte\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.wetter.aktuell.feuchte\")\n  |> filter(fn: (r) => r._field == \"value\")",
             "refId": "A"
           }
         ],
@@ -805,7 +805,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.wetter.aktuell.solar\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.wetter.aktuell.solar\")\n  |> filter(fn: (r) => r._field == \"value\")",
             "refId": "A"
           }
         ],
@@ -903,7 +903,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.wetter.aktuell.wind\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.wetter.aktuell.wind\")\n  |> filter(fn: (r) => r._field == \"value\")",
             "refId": "A"
           }
         ],
@@ -1001,7 +1001,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.wetter.aktuell.windboee\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.wetter.aktuell.windboee\")\n  |> filter(fn: (r) => r._field == \"value\")",
             "refId": "A"
           }
         ],
@@ -1108,7 +1108,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.wetter.aktuell.regen_rate\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.wetter.aktuell.regen_rate\")\n  |> filter(fn: (r) => r._field == \"value\")",
             "refId": "A"
           }
         ],
@@ -1210,7 +1210,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.wetter.aktuell.regen_gesamt\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.wetter.aktuell.regen_gesamt\")\n  |> filter(fn: (r) => r._field == \"value\")",
             "refId": "A"
           }
         ],
@@ -1311,7 +1311,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.wetter.aktuell.regen_gesamt\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")\n  |\u003e aggregateWindow(every: 1d, fn: max, createEmpty: false)\n  |\u003e map(fn: (r) =\u003e ({r with _field: \"Tagessumme (mm)\"}))",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.wetter.aktuell.regen_gesamt\")\n  |> filter(fn: (r) => r._field == \"value\")\n  |> aggregateWindow(every: 1d, fn: max, createEmpty: false)\n  |> map(fn: (r) => ({r with _field: \"Tagessumme (mm)\"}))",
             "refId": "A"
           }
         ],
@@ -1382,7 +1382,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.solar.pv.today\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")\n  |\u003e last()",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.solar.pv.today\")\n  |> filter(fn: (r) => r._field == \"value\")\n  |> last()",
             "refId": "A"
           }
         ],
@@ -1483,7 +1483,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.solar.verbrauch.watt\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")\n  |\u003e aggregateWindow(every: 5m, fn: mean, createEmpty: false)",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.solar.verbrauch.watt\")\n  |> filter(fn: (r) => r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)",
             "refId": "A"
           }
         ],
@@ -1585,7 +1585,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.solar.netz.watt\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")\n  |\u003e aggregateWindow(every: 5m, fn: mean, createEmpty: false)",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.solar.netz.watt\")\n  |> filter(fn: (r) => r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)",
             "refId": "A"
           }
         ],
@@ -1687,7 +1687,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.solar.batterie.watt\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")\n  |\u003e aggregateWindow(every: 5m, fn: mean, createEmpty: false)",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.solar.batterie.watt\")\n  |> filter(fn: (r) => r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)",
             "refId": "A"
           }
         ],
@@ -1704,16 +1704,7 @@
             "color": {
               "mode": "thresholds"
             },
-            "mappings": [
-              {
-                "options": {
-                  "color": "green",
-                  "index": 0,
-                  "text": "Autarkie"
-                },
-                "type": "value"
-              }
-            ],
+            "mappings": [],
             "thresholds": {
               "mode": "absolute",
               "steps": [
@@ -1735,7 +1726,10 @@
                 }
               ]
             },
-            "unit": "percent"
+            "unit": "percent",
+            "min": 0,
+            "max": 100,
+            "decimals": 0
           },
           "overrides": []
         },
@@ -1766,16 +1760,17 @@
         "pluginVersion": "13.0.1+security-01",
         "targets": [
           {
+            "refId": "A",
             "datasource": {
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: -1d)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.solar.pv.watt\" or r._measurement == \"javascript.0.solar.verbrauch.watt\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")\n  |\u003e aggregateWindow(every: 5m, fn: mean, createEmpty: false)\n  |\u003e pivot(rowKey: \"_time\", columnKey: \"_measurement\", valueColumn: \"_value\")\n  |\u003e map(fn: (r) =\u003e ({ r with _value: if r.javascript.0.solar.verbrauch.watt \u003e 0 then (r.javascript.0.solar.pv.watt / r.javascript.0.solar.verbrauch.watt) * 100.0 else 0.0 }))\n  |\u003e last()",
-            "refId": "A"
+            "query": "netz = from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.solar.netz.watt\" and r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)\n  |> map(fn: (r) => ({_time: r._time, bezug: if float(v: r._value) > 0.0 then float(v: r._value) else 0.0}))\nverb = from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.solar.verbrauch.watt\" and r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)\n  |> map(fn: (r) => ({_time: r._time, verbrauch: float(v: r._value)}))\njoin(tables: {n: netz, v: verb}, on: [\"_time\"])\n  |> reduce(identity: {b: 0.0, v: 0.0}, fn: (r, accumulator) => ({b: accumulator.b + r.bezug, v: accumulator.v + r.verbrauch}))\n  |> map(fn: (r) => ({_value: if r.v > 0.0 then (1.0 - r.b / r.v) * 100.0 else 0.0}))"
           }
         ],
-        "title": "Autarkie-Quote (%)",
-        "type": "stat"
+        "title": "Autarkie (gewählter Zeitraum, %)",
+        "type": "stat",
+        "description": "Anteil des Hausverbrauchs, der NICHT aus dem Netz kam: 100 × (1 − Σ Netzbezug / Σ Verbrauch), 5-min-Mittel."
       },
       {
         "datasource": {
@@ -1872,7 +1867,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.solar.heizstab.puffer_watt\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")\n  |\u003e aggregateWindow(every: 5m, fn: mean, createEmpty: false)",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.solar.heizstab.puffer_watt\")\n  |> filter(fn: (r) => r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)",
             "refId": "A"
           }
         ],
@@ -1974,7 +1969,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.solar.heizstab.ww_watt\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")\n  |\u003e aggregateWindow(every: 5m, fn: mean, createEmpty: false)",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.solar.heizstab.ww_watt\")\n  |> filter(fn: (r) => r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)",
             "refId": "A"
           }
         ],
@@ -2072,12 +2067,44 @@
         "pluginVersion": "13.0.1+security-01",
         "targets": [
           {
+            "refId": "A",
             "datasource": {
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.solar.puffer.temperatur\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")\n  |\u003e aggregateWindow(every: 5m, fn: mean, createEmpty: false)",
-            "refId": "A"
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.eta.puffer.fuehler1\" and r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Fühler 1 (oben)\"})"
+          },
+          {
+            "refId": "B",
+            "datasource": {
+              "type": "influxdb",
+              "uid": "ffmnuysecgu0wd"
+            },
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.eta.puffer.fuehler2\" and r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Fühler 2\"})"
+          },
+          {
+            "refId": "C",
+            "datasource": {
+              "type": "influxdb",
+              "uid": "ffmnuysecgu0wd"
+            },
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.eta.puffer.fuehler3\" and r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Fühler 3 (Mitte)\"})"
+          },
+          {
+            "refId": "D",
+            "datasource": {
+              "type": "influxdb",
+              "uid": "ffmnuysecgu0wd"
+            },
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.eta.puffer.fuehler4\" and r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Fühler 4\"})"
+          },
+          {
+            "refId": "E",
+            "datasource": {
+              "type": "influxdb",
+              "uid": "ffmnuysecgu0wd"
+            },
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.eta.puffer.fuehler5\" and r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Fühler 5 (unten)\"})"
           }
         ],
         "title": "Puffer 1 Temperatur (°C)",
@@ -2178,7 +2205,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.eta.puffer2.oben\" or r._measurement == \"javascript.0.eta.puffer2.mitte\" or r._measurement == \"javascript.0.eta.puffer2.unten\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")\n  |\u003e aggregateWindow(every: 5m, fn: mean, createEmpty: false)",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.eta.puffer2.oben\" or r._measurement == \"javascript.0.eta.puffer2.mitte\" or r._measurement == \"javascript.0.eta.puffer2.unten\")\n  |> filter(fn: (r) => r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)",
             "refId": "A"
           }
         ],
@@ -2280,7 +2307,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.eta.puffer.ladung\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")\n  |\u003e aggregateWindow(every: 5m, fn: mean, createEmpty: false)",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.eta.puffer.ladung\")\n  |> filter(fn: (r) => r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)",
             "refId": "A"
           }
         ],
@@ -2382,7 +2409,7 @@
               "type": "influxdb",
               "uid": "ffmnuysecgu0wd"
             },
-            "query": "from(bucket: \"wetter\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"javascript.0.eta.puffer2.ladung\")\n  |\u003e filter(fn: (r) =\u003e r._field == \"value\")\n  |\u003e aggregateWindow(every: 5m, fn: mean, createEmpty: false)",
+            "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"javascript.0.eta.puffer2.ladung\")\n  |> filter(fn: (r) => r._field == \"value\")\n  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)",
             "refId": "A"
           }
         ],
@@ -2415,7 +2442,7 @@
         "1d"
       ]
     },
-    "timezone": "browser",
+    "timezone": "Europe/Berlin",
     "title": "Wetter und PV"
   }
 }

@@ -273,3 +273,10 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
 - Grafana Git Sync eingerichtet (v13, ohne Feature-Flag): Repo-Ordner grafana/ → Grafana-Ordner
   „Haussteuerung“, read only, 60 s. Alte FBH-Dashboards (UI-Import) gelöscht, aus dem Repo neu angelegt.
   wetter_pv/niederschlag-JSON vom Sync abgelehnt (v2-spec ohne Metadaten) → in Konsistenzcheck neu exportieren.
+- Grafana: „Wetter und PV“ + „Niederschlag Raubling“ per Git-Sync-Dateischnittstelle ins Repo
+  (Format apiVersion/kind/metadata/spec, gleiche uid adbdgzc/adbnthf), UI-Originale gelöscht,
+  Duplikat ads874c gelöscht. Alle 4 Dashboards jetzt im Git-Sync-Ordner, wieder read only.
+- Grafana-Korrekturen (Repo): Zeitzone überall Europe/Berlin; Autarkie neu = 100·(1 − ΣNetzbezug/ΣVerbrauch)
+  im gewählten Zeitraum (alter Flux-Syntaxfehler); Puffer 1 Temperatur = eta.puffer.fuehler1–5
+  (alter Datenpunkt existierte nicht); FBH-Detail ohne leere Linie „FBH Rücklauf“;
+  FBH-Handy Vorlauf-Kachel neutral statt rot.
