@@ -95,10 +95,14 @@ on({id: 'telegram.0.communicate.request', change: 'any'}, function(obj) {
             '🌡️ Außen: ' + aussen + ' °C\n\n' +
 
             '♨️ Heizkreise\n' +
-            '  HK: ' + safeState('eta.hk.vorlauf','?') + '→' + safeState('eta.hk.ruecklauf','?') + ' °C (' + safeState('eta.hk.zustand','-') + ')\n' +
-            '  FBH: ' + safeState('eta.fbh.vorlauf','?') + '→' + safeState('eta.fbh.ruecklauf','?') + ' °C (' + safeState('eta.fbh.zustand','-') + ')\n\n' +
+            '  HK: VL ' + safeState('eta.hk.vorlauf','?') + ' °C (' + safeState('eta.hk.zustand','-') + ')\n' +
+            '  FBH: VL ' + safeState('eta.fbh.vorlauf','?') + ' °C (' + safeState('eta.fbh.zustand','-') + ')\n\n' +
 
             '🔥 Kessel\n' +
+            '  ' + safeState('eta.kessel.temperatur','?') + ' °C · RL ' + safeState('eta.kessel.ruecklauf','?') +
+                ' °C · Δ ' + safeState('eta.kessel.spreizung','?') + ' K' +
+                (safeState('eta.kessel.spreizung_zu_hoch', false) ? ' ⚠️ > 10 K' : '') +
+                ' · Abgas ' + safeState('eta.kessel.abgas','?') + ' °C\n' +
             '  Pellets: ' + (safeState('eta.pellets.gesperrt', false) ? 'GESPERRT' : 'FREI') +
                 ' (' + safeState('eta.pellets.modus','-') + ') · ' + safeState('eta.pellets.leistung',0) + ' kW · heute ' + safeState('eta.pellets.ertrag_heute',0) + ' kWh\n' +
             '  Scheitholz: ' + safeState('eta.holz.leistung',0) + ' kW · heute ' + safeState('eta.holz.ertrag_heute',0) + ' kWh\n' +

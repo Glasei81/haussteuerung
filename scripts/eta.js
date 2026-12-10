@@ -1,7 +1,7 @@
 // ============================================
 // ETA Script — Heizungssteuerung
 // Liest ETA REST API alle 5 Minuten
-// URIs aus /user/menu analysiert: 05.06.2026
+// URIs aus /user/menu analysiert: 05.06.2026, Kessel/Rücklauf neu: 10.12.2026
 // ============================================
 
 var http = require('http');
@@ -35,12 +35,10 @@ var ETA_DATENPUNKTE = [
 
     // --- Heizkreis HK (/121/10101) — Heizkörper EG ---
     ['hk_vorlauf',              '/121/10101/0/0/12241',      'eta.hk.vorlauf',               'HK Vorlauf',                  '°C',  'value.temperature', 'number'],
-    ['hk_ruecklauf',            '/121/10101/0/0/12220',      'eta.hk.ruecklauf',             'HK Rücklauf',                 '°C',  'value.temperature', 'number'],
     ['hk_zustand',              '/121/10101/0/0/12090',      'eta.hk.zustand',               'HK Zustand',                  '',    'text',              'string'],
 
     // --- Heizkreis FBH (/121/10102) — Fußbodenheizung 1.OG ---
     ['fbh_vorlauf',             '/121/10102/0/0/12241',      'eta.fbh.vorlauf',              'FBH Vorlauf',                 '°C',  'value.temperature', 'number'],
-    ['fbh_ruecklauf',           '/121/10102/0/0/12220',      'eta.fbh.ruecklauf',            'FBH Rücklauf',                '°C',  'value.temperature', 'number'],
     ['fbh_zustand',             '/121/10102/0/0/12090',      'eta.fbh.zustand',              'FBH Zustand',                 '',    'text',              'string'],
 
     // --- Solar (/121/10221) ---
@@ -60,7 +58,6 @@ var ETA_DATENPUNKTE = [
     ['pellets_volllaststunden', '/264/10891/0/0/12153',      'eta.pellets.volllaststunden',  'Pellets Volllaststunden',     'h',   'value',             'number'],
     ['pellets_verbrauch',       '/264/10891/0/0/12016',      'eta.pellets.verbrauch_gesamt', 'Pellets Verbrauch gesamt',    'kg',  'value',             'number'],
     ['pellets_behaelter',       '/264/10891/0/0/12011',      'eta.pellets.behaelter_inhalt', 'Pellets Behälter Inhalt',     'kg',  'value',             'number'],
-    ['pellets_ruecklauf',       '/264/10891/0/0/12220',      'eta.pellets.ruecklauf',        'Pellets Rücklauf',            '°C',  'value.temperature', 'number'],
     ['pellets_kessel_soll',     '/264/10891/0/0/12006',      'eta.pellets.kessel_soll',      'Pellets Kessel Soll',         '°C',  'value.temperature', 'number'],
     ['pellets_kesseldruck',     '/264/10891/0/0/12180',      'eta.pellets.kesseldruck',      'Pellets Kesseldruck',         'bar', 'value',             'number'],
     ['pellets_heizbetriebe',    '/264/10891/0/0/12017',      'eta.pellets.heizbetriebe',     'Pellets Heizbetriebe',        '',    'value',             'number'],
@@ -72,11 +69,20 @@ var ETA_DATENPUNKTE = [
     ['holz_ertrag_gestern',     '/272/10921/14877/0/12769',  'eta.holz.ertrag_gestern',      'Holz Ertrag gestern',         'kWh', 'value',             'number'],
     ['holz_energie_gesamt',     '/272/10921/14877/0/2273',   'eta.holz.energie_gesamt',      'Holz Energie gesamt',         'kWh', 'value',             'number'],
     ['holz_leistung',           '/272/10921/14877/0/2287',   'eta.holz.leistung',            'Holz Leistung',               'kW',  'value.power',       'number'],
-    ['holz_ruecklauf',          '/272/10921/0/0/12220',      'eta.holz.ruecklauf',           'Holz Rücklauf',               '°C',  'value.temperature', 'number'],
     ['holz_volllaststunden',    '/272/10921/0/0/12153',      'eta.holz.volllaststunden',     'Holz Volllaststunden',        'h',   'value',             'number'],
     ['holz_heizbetriebe',       '/272/10921/0/0/12017',      'eta.holz.heizbetriebe',        'Holz Heizbetriebe',           '',    'value',             'number'],
     ['holz_zuendungen',         '/272/10921/0/0/12018',      'eta.holz.zuendungen',          'Holz Zündungen',              '',    'value',             'number'],
     ['holz_kesseldruck',        '/272/10921/0/0/12180',      'eta.holz.kesseldruck',         'Holz Kesseldruck',            'bar', 'value',             'number'],
+
+    // --- Kessel (eSH = EIN Kessel für Pellets + Scheitholz, Knoten /272/10921, geklärt 10.12.2026) ---
+    // HK/FBH haben KEINE Rücklauffühler (ETA liefert "xxx"); der einzige Rücklauf ist der Kessel-Rücklauf
+    // (früher doppelt als eta.pellets.ruecklauf + eta.holz.ruecklauf gelesen).
+    ['kessel_temperatur',       '/272/10921/0/0/12161',      'eta.kessel.temperatur',        'Kessel Temperatur',           '°C',  'value.temperature', 'number'],
+    ['kessel_soll',             '/272/10921/0/0/12001',      'eta.kessel.soll',              'Kessel Soll',                 '°C',  'value.temperature', 'number'],
+    ['kessel_ruecklauf',        '/272/10921/0/0/12220',      'eta.kessel.ruecklauf',         'Kessel Rücklauf (Rücklaufanhebung)', '°C', 'value.temperature', 'number'],
+    ['kessel_wmz_vorlauf',      '/272/10921/14877/0/2271',   'eta.kessel.wmz_vorlauf',       'Kessel WMZ Vorlauf (0,1 K)',  '°C',  'value.temperature', 'number'],
+    ['kessel_wmz_ruecklauf',    '/272/10921/14877/0/11160',  'eta.kessel.wmz_ruecklauf',     'Kessel WMZ Rücklauf (0,1 K)', '°C',  'value.temperature', 'number'],
+    ['kessel_abgas',            '/272/10921/0/11110/0',      'eta.kessel.abgas',             'Kessel Abgas',                '°C',  'value.temperature', 'number'],
 
     // --- System (/121/10241) ---
     ['aussen_temp',             '/121/10241/0/0/12197',      'eta.aussen.temperatur',        'Aussentemperatur',            '°C',  'value.temperature', 'number'],
@@ -147,11 +153,63 @@ function etaLesen(uri, statePath, isString) {
     req.end();
 }
 
+// ---------------------------------------------------------------------------
+// Kessel-Spreizung (Kessel − Rücklauf). Vorgabe Monteur: im Holzbetrieb max. 10 K.
+// Wird 30 s nach jedem Abfrage-Zyklus berechnet (HTTP-Antworten sind asynchron).
+// Telegram-Hinweis nur wenn SPREIZUNG_HINWEIS_AKTIV = true (erst nach ein paar Abbränden scharf
+// schalten — bis dahin nur loggen/Grafana). Dann: Holz heizt + Spreizung > 10 K in 2 Zyklen
+// hintereinander → 1 Hinweis, danach 2 h Pause.
+// ---------------------------------------------------------------------------
+var SPREIZUNG_MAX_K         = 10;
+var SPREIZUNG_HINWEIS_AKTIV = false;
+var SPREIZUNG_COOLDOWN_MS   = 2 * 60 * 60 * 1000;
+createState('eta.kessel.spreizung', 0, { name: 'Kessel Spreizung (Kessel − Rücklauf)', type: 'number', unit: 'K', role: 'value', read: true, write: false });
+createState('eta.kessel.spreizung_zu_hoch', false, { name: 'Spreizung > ' + SPREIZUNG_MAX_K + ' K im Holzbetrieb', type: 'boolean', role: 'indicator', read: true, write: false });
+var spreizungZaehler = 0;
+var spreizungLetzterHinweis = 0;
+var holzZustandGemeldet = {};
+
+function holzHeizt(text) {
+    // Texte im Holzbetrieb noch nicht bestätigt (10.12.: Ruhe = "Bereit") → neue Texte werden geloggt.
+    var t = String(text || '').toLowerCase();
+    return t.indexOf('heiz') >= 0 || t.indexOf('anheiz') >= 0 || t.indexOf('ausbrand') >= 0 || t.indexOf('glut') >= 0;
+}
+
+function spreizungPruefen() {
+    var k = getState('javascript.0.eta.kessel.temperatur');
+    var r = getState('javascript.0.eta.kessel.ruecklauf');
+    if (!k || !r || typeof k.val !== 'number' || typeof r.val !== 'number') return;
+    // Werte müssen aus diesem Zyklus stammen (nicht eingefroren)
+    if (Date.now() - k.ts > 10 * 60 * 1000 || Date.now() - r.ts > 10 * 60 * 1000) return;
+    var spreizung = Math.round((k.val - r.val) * 10) / 10;
+    setState('javascript.0.eta.kessel.spreizung', { val: spreizung, ack: true });
+
+    var hz = getState('javascript.0.eta.holz.zustand');
+    var zustand = hz ? hz.val : '';
+    if (zustand && !holzZustandGemeldet[zustand]) {
+        holzZustandGemeldet[zustand] = true;
+        log('ETA Holz-Zustand "' + zustand + '" → ' + (holzHeizt(zustand) ? 'Holzbetrieb' : 'kein Holzbetrieb') + ' (Kessel ' + k.val + ' / RL ' + r.val + ' °C)');
+    }
+    var zuHoch = holzHeizt(zustand) && spreizung > SPREIZUNG_MAX_K;
+    spreizungZaehler = zuHoch ? spreizungZaehler + 1 : 0;
+    setState('javascript.0.eta.kessel.spreizung_zu_hoch', { val: spreizungZaehler >= 2, ack: true });
+
+    if (spreizungZaehler === 2) {
+        log('Kessel-Spreizung ' + spreizung + ' K > ' + SPREIZUNG_MAX_K + ' K im Holzbetrieb (Kessel ' + k.val + ' / RL ' + r.val + ' °C)', 'warn');
+        if (SPREIZUNG_HINWEIS_AKTIV && Date.now() - spreizungLetzterHinweis > SPREIZUNG_COOLDOWN_MS) {
+            spreizungLetzterHinweis = Date.now();
+            sendTo('telegram.0', '🔥 Holzkessel: Spreizung ' + spreizung + ' K (Kessel ' + k.val + ' °C / Rücklauf ' + r.val +
+                ' °C) — Vorgabe max. ' + SPREIZUNG_MAX_K + ' K. Rücklaufanhebung prüfen.');
+        }
+    }
+}
+
 function alleEtaWerteLesen() {
     ETA_DATENPUNKTE.forEach(function(dp) {
         if (dp[1] === null) return;
         etaLesen(dp[1], dp[2], dp[6] === 'string');
     });
+    setTimeout(spreizungPruefen, 30000);
 }
 
 alleEtaWerteLesen();

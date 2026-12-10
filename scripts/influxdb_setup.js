@@ -50,12 +50,15 @@ var DATENPUNKTE = [
     { id: 'javascript.0.eta.warmwasser.oben',       opt: OPT_NORMAL  },
     { id: 'javascript.0.eta.warmwasser.unten',      opt: OPT_NORMAL  },  // Stratifikation im WW-Speicher
 
-    // Heizkreise — Spreizung = Wärmeleistung ohne Durchflusssensor
-    // → Vorlauf − Rücklauf × const = näherungsweise Heizleistung
+    // Heizkreise — nur Vorlauffühler (HK/FBH haben KEINEN Rücklauffühler, geklärt 10.12.2026)
     { id: 'javascript.0.eta.hk.vorlauf',            opt: OPT_NORMAL  },  // Heizkörper EG
-    { id: 'javascript.0.eta.hk.ruecklauf',          opt: OPT_NORMAL  },
     { id: 'javascript.0.eta.fbh.vorlauf',           opt: OPT_NORMAL  },  // Fußbodenheizung OG
-    { id: 'javascript.0.eta.fbh.ruecklauf',         opt: OPT_NORMAL  },
+
+    // Kessel (Pellets + Holz gemeinsam) — Rücklaufanhebung + Spreizung (Vorgabe ≤ 10 K im Holzbetrieb)
+    { id: 'javascript.0.eta.kessel.temperatur',     opt: OPT_NORMAL  },
+    { id: 'javascript.0.eta.kessel.ruecklauf',      opt: OPT_NORMAL  },
+    { id: 'javascript.0.eta.kessel.spreizung',      opt: OPT_NORMAL  },
+    { id: 'javascript.0.eta.kessel.abgas',          opt: OPT_NORMAL  },  // zeigt Abbrand-Verlauf
     { id: 'javascript.0.eta.hk.zustand_num',        opt: OPT_NORMAL  },  // 0 Aus / 1 Heizen / 2 Absenken / 3 sonst (eta.js)
     { id: 'javascript.0.eta.fbh.zustand_num',       opt: OPT_NORMAL  },  // FBH: 0 = Aus = Pumpe steht
 
@@ -262,9 +265,9 @@ var DATENPUNKTE = [
 //   eta.pellets.zustand / holz.zustand
 //                            → Text-Felder, nicht für Zeitreihen geeignet
 //                              (in ioBroker Admin lesbar, kein InfluxDB-Wert)
-//   eta.pellets.kessel_soll / eta.pellets.ruecklauf / eta.holz.ruecklauf
-//                            → wenig Aussagekraft, Rücklauf-Wert nicht für Spreizung
-//                              relevant (keine Pumpensteuerung unsererseits)
+//   eta.pellets.kessel_soll / eta.kessel.soll / eta.kessel.wmz_vorlauf / wmz_ruecklauf
+//                            → Soll ändert sich kaum; WMZ-Werte redundant zu kessel.temperatur/ruecklauf
+//                              (eta.pellets/holz.ruecklauf gibt es seit 10.12.2026 nicht mehr → eta.kessel.ruecklauf)
 //   eta.holz.zuendungen / holz.kesseldruck
 //                            → Holz-Kesseldruck nicht aussagekräftig (Naturzug)
 //   solar.switch             → boolean, kein Trend

@@ -280,3 +280,9 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
   im gewählten Zeitraum (alter Flux-Syntaxfehler); Puffer 1 Temperatur = eta.puffer.fuehler1–5
   (alter Datenpunkt existierte nicht); FBH-Detail ohne leere Linie „FBH Rücklauf“;
   FBH-Handy Vorlauf-Kachel neutral statt rot.
+- Scripts Rücklauf/Kessel (Punkt 4): eta.js ohne hk/fbh/pellets/holz_ruecklauf, neu eta.kessel.{temperatur,
+  soll,ruecklauf,wmz_vorlauf,wmz_ruecklauf,abgas} + berechnet eta.kessel.spreizung / spreizung_zu_hoch
+  (Holzbetrieb + > 10 K in 2 Zyklen). Telegram-Hinweis vorbereitet, aber AUS (SPREIZUNG_HINWEIS_AKTIV=false),
+  neue Holz-Zustandstexte werden geloggt. influxdb_setup.js loggt Kessel-Werte statt HK/FBH-Rücklauf.
+  telegram.js /status: HK/FBH nur Vorlauf, Kessel-Zeile mit RL, Δ und Abgas.
+  Alte States eta.hk/fbh/pellets/holz.ruecklauf bleiben als Leichen in ioBroker (manuell löschbar).
