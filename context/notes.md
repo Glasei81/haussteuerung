@@ -367,3 +367,25 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
 - Wetter und PV: 24 Panels, viele mit Default-Schwellen green/red@80 (unsichtbar, harmlos).
 - FBH-Nachlauf: erst 1–4 Werte je State in 3 Tagen → Panel noch zu früh.
 - Bad-Luftfeuchte (zigbee.0.a4c1388f0b92eb71.humidity) + alle 3 Bad-Fühler sind in InfluxDB vorhanden.
+
+## Rücklauf / Kessel (ETA, gelesen 10.12.2026 ~15:55, Kessel „Bereit“, kein Holzbetrieb)
+- eta.hk.ruecklauf (/121/10101/0/0/12220) + eta.fbh.ruecklauf (/121/10102/0/0/12220): ETA liefert „xxx“
+  = KEIN Fühler. States stehen seit 07.06.2026 auf 0. → Stefans Aussage bestätigt: Heizkreise haben
+  nur Vorlauffühler. hk/fbh-Rücklauf sind auch nicht in InfluxDB.
+- eta.pellets.ruecklauf (/264/10891/0/0/12220) == eta.holz.ruecklauf (/272/10921/0/0/12220) = 44 °C
+  → EIN gemeinsamer Kessel-Rücklauffühler (eSH = ein Kessel, zwei Brennräume).
+- ETA-Menü (/user/menu, im Browser gelesen) Scheitholz-Knoten /272/10921:
+  | URI | Name | Wert |
+  |---|---|---|
+  | /272/10921/0/0/12161 | Kessel (Temperatur) | 48 °C (= /264/10891/0/0/12161, gemeinsam) |
+  | /272/10921/0/0/12001 | Kessel Soll | 80 °C |
+  | /272/10921/0/0/12220 | Rücklauf | 44 °C |
+  | /272/10921/14877/0/2271 | WMZ Vorlauf (0,1 K) | 48,2 °C |
+  | /272/10921/14877/0/11160 | WMZ Rücklauf (0,1 K) | 43,8 °C |
+  | /272/10921/0/11163/2120 / 2121 | Rücklaufmischer Soll / Ist | 0,0 (Ruhe) / 43,8 °C |
+  | /272/10921/0/11110/0 | Abgas | 42 °C |
+  | /272/10921/0/0/12222 | Meldung „Rücklauftemperatur zu niedrig“ | – |
+  → Spreizung Kessel–Rücklauf im Ruhezustand 4 K. Vorgabe Monteur max. 10 K im Holzbetrieb.
+- Nebenbefund: weitere ETA-States seit 07.06.2026 eingefroren (ts 07.06. 13:08): pellets.leistung,
+  holz.leistung, holz.ertrag_heute/gestern, pellets.kesseldruck, puffer.ladezustand(13:05). eta.js
+  schreibt sie offenbar nicht mehr (URI liefert evtl. „xxx“) → separat prüfen.
