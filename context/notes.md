@@ -415,6 +415,9 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
     = −0,32 … +0,18 K, Mittel −0,03 K → Kalibrierung −3 STIMMT (BHT misst in 0,5-K-Schritten, TH01 meldet
     nur bei Änderung). Raum 22,5 → 22,8 °C, BHT erreichte Soll 23 gegen 19:00. → TH01 kann zurück ins Bad.
   - 10.12.2026 ~19:32 WOHNZIMMER OG → GANG (welcher Gang: OG oder Treppenhaus? offen). Auswertung ab ~20:00.
+    ZWISCHENSTAND 20:08: TH01 23,6 °C (nur 2 Meldungen, ändert sich kaum), Gang 1. OG 25,0, Gang Treppenhaus 24,5
+    (beide cal −3) → Thermostate zeigen 0,9–1,4 K MEHR als TH01 (passt zu „Verteiler heizt die Fühler“). Zu wenig
+    Daten + Gang unklar → TH01 über Nacht liegen lassen, Auswertung 11.12.; Kalibrierung erst dann (ggf. −4).
 
 ## ioBroker Gesundheitscheck (10.12.2026 16:30, Browser-Session)
 - Host hauspi: js-controller 7.2.5, Node 22.23.5, Kernel 6.18 (Pi, 4 Kerne, 4 GB). Uptime ~5,9 Tage.
