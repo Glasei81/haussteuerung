@@ -278,6 +278,11 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
   Status-Texte bestätigt 09.12. (Log): BHT-002 running_state = "idle" (aus), ZHT-002 valve_state =
   "closed" (zu). Gegenwerte vermutlich "heat" / "open" — beim ersten Wechsel im Log bestätigen.
   Achtung: Thermostat "heat" heißt nur Stellantrieb auf — Wärme kommt nur, wenn ETA-FBH-Pumpe läuft.
+  Bad-BHT-002 Stand 10.12. morgens: current_heating_setpoint 22 (Stefan meinte 22,5 → am Display
+  prüfen), preset = hold (manuell, kein Wochenplan), system_mode heat, running_state heat,
+  local_temperature 21,5. deadzone/sensor/calibration/min-max-Limit = null (vom Gerät nie
+  gemeldet → Werkseinstellung). link_quality nur 12 (schwach!) → Meldungen können verloren gehen;
+  "idle" am 09.12. 19:13 evtl. veraltet. → Funkverbindung beobachten/verbessern.
 - NUR INFO: Gang-Thermostate (ZHT-002 0xa4c138d0a5ca4495 Treppenhaus, 0xa4c1387b40e90364 Gang/
   Schlafzimmer) immer 24–26 °C: Verteiler + Versorgungsleitungen aller Räume laufen dort vorbei,
   Gang hat kaum Außenwand → kein Regel-/Komfortproblem.
