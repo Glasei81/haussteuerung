@@ -39,6 +39,14 @@ Datei: `/etc/systemd/system/iobroker.service.d/override.conf`
 - URL: http://192.168.178.130:3001 (unterwegs per Tailscale: http://100.95.53.64:3001)
 - Version: v13.0.1+security-01 (Stand 09.12.2026), läuft als Docker auf dem Dell
   (docker run vs. compose noch offen → docker inspect)
+- 10.12.2026 (Browser-Session): Git Sync in v13 OHNE Feature-Flag verfügbar (Toggle provisioning=true,
+  Repo-Typen git/github/local, Ziel nur „folder“, max. 10 Repos). Noch kein Repo verbunden.
+  Datenquelle: nur EINE — InfluxDB uid ffmnuysecgu0wd, Flux, http://influxdb:8086 (Docker-Netz → vermutl. compose).
+  Dashboards in Grafana (alle im Root-Ordner): fbh-og-absenkung, fbh-og-handy, adbnthf + ads874c
+  (2× „Niederschlag Raubling“ = Duplikat!), adbdgzc „Wetter und PV“.
+  Repo grafana/: FBH-JSONs klassisch mit uid; niederschlag/wetter_pv nur v2-spec OHNE uid/metadata
+  → für Git Sync neu exportieren (vollständige Ressource).
+  Default-Branch des Repos = claude/haussteuerung-setup-jm9NM (es gibt kein main).
 - Dashboard vorhanden: 10 Panels (Stand 21.05.2026)
 
 ---
