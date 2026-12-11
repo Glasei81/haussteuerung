@@ -24,6 +24,10 @@ Jeden Punkt: erst nur ansehen + berichten, ändern nur nach OK. Ergebnis in note
 („Fühler-Abgleich Gang/Wohnzimmer“) bzw. haussteuerung_todo.md abhaken, pushen auf main
 (+ claude/haussteuerung-setup-jm9NM, solange Git-Branches-Schritt 3/4 offen).
 
+0. **ZUERST (11.12. 11:11):** Laut Dashboard kamen die Kalibrierungen an BEIDEN Gang-Thermostaten nicht an
+   (Anzeige unverändert 24,5–25 °C). Je Gerät: ack-Status `local_temperature_calibration` (unbestätigt?),
+   link_quality, Display am Gerät. Ggf. Befehl erneut senden oder Stefan stellt am Gerät (Menü CAL) ein.
+
 1. **Gang Treppenhaus ZHT-002 `a4c138d0a5ca4495`**
    - Versehentlich auf calibration −5 gestellt, Rückstellung auf −3 kam nicht an. Entscheidung: −5 BLEIBT.
    - Prüfen: Wert in ioBroker (`local_temperature_calibration`) = Display am Gerät? Wenn ioBroker −3 zeigt,

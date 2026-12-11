@@ -440,6 +440,9 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
     11.12. vormittags Treppenhaus versehentlich auf −5 gestellt (Stefan); Rückstellung auf −3 kam nicht an.
     → BLEIBT −5 (passt zur Messung ~2,4 K). Soll Treppenhaus → 22. Kontrolle: TH01 bleibt bis abends daneben,
     Kachel „Gang Treppenhaus − TH01“ ab Umstellzeitpunkt sollte dann ±0,5 K zeigen. Gerätedisplay = Wahrheit.
+    11.12. 11:11 Dashboard: Gang 1. OG nach Umstellung 09:45 UNVERÄNDERT 24,5–25 °C, Treppenhaus nur −0,5 K kurz vor 11:00
+    → Kalibrierung offenbar NICHT angekommen (schwache Zigbee-Verbindung OG?). Prüfen: Display am Gerät,
+    ack-Status des Werts in ioBroker (rot = unbestätigt). Notfalls direkt am Gerät (Menü CAL) einstellen.
 
 ## ioBroker Gesundheitscheck (10.12.2026 16:30, Browser-Session)
 - Host hauspi: js-controller 7.2.5, Node 22.23.5, Kernel 6.18 (Pi, 4 Kerne, 4 GB). Uptime ~5,9 Tage.
