@@ -538,3 +538,7 @@ Bis Schritt 3/4 erledigt sind: Änderungen auf BEIDE Branches pushen (sonst sehe
   (10.12. per Script mit ack=false) zeigen from=zigbee.0 = vom Gerät bestätigt.
   Ist-Werte 12:12: Gang 1. OG 24,5 °C, Gang Treppenhaus 24 °C (TH01 daneben 21,9 °C → +2,1 K), beide
   valve_state closed seit Juli/Nov., link_quality Gang 1. OG 12 (schwach), Treppenhaus 57.
+  GESETZT 11.12. 12:14 per Script (ack=false, OK Stefan): beide Gang-ZHT-002 calibration −5, Soll 22.
+  Vom Gerät bestätigt (from zigbee.0): Gang 1. OG 24,5 → 22,5 °C, Gang Treppenhaus 24 → 22 °C.
+  ACHTUNG: deadzone 1 K → Ventil öffnet erst bei Anzeige ≤ 21 °C. valve_state beider Gang-Thermostate
+  seit Juli/Nov. nicht aktualisiert → fbh_nachlauf.js (nutzt valve_state) sieht Gang-Heizen evtl. nie.

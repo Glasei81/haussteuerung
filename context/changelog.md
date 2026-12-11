@@ -310,3 +310,7 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
 - Neues Dashboard `grafana/dashboard_fuehler_abgleich.json` (uid fuehler-abgleich, per Git Sync):
   je Thermostat (Gang 1. OG, Gang Treppenhaus, Wohnzimmer OG, Bad OG) mittlere Abweichung zum TH01
   im gewählten Zeitraum (15-min-Raster, fill previous) + Verlauf. Für Kalibrierung ohne Flux-Eingabe am Handy.
+
+## 11.12.2026 — Gang-Thermostate
+- Ursache „Kalibrierung kommt nicht an“: Werte waren im Admin mit ack=true gesetzt → nie gesendet.
+- Per Script (ack=false) gesetzt: Gang 1. OG + Gang Treppenhaus calibration −5, Soll 22. Anzeige jetzt 22,5 / 22 °C.
