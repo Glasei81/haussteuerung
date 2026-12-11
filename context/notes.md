@@ -554,3 +554,10 @@ Bis Schritt 3/4 erledigt sind: Änderungen auf BEIDE Branches pushen (sonst sehe
   → deadzone 1 heißt NICHT „erst 1 K unter Soll“ (meine Annahme vom 11.12. 12:14 war falsch): BHT-002 schaltet
   ca. bei Soll −0,5…0 EIN und Soll +0,5 AUS, Anzeige nur in 0,5-K-Schritten. Effektive Schaltbreite ~0,5–1 K
   um das Soll. → deadzone NICHT ändern. Gang-ZHT-002 vermutlich ähnlich (valve_state wird nicht gemeldet → offen).
+- ZIGBEE-TAB IM ADMIN ZEIGT NUR ROHES HTML (11.12. 13:58): Chrome blockiert im eingebetteten Rahmen (iframe)
+  tab_m.html alle Unter-Dateien (materialize.css, jquery, admin.js …) mit „CORS (InsecureLocalNetwork)“ =
+  Chromes neue Sperre „Zugriff aufs lokale Netzwerk“ für iframes. Kein ioBroker-/Pi-Fehler.
+  WORKAROUND: Zigbee-Seite direkt öffnen: http://hauspi:8081/adapter/zigbee/tab_m.html?instance=0 (funktioniert,
+  geprüft) – als Lesezeichen. Dauerhaft: Admin-/Zigbee-Update abwarten oder in Chrome Website-Einstellungen
+  für hauspi:8081 „Lokales Netzwerk“ erlauben. Dort auf der Gerätekarte auch „Enables/disables physical input“
+  = Kindersicherung (child_lock).
