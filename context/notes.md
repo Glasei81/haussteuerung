@@ -432,6 +432,11 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
   - 11.12.2026 ~08:10 GANG 1. OG → GANG TREPPENHAUS (neben ZHT-002 a4c138d0a5ca4495). Auswertung frühestens
     12.12. morgens im Dashboard Fühler-Abgleich (Kachel „Gang Treppenhaus − TH01“, Zeitraum ab Umzug).
     Bad-Nachlauf weiter ungültig, bis TH01 zurück im Bad.
+    11.12. ~09:45 Gang 1. OG UMGESTELLT (Stefan): calibration −5, Soll 22.
+    Treppenhaus Zwischenstand 09:32: TH01 ~22,1 vs. Thermostat 24,5 → ~2,4 K; TH01 lag 1,2 m daneben, 30 cm tiefer.
+    Plan: mittags Kachel „Gang Treppenhaus − TH01“ (Last 3 hours) → < 2,5 K: −5, sonst −6; Soll 22.
+    Stefan: gewollt, dass die Gang-Kreise dadurch wieder laufen (vorher Treppenhaus-FBH praktisch nie an).
+    Kontrolle: fbh.gang_treppe_og.heizt / fbh.gang_schlafzi_og.heizt (valve_state, InfluxDB) ab 11.12.
 
 ## ioBroker Gesundheitscheck (10.12.2026 16:30, Browser-Session)
 - Host hauspi: js-controller 7.2.5, Node 22.23.5, Kernel 6.18 (Pi, 4 Kerne, 4 GB). Uptime ~5,9 Tage.
