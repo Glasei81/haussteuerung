@@ -423,6 +423,11 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
     Auswertung Nacht 22–06 Uhr per Flux (Grafana Explore, Mittel je Fühler, 15-min-Raster mit fill previous)
     → wenn Gang-Thermostate im Mittel ≥ 0,75 K über TH01: calibration −3 → −4 (ZHT-002 nur ganze K).
     Bad-Nachlauf (fbh_nachlauf.js, ref = TH01) ist ab 10.12. 16:19 bis zur Rückkehr ins Bad UNGÜLTIG.
+    ERGEBNIS 11.12. 08:03 (Dashboard Fühler-Abgleich, letzte 12 h, TH01 neben Gang 1. OG):
+    Gang 1. OG (cal −3) zeigt im Mittel +1,7 K mehr als TH01 (TH01 nachts 23,4 → 22,8 °C, Thermostat 24,5–25).
+    → Vorschlag cal −3 → −5. FOLGE: Thermostat liest dann ~23 = Soll 23 → Gang-Kreis öffnet wieder
+    (bisher praktisch immer zu) → Gang wird wärmer, Verbrauch steigt. Daher Soll Gang mit anpassen (Stefan entscheidet).
+    Gang Treppenhaus: Wert 1,4 K NICHT gültig (TH01 lag nicht daneben) → eigener Test nötig.
 
 ## ioBroker Gesundheitscheck (10.12.2026 16:30, Browser-Session)
 - Host hauspi: js-controller 7.2.5, Node 22.23.5, Kernel 6.18 (Pi, 4 Kerne, 4 GB). Uptime ~5,9 Tage.

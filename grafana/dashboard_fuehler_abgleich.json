@@ -8,7 +8,7 @@
   ],
   "timezone": "Europe/Berlin",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "editable": true,
   "refresh": "",
   "description": "TH01 neben ein Thermostat legen, Zeitraum oben auf die Liegezeit stellen (mind. einige Stunden, nachts am ruhigsten). Kachel zeigt, wie viel das Thermostat zu viel/zu wenig anzeigt.",
@@ -360,8 +360,8 @@
         "overrides": [
           {
             "matcher": {
-              "id": "byName",
-              "options": "zigbee.0.a4c1388f0b92eb71.temperature"
+              "id": "byRegexp",
+              "options": ".*a4c1388f0b92eb71.*"
             },
             "properties": [
               {
@@ -383,8 +383,8 @@
           },
           {
             "matcher": {
-              "id": "byName",
-              "options": "zigbee.0.a4c1387b40e90364.local_temperature"
+              "id": "byRegexp",
+              "options": ".*a4c1387b40e90364.*"
             },
             "properties": [
               {
@@ -395,8 +395,8 @@
           },
           {
             "matcher": {
-              "id": "byName",
-              "options": "zigbee.0.a4c138d0a5ca4495.local_temperature"
+              "id": "byRegexp",
+              "options": ".*a4c138d0a5ca4495.*"
             },
             "properties": [
               {
@@ -407,8 +407,8 @@
           },
           {
             "matcher": {
-              "id": "byName",
-              "options": "zigbee.0.2c1165fffe52fc24.local_temperature"
+              "id": "byRegexp",
+              "options": ".*2c1165fffe52fc24.*"
             },
             "properties": [
               {
@@ -419,8 +419,8 @@
           },
           {
             "matcher": {
-              "id": "byName",
-              "options": "zigbee.0.9035eafffe2a7ad9.local_temperature"
+              "id": "byRegexp",
+              "options": ".*9035eafffe2a7ad9.*"
             },
             "properties": [
               {
