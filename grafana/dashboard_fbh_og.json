@@ -7,7 +7,7 @@
   ],
   "timezone": "Europe/Berlin",
   "schemaVersion": 39,
-  "version": 4,
+  "version": 5,
   "editable": true,
   "refresh": "5m",
   "time": {
@@ -427,7 +427,7 @@
       "id": 2,
       "type": "table",
       "title": "Absenkung tagsüber: Temperaturabfall Bad/Wohnzimmer OG je Tag",
-      "description": "Letzter Wert vor 07 Uhr (Ende Heizphase) → Tiefstwert 07–14 Uhr. Grün < 0,5 K: Absenkung bringt kaum etwas. Rot > 1,5 K: Heizbeginn deutlich vor Heimkehr legen.\nHinweis: Die FBH-Thermostate messen in 0,5-K-Schritten. Zeitraum z. B. 'Letzte 14 Tage'.",
+      "description": "Letzter Wert vor 07 Uhr (Ende Heizphase) → Tiefstwert 07–14 Uhr. Grün < 0,5 K: Absenkung bringt kaum etwas. Rot > 1,5 K: Heizbeginn deutlich vor Heimkehr legen.\nHinweis: Die FBH-Thermostate messen in 0,5-K-Schritten. Zeitraum z. B. 'Letzte 14 Tage'.\nMax. nach Tief = höchster Wert am selben Tag nach dem Tiefpunkt (Wiederanstieg). „Wieder auf Start um“ = erste Uhrzeit, ab der der Startwert wieder erreicht ist („noch nicht“ = an dem Tag nicht erreicht).",
       "datasource": {
         "type": "influxdb",
         "uid": "ffmnuysecgu0wd"
@@ -445,7 +445,7 @@
             "type": "influxdb",
             "uid": "ffmnuysecgu0wd"
           },
-          "query": "import \"date\"\nimport \"timezone\"\nimport \"strings\"\nloc = timezone.location(name: \"Europe/Berlin\")\n\nbase = from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._field == \"value\" and contains(value: r._measurement, set: [\"zigbee.0.9035eafffe2a7ad9.local_temperature\", \"zigbee.0.2c1165fffe52fc24.local_temperature\"]))\n  |> map(fn: (r) => ({r with\n        h: date.hour(t: r._time, location: loc),\n        Tag: strings.substring(v: string(v: date.add(d: 12h, to: date.truncate(t: r._time, unit: 1d, location: loc))), start: 0, end: 10)}))\n  |> keep(columns: [\"_time\", \"_value\", \"_measurement\", \"h\", \"Tag\"])\n\nstart = base\n  |> filter(fn: (r) => r.h < 7)\n  |> group(columns: [\"_measurement\", \"Tag\"])\n  |> last()\n  |> set(key: \"phase\", value: \"start\")\n\ntief = base\n  |> filter(fn: (r) => r.h >= 7 and r.h < 14)\n  |> group(columns: [\"_measurement\", \"Tag\"])\n  |> min()\n  |> set(key: \"phase\", value: \"tief\")\n\nunion(tables: [start, tief])\n  |> keep(columns: [\"_measurement\", \"Tag\", \"phase\", \"_value\"])\n  |> group()\n  |> pivot(rowKey: [\"_measurement\", \"Tag\"], columnKey: [\"phase\"], valueColumn: \"_value\")\n  |> filter(fn: (r) => exists r.start)\n  |> map(fn: (r) => ({\n        Tag: r.Tag,\n        Raum: if r._measurement == \"zigbee.0.9035eafffe2a7ad9.local_temperature\" then \"Bad OG (FBH)\"\n    else if r._measurement == \"zigbee.0.2c1165fffe52fc24.local_temperature\" then \"Wohnzimmer OG (FBH)\"\n    else r._measurement,\n        Start: r.start,\n        Tief: if exists r.tief and r.tief < r.start then r.tief else r.start,\n        Abfall: if exists r.tief and r.tief < r.start then r.start - r.tief else 0.0}))\n  |> sort(columns: [\"Tag\", \"Raum\"], desc: true)"
+          "query": "import \"date\"\nimport \"timezone\"\nimport \"strings\"\nimport \"join\"\nloc = timezone.location(name: \"Europe/Berlin\")\nbase = from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._field == \"value\" and contains(value: r._measurement, set: [\"zigbee.0.9035eafffe2a7ad9.local_temperature\", \"zigbee.0.2c1165fffe52fc24.local_temperature\"]))\n  |> map(fn: (r) => ({r with\n        h: date.hour(t: r._time, location: loc),\n        Tag: strings.substring(v: string(v: date.add(d: 12h, to: date.truncate(t: r._time, unit: 1d, location: loc))), start: 0, end: 10)}))\n  |> keep(columns: [\"_time\", \"_value\", \"_measurement\", \"h\", \"Tag\"])\n  |> group(columns: [\"_measurement\", \"Tag\"])\n\nstartRaw = base\n  |> filter(fn: (r) => r.h < 7)\n  |> last()\n\ntiefRaw = base\n  |> filter(fn: (r) => r.h >= 7 and r.h < 14)\n  |> min()\n\n// Referenz je Raum/Tag: Startwert + Zeitpunkt des Tiefstwerts\nref = join.inner(\n    left: startRaw |> group(),\n    right: tiefRaw |> group(),\n    on: (l, r) => l._measurement == r._measurement and l.Tag == r.Tag,\n    as: (l, r) => ({_measurement: l._measurement, Tag: l.Tag, sVal: l._value, tTime: r._time, tVal: r._value}))\n\n// alle Werte desselben Tages NACH dem Tiefpunkt\nnach = join.inner(\n    left: base |> group(),\n    right: ref,\n    on: (l, r) => l._measurement == r._measurement and l.Tag == r.Tag,\n    as: (l, r) => ({l with sVal: r.sVal, tTime: r.tTime, tVal: r.tVal}))\n  |> group(columns: [\"_measurement\", \"Tag\"])\n  |> filter(fn: (r) => r._time > r.tTime and date.truncate(t: r._time, unit: 1d, location: loc) == date.truncate(t: r.tTime, unit: 1d, location: loc))\n\nmaxNach = nach\n  |> max()\n  |> keep(columns: [\"_measurement\", \"Tag\", \"_value\"])\n  |> set(key: \"phase\", value: \"maxnach\")\n\nwieder = nach\n  |> filter(fn: (r) => r._value >= r.sVal and r.tVal < r.sVal)\n  |> first()\n  |> map(fn: (r) => ({\n        _measurement: r._measurement,\n        Tag: r.Tag,\n        Wieder: (if date.hour(t: r._time, location: loc) < 10 then \"0\" else \"\") + string(v: date.hour(t: r._time, location: loc))\n            + \":\" + (if date.minute(t: r._time, location: loc) < 10 then \"0\" else \"\") + string(v: date.minute(t: r._time, location: loc))}))\n  |> group()\n\nwerte = union(tables: [\n      startRaw |> keep(columns: [\"_measurement\", \"Tag\", \"_value\"]) |> set(key: \"phase\", value: \"start\"),\n      tiefRaw |> keep(columns: [\"_measurement\", \"Tag\", \"_value\"]) |> set(key: \"phase\", value: \"tief\"),\n      maxNach])\n  |> group()\n  |> pivot(rowKey: [\"_measurement\", \"Tag\"], columnKey: [\"phase\"], valueColumn: \"_value\")\n  |> filter(fn: (r) => exists r.start)\n  |> map(fn: (r) => ({\n        _measurement: r._measurement,\n        Tag: r.Tag,\n        Raum: if r._measurement == \"zigbee.0.9035eafffe2a7ad9.local_temperature\" then \"Bad OG (FBH)\"\n    else if r._measurement == \"zigbee.0.2c1165fffe52fc24.local_temperature\" then \"Wohnzimmer OG (FBH)\"\n    else r._measurement,\n        Start: r.start,\n        Tief: if exists r.tief and r.tief < r.start then r.tief else r.start,\n        Abfall: if exists r.tief and r.tief < r.start then r.start - r.tief else 0.0,\n        MaxNach: if exists r.maxnach and exists r.tief and r.tief < r.start then r.maxnach else r.start}))\n\njoin.left(left: werte, right: wieder,\n    on: (l, r) => l._measurement == r._measurement and l.Tag == r.Tag,\n    as: (l, r) => ({Tag: l.Tag, Raum: l.Raum, Start: l.Start, Tief: l.Tief, Abfall: l.Abfall,\n        MaxNach: l.MaxNach,\n        Wieder: if l.Abfall == 0.0 then \"–\" else if exists r.Wieder then r.Wieder else \"noch nicht\"}))\n  |> sort(columns: [\"Tag\", \"Raum\"], desc: true)\n"
         }
       ],
       "fieldConfig": {
@@ -514,6 +514,30 @@
                 "value": "Tiefstwert 07–14 Uhr °C"
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxNach"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Max. nach Tief °C"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Wieder"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Wieder auf Start um"
+              }
+            ]
           }
         ]
       },
@@ -525,7 +549,23 @@
             "desc": true
           }
         ]
-      }
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "Tag": 0,
+              "Raum": 1,
+              "Start": 2,
+              "Tief": 3,
+              "Abfall": 4,
+              "MaxNach": 5,
+              "Wieder": 6
+            }
+          }
+        }
+      ]
     }
   ],
   "templating": {

@@ -8,7 +8,7 @@
   ],
   "timezone": "Europe/Berlin",
   "schemaVersion": 39,
-  "version": 3,
+  "version": 4,
   "editable": true,
   "refresh": "5m",
   "time": {
@@ -285,6 +285,108 @@
       }
     },
     {
+      "id": 9,
+      "type": "stat",
+      "title": "Wiederanstieg Bad",
+      "description": "Aktueller Wert − Tiefstwert 07–14 Uhr von heute (K): wie viel der Raum seit dem Tiefpunkt wieder gewonnen hat.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "import \"date\"\nimport \"timezone\"\nimport \"strings\"\nimport \"join\"\nloc = timezone.location(name: \"Europe/Berlin\")\nbase = from(bucket: \"wetter\")\n  |> range(start: date.truncate(t: now(), unit: 1d, location: loc), stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._field == \"value\" and contains(value: r._measurement, set: [\"zigbee.0.9035eafffe2a7ad9.local_temperature\"]))\n  |> map(fn: (r) => ({r with\n        h: date.hour(t: r._time, location: loc),\n        Tag: strings.substring(v: string(v: date.add(d: 12h, to: date.truncate(t: r._time, unit: 1d, location: loc))), start: 0, end: 10)}))\n  |> keep(columns: [\"_time\", \"_value\", \"_measurement\", \"h\", \"Tag\"])\n  |> group(columns: [\"_measurement\", \"Tag\"])\n\ntief = base\n  |> filter(fn: (r) => r.h >= 7 and r.h < 14)\n  |> min()\n  |> keep(columns: [\"_measurement\", \"Tag\", \"_value\"])\n  |> rename(columns: {_value: \"tief\"})\n  |> group()\n\njetzt = base\n  |> last()\n  |> keep(columns: [\"_measurement\", \"Tag\", \"_value\"])\n  |> rename(columns: {_value: \"jetzt\"})\n  |> group()\n\njoin.inner(left: jetzt, right: tief,\n    on: (l, r) => l._measurement == r._measurement and l.Tag == r.Tag,\n    as: (l, r) => ({Tag: l.Tag, Jetzt: l.jetzt, Tief: r.tief,\n        Wiederanstieg: if l.jetzt > r.tief then l.jetzt - r.tief else 0.0}))\n"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: K",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^Wiederanstieg$/",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 10,
+      "type": "stat",
+      "title": "Wiederanstieg Wohnz.",
+      "description": "Aktueller Wert − Tiefstwert 07–14 Uhr von heute (K): wie viel der Raum seit dem Tiefpunkt wieder gewonnen hat.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "import \"date\"\nimport \"timezone\"\nimport \"strings\"\nimport \"join\"\nloc = timezone.location(name: \"Europe/Berlin\")\nbase = from(bucket: \"wetter\")\n  |> range(start: date.truncate(t: now(), unit: 1d, location: loc), stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._field == \"value\" and contains(value: r._measurement, set: [\"zigbee.0.2c1165fffe52fc24.local_temperature\"]))\n  |> map(fn: (r) => ({r with\n        h: date.hour(t: r._time, location: loc),\n        Tag: strings.substring(v: string(v: date.add(d: 12h, to: date.truncate(t: r._time, unit: 1d, location: loc))), start: 0, end: 10)}))\n  |> keep(columns: [\"_time\", \"_value\", \"_measurement\", \"h\", \"Tag\"])\n  |> group(columns: [\"_measurement\", \"Tag\"])\n\ntief = base\n  |> filter(fn: (r) => r.h >= 7 and r.h < 14)\n  |> min()\n  |> keep(columns: [\"_measurement\", \"Tag\", \"_value\"])\n  |> rename(columns: {_value: \"tief\"})\n  |> group()\n\njetzt = base\n  |> last()\n  |> keep(columns: [\"_measurement\", \"Tag\", \"_value\"])\n  |> rename(columns: {_value: \"jetzt\"})\n  |> group()\n\njoin.inner(left: jetzt, right: tief,\n    on: (l, r) => l._measurement == r._measurement and l.Tag == r.Tag,\n    as: (l, r) => ({Tag: l.Tag, Jetzt: l.jetzt, Tief: r.tief,\n        Wiederanstieg: if l.jetzt > r.tief then l.jetzt - r.tief else 0.0}))\n"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: K",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^Wiederanstieg$/",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
       "id": 5,
       "type": "stat",
       "title": "FBH Vorlauf",
@@ -295,7 +397,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 8,
+        "y": 12,
         "w": 12,
         "h": 4
       },
@@ -346,7 +448,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 8,
+        "y": 12,
         "w": 12,
         "h": 4
       },
@@ -396,7 +498,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 12,
+        "y": 16,
         "w": 24,
         "h": 11
       },
@@ -516,7 +618,7 @@
       "description": "Aus ETA-Zustand (eta.fbh.zustand_num): orange = Heizen, blau = Aus/Pumpe steht (z. B. 'Aus Heizgrenze [Absenken]'), violett = Absenken mit laufender Pumpe, grau = sonstiger Zustand.",
       "gridPos": {
         "x": 0,
-        "y": 23,
+        "y": 27,
         "w": 24,
         "h": 4
       },

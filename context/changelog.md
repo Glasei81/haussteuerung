@@ -317,3 +317,13 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
 - /deploy 12:21: Waschküche-Fühler wird jetzt in InfluxDB geloggt, Morgenbriefing-Fix aktiv.
 - Shelly-Log-Spam (Plus 1PM .23, „General Status Notifications disabled“) entdeckt → To-do.
 - Shelly Plus 1PM .23: Generic status update aktiviert (Stefan) → Log-Spam beendet (3215 Warnungen 11.12. 00:00–13:38).
+
+## 11.12.2026 — Zigbee-Netz + Grafana Wiederanstieg
+- Zigbee: „Steckdose OG“ (a4c13811a4a7ffff) in den Speicher umgezogen (Stefan) → umbenannt in „Speicher Steckdose“.
+  getMap 14:27: Koordinator ↔ Speicher Steckdose 95/105 (10.12.: 53), Koordinator ↔ Gang 1. OG 47/42 (10.12.: 1).
+  Weiter schwach: TRV WC EG → FBH Wohnzimmer OG 29, Waschküche → Gang 1. OG 15. Batteriegeräte suchen erst nach
+  Batterie raus/rein einen neuen Router.
+- Grafana FBH OG – Handy: neue Kacheln „Wiederanstieg Bad / Wohnz.“ (aktuell − Tiefstwert 07–14 Uhr heute).
+  Grund: „Abfall heute“ zeigt nur das Minimum und bleibt stehen, ein Wiederanstieg war nicht sichtbar.
+- Grafana FBH OG, Tabelle „Absenkung tagsüber“: Spalten „Max. nach Tief °C“ und „Wieder auf Start um“.
+  Flux: import "join" verdeckt die alte join()-Funktion → join.inner/join.left verwenden. Abfrage vorab getestet.
