@@ -419,6 +419,10 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
     ZWISCHENSTAND 20:08: TH01 23,6 °C (nur 2 Meldungen, ändert sich kaum), Gang 1. OG 25,0, Gang Treppenhaus 24,5
     (beide cal −3) → Thermostate zeigen 0,9–1,4 K MEHR als TH01 (passt zu „Verteiler heizt die Fühler“). Zu wenig
     Daten + Gang unklar → TH01 über Nacht liegen lassen, Auswertung 11.12.; Kalibrierung erst dann (ggf. −4).
+    11.12. morgens: Stefan „man merkt das eine K Unterschied“ (Gang fühlt sich kühler an als Thermostat-Anzeige).
+    Auswertung Nacht 22–06 Uhr per Flux (Grafana Explore, Mittel je Fühler, 15-min-Raster mit fill previous)
+    → wenn Gang-Thermostate im Mittel ≥ 0,75 K über TH01: calibration −3 → −4 (ZHT-002 nur ganze K).
+    Bad-Nachlauf (fbh_nachlauf.js, ref = TH01) ist ab 10.12. 16:19 bis zur Rückkehr ins Bad UNGÜLTIG.
 
 ## ioBroker Gesundheitscheck (10.12.2026 16:30, Browser-Session)
 - Host hauspi: js-controller 7.2.5, Node 22.23.5, Kernel 6.18 (Pi, 4 Kerne, 4 GB). Uptime ~5,9 Tage.
