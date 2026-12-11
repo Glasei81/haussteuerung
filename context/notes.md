@@ -428,6 +428,10 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
     → Vorschlag cal −3 → −5. FOLGE: Thermostat liest dann ~23 = Soll 23 → Gang-Kreis öffnet wieder
     (bisher praktisch immer zu) → Gang wird wärmer, Verbrauch steigt. Daher Soll Gang mit anpassen (Stefan entscheidet).
     Gang Treppenhaus: Wert 1,4 K NICHT gültig (TH01 lag nicht daneben) → eigener Test nötig.
+    ENTSCHEIDUNG Stefan 11.12. ~08:10: Gang 1. OG (a4c1387b40e90364) calibration −5, Soll 22 (statt 23).
+  - 11.12.2026 ~08:10 GANG 1. OG → GANG TREPPENHAUS (neben ZHT-002 a4c138d0a5ca4495). Auswertung frühestens
+    12.12. morgens im Dashboard Fühler-Abgleich (Kachel „Gang Treppenhaus − TH01“, Zeitraum ab Umzug).
+    Bad-Nachlauf weiter ungültig, bis TH01 zurück im Bad.
 
 ## ioBroker Gesundheitscheck (10.12.2026 16:30, Browser-Session)
 - Host hauspi: js-controller 7.2.5, Node 22.23.5, Kernel 6.18 (Pi, 4 Kerne, 4 GB). Uptime ~5,9 Tage.
