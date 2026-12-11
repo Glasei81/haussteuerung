@@ -548,3 +548,9 @@ Bis Schritt 3/4 erledigt sind: Änderungen auf BEIDE Branches pushen (sonst sehe
   10.12. bis 16:30 trat das NICHT auf → vermutlich seit Neustart/Upgrade 10.12. ~16:38. Fix: in der Shelly-Weboberfläche
   → Settings → MQTT → „Generic status update over MQTT“ aktivieren. Belastet Log/SD-Karte/CPU.
   Gerätetemperatur Shelly 49,9 °C (unauffällig für Plus 1PM unter Last).
+- HYSTERESE REAL GEMESSEN (11.12. 13:40, InfluxDB fbh.<raum>.heizt = running_state vs. local_temperature/Soll):
+  Bad OG (Soll 23, deadzone 1): 11.12. EIN bei 23,0 · AUS bei 23,5 · EIN 23,0 · AUS 23,5 · EIN 23,0; 10.12. EIN bei 22,5.
+  Wohnzimmer OG (Soll 23): 11.12. EIN bei 22,0. (10.12. 15:20–16:15 durch Kalibrier-Fehler verfälscht.)
+  → deadzone 1 heißt NICHT „erst 1 K unter Soll“ (meine Annahme vom 11.12. 12:14 war falsch): BHT-002 schaltet
+  ca. bei Soll −0,5…0 EIN und Soll +0,5 AUS, Anzeige nur in 0,5-K-Schritten. Effektive Schaltbreite ~0,5–1 K
+  um das Soll. → deadzone NICHT ändern. Gang-ZHT-002 vermutlich ähnlich (valve_state wird nicht gemeldet → offen).
