@@ -199,6 +199,8 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
 ---
 
 ## Kurzfristig (naechste Session am PC)
+- [ ] Grafana appUrl = http://localhost:3000/ (root_url nicht gesetzt) → auf dem DELL im Docker-Setup
+      GF_SERVER_ROOT_URL=http://100.95.53.64:3001/ setzen (Links in Teilen/Benachrichtigungen). Nicht eilig.
 - [ ] !!! AUSSEN SÜD liefert seit 21.08. keine Temperatur mehr (notes.md) → (a) wetterstation.js: Quellen älter
       als 2 h aus dem Median werfen, (b) Sensor prüfen (Batterie raus/rein, ggf. neu anlernen/tauschen).
 - [ ] AUS GESUNDHEITSCHECK 10.12. (Details notes.md):
