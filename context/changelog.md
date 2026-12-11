@@ -314,3 +314,5 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
 ## 11.12.2026 — Gang-Thermostate
 - Ursache „Kalibrierung kommt nicht an“: Werte waren im Admin mit ack=true gesetzt → nie gesendet.
 - Per Script (ack=false) gesetzt: Gang 1. OG + Gang Treppenhaus calibration −5, Soll 22. Anzeige jetzt 22,5 / 22 °C.
+- /deploy 12:21: Waschküche-Fühler wird jetzt in InfluxDB geloggt, Morgenbriefing-Fix aktiv.
+- Shelly-Log-Spam (Plus 1PM .23, „General Status Notifications disabled“) entdeckt → To-do.

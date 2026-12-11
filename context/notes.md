@@ -542,3 +542,9 @@ Bis Schritt 3/4 erledigt sind: Änderungen auf BEIDE Branches pushen (sonst sehe
   Vom Gerät bestätigt (from zigbee.0): Gang 1. OG 24,5 → 22,5 °C, Gang Treppenhaus 24 → 22 °C.
   ACHTUNG: deadzone 1 K → Ventil öffnet erst bei Anzeige ≤ 21 °C. valve_state beider Gang-Thermostate
   seit Juli/Nov. nicht aktualisiert → fbh_nachlauf.js (nutzt valve_state) sieht Gang-Heizen evtl. nie.
+- /deploy 11.12. 12:21 (Stefan): 20 OK, 0 Fehler. InfluxDB loggt ab 12:22 Waschküche EG Raumfühler (temperature + humidity).
+- LOG-SPAM entdeckt 11.12.: shelly.0 warnt seit (spätestens) 11.12. 00:00 alle ~15 s, 2919× bis 12:23:
+  Shelly Plus 1PM 192.168.178.23 (shellyplus1pm-2cbcbb3787ac): „General Status Notifications are disabled“.
+  10.12. bis 16:30 trat das NICHT auf → vermutlich seit Neustart/Upgrade 10.12. ~16:38. Fix: in der Shelly-Weboberfläche
+  → Settings → MQTT → „Generic status update over MQTT“ aktivieren. Belastet Log/SD-Karte/CPU.
+  Gerätetemperatur Shelly 49,9 °C (unauffällig für Plus 1PM unter Last).
