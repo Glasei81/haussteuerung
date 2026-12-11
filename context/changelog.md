@@ -316,3 +316,4 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
 - Per Script (ack=false) gesetzt: Gang 1. OG + Gang Treppenhaus calibration −5, Soll 22. Anzeige jetzt 22,5 / 22 °C.
 - /deploy 12:21: Waschküche-Fühler wird jetzt in InfluxDB geloggt, Morgenbriefing-Fix aktiv.
 - Shelly-Log-Spam (Plus 1PM .23, „General Status Notifications disabled“) entdeckt → To-do.
+- Shelly Plus 1PM .23: Generic status update aktiviert (Stefan) → Log-Spam beendet (3215 Warnungen 11.12. 00:00–13:38).

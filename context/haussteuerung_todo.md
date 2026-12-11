@@ -199,7 +199,7 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
 ---
 
 ## Kurzfristig (naechste Session am PC)
-- [ ] Shelly Plus 1PM 192.168.178.23: MQTT „Generic status update“ aktivieren (Log-Spam ~6000 Warnungen/Tag seit 10.12.).
+- [x] Shelly Plus 1PM 192.168.178.23: MQTT „Generic status update“ aktiviert (Stefan 11.12. ~13:38) → Spam weg (letzte Warnung 13:37:56).
 - [ ] Grafana appUrl = http://localhost:3000/ (root_url nicht gesetzt) → auf dem DELL im Docker-Setup
       GF_SERVER_ROOT_URL=http://100.95.53.64:3001/ setzen (Links in Teilen/Benachrichtigungen). Nicht eilig.
 - [ ] !!! AUSSEN SÜD liefert seit 21.08. keine Temperatur mehr (notes.md) → (a) wetterstation.js: Quellen älter
