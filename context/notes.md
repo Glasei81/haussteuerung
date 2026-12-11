@@ -531,3 +531,10 @@ Bis Schritt 3/4 erledigt sind: Änderungen auf BEIDE Branches pushen (sonst sehe
   paar Sekunden antippen, bis Interview durch ist.
 - KLARSTELLUNG Stefan 10.12.: KEINER seiner Temp-Fühler hat ein Display. Die Adapter-Modellnamen (TH02Z, ZTH05_1)
   sind nur die Tuya-Zuordnung per Fingerprint und sagen nichts über Display/Bauform → nicht daraus schließen.
+- URSACHE „Gang-Kalibrierung kommt nicht an“ (Browser-Session 11.12. 12:13): In ioBroker stehen
+  Gang 1. OG cal −5 / Soll 22 und Gang Treppenhaus cal −3 mit ack=TRUE und from=admin.0 (09:37–09:48).
+  ack=true heißt „Gerät hat das bereits“ → der Zigbee-Adapter SENDET NICHTS. Befehle müssen mit ack=false
+  geschrieben werden (im Admin-Objektdialog Haken „Bestätigt“ AUS lassen). Gegenprobe: Bad/Wohnzimmer
+  (10.12. per Script mit ack=false) zeigen from=zigbee.0 = vom Gerät bestätigt.
+  Ist-Werte 12:12: Gang 1. OG 24,5 °C, Gang Treppenhaus 24 °C (TH01 daneben 21,9 °C → +2,1 K), beide
+  valve_state closed seit Juli/Nov., link_quality Gang 1. OG 12 (schwach), Treppenhaus 57.
