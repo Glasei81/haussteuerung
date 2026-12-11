@@ -18,30 +18,34 @@ ioBroker noch Grafana, deshalb läuft das hier lokal.
 - Grafana: http://192.168.178.130:3001 (Tailscale: http://100.95.53.64:3001), v13.0.1
 - Repo ist maßgeblich (Files over Tools). Deploy auf hauspi: Telegram `/deploy`.
 
-## Reihenfolge
+## Offene Prüfungen (Stand 11.12.2026, aus der Cloud-Session)
 
-1. **FBH-Thermostate Grundeinstellung** (ioBroker → Objekte → zigbee.0)
-   - Bad OG BHT-002 `0x9035eafffe2a7ad9`, Wohnzimmer OG BHT-002 `0x2c1165fffe52fc24`.
-   - `device_query` auslösen, dann Werte lesen: deadzone_temperature, sensor,
-     local_temperature_calibration, min/max_temperature_limit (standen am 10.12. auf null).
-   - Vorschlag: sensor = IN (Raumluft), deadzone 0,5–1 K, Kalibrierung 0, Limits so, dass
-     Bad 23 °C möglich ist, Soll Bad 22,5–23 °C. Erst nach OK setzen.
-   - Gang-ZHT-002 (`0xa4c138d0a5ca4495`, `0xa4c1387b40e90364`) ansehen, nur notieren.
-   - link_quality aller vier notieren (Bad war 12 = schwach).
+Jeden Punkt: erst nur ansehen + berichten, ändern nur nach OK. Ergebnis in notes.md
+(„Fühler-Abgleich Gang/Wohnzimmer“) bzw. haussteuerung_todo.md abhaken, pushen auf main
+(+ claude/haussteuerung-setup-jm9NM, solange Git-Branches-Schritt 3/4 offen).
 
-2. **Grafana ↔ GitHub**
-   - Administration → Provisioning: gibt es Git Sync ohne Feature-Flag? Wenn ja: mit dem Repo,
-     Ordner grafana/, verbinden (nur lesend zuerst).
-   - Sonst Dashboard-Provisioning über Ordner (Details in haussteuerung_todo.md). Dazu auf dem
-     Dell per SSH: `docker ps`, `docker inspect grafana` (compose oder docker run, Mounts).
+1. **Gang Treppenhaus ZHT-002 `a4c138d0a5ca4495`**
+   - Versehentlich auf calibration −5 gestellt, Rückstellung auf −3 kam nicht an. Entscheidung: −5 BLEIBT.
+   - Prüfen: Wert in ioBroker (`local_temperature_calibration`) = Display am Gerät? Wenn ioBroker −3 zeigt,
+     Gerät aber −5 → in ioBroker −5 eintragen (damit kein verspäteter −3-Befehl durchgeht).
+   - Soll (`current_heating_setpoint`) = 22? Wenn nicht → 22 setzen (Entscheidung Stefan 11.12.).
+   - link_quality notieren.
+2. **Gang 1. OG ZHT-002 `a4c1387b40e90364`**
+   - Stefan hat 11.12. ~09:45 calibration −5 + Soll 22 gesetzt. Prüfen: ioBroker = Display, Anzeige ~2 K
+     niedriger als vorher (vorher 24,5–25 °C).
+3. **Kalibrierung kontrollieren** — Grafana → Ordner Haussteuerung → „Fühler-Abgleich (TH01 als Referenz)“
+   - TH01 `a4c1388f0b92eb71` liegt seit 11.12. ~08:15 im Treppenhaus (1,2 m neben, 30 cm tiefer als das Thermostat).
+   - Zeitraum NACH der Umstellung auf −5 wählen. Kachel „Gang Treppenhaus − TH01“ soll ±0,5 K (grün) zeigen.
+     Ausgangswert vor der Umstellung: ~+2,4 K.
+   - Legende muss Klarnamen zeigen und TH01 dick/weiß (am 11.12. per Regex-Override korrigiert) — prüfen.
+   - Wenn grün: TH01 zurück ins BAD OG (Stefan), Zeitpunkt in notes.md „UMZUG-LOG TH01“ eintragen.
+     Bis dahin sind Bad-Nachlauf-Messungen (fbh_nachlauf.js) ungültig (ab 10.12. 16:19).
+4. **Gang-Kreise laufen wieder?** InfluxDB `javascript.0.fbh.gang_treppe_og.heizt` und
+   `javascript.0.fbh.gang_schlafzi_og.heizt` (1 = Ventil offen): vor 11.12. praktisch 0, danach sollte es
+   Öffnungsphasen geben. Ggf. als Balken ins Dashboard Fühler-Abgleich oder FBH OG (im Repo, Git Sync).
+5. **Git-Branches Schritte 2–4** (notes.md „Git-Branches“): GitHub Default-Branch = main, Grafana Git Sync
+   Branch → main, hauspi auf main umstellen. Danach nur noch main.
 
-3. **Grafana-Konsistenzcheck** (Details in haussteuerung_todo.md)
-   - Alle Dashboards gegen grafana/ im Repo, einheitliche Datenquelle uid ffmnuysecgu0wd,
-     Einheiten, Farben (z. B. FBH-Vorlauf-Kachel ist rot ohne Grund), Zeitzone Europe/Berlin.
-   - FBH-Dashboards: Repo-Version importieren, Zustands-Balken prüfen, Bad aus 3 Fühlern
-     (Median + Band), Bad-Luftfeuchte.
-   - Neu: Panel FBH-Nachlauf (javascript.0.fbh.<raum>.heizt / nachlauf_letzter /
-     nachlauf_mittel), sobald Messungen da sind.
-
-4. **Rücklauf / Holzkessel-Spreizung** (Details in haussteuerung_todo.md)
-   - hk/fbh/holz_ruecklauf vergleichen; Kesseltemperatur-URI per eta_uri_scan.js suchen.
+## Erledigt in der Browser-Session 10.12.2026
+Thermostat-Grundeinstellung, Grafana Git Sync (read only), Konsistenzcheck, Kessel-Rücklauf/Spreizung —
+Details in notes.md und changelog.md.
