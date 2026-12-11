@@ -1,0 +1,445 @@
+{
+  "title": "Fühler-Abgleich (TH01 als Referenz)",
+  "uid": "fuehler-abgleich",
+  "tags": [
+    "heizung",
+    "kalibrierung",
+    "handy"
+  ],
+  "timezone": "Europe/Berlin",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "",
+  "description": "TH01 neben ein Thermostat legen, Zeitraum oben auf die Liegezeit stellen (mind. einige Stunden, nachts am ruhigsten). Kachel zeigt, wie viel das Thermostat zu viel/zu wenig anzeigt.",
+  "time": {
+    "from": "now-12h",
+    "to": "now"
+  },
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Gang 1. OG − TH01",
+      "description": "Mittlere Abweichung Thermostat-Anzeige minus TH01 im gewählten Zeitraum (15-min-Raster). +1,0 heißt: Thermostat zeigt 1 K zu viel → Kalibrierung um 1 weiter ins Minus. Nur gültig, solange der TH01 direkt neben diesem Thermostat liegt.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "ref = from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.a4c1388f0b92eb71.temperature\" and r._field == \"value\")\n  |> aggregateWindow(every: 15m, fn: last, createEmpty: true)\n  |> fill(usePrevious: true)\n  |> filter(fn: (r) => exists r._value)\n  |> keep(columns: [\"_time\", \"_value\"])\nth = from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.a4c1387b40e90364.local_temperature\" and r._field == \"value\")\n  |> aggregateWindow(every: 15m, fn: last, createEmpty: true)\n  |> fill(usePrevious: true)\n  |> filter(fn: (r) => exists r._value)\n  |> keep(columns: [\"_time\", \"_value\"])\njoin(tables: {r: ref, t: th}, on: [\"_time\"])\n  |> map(fn: (r) => ({_time: r._time, _value: r._value_t - r._value_r}))\n  |> mean()"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: K",
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": -0.75
+              },
+              {
+                "color": "green",
+                "value": -0.5
+              },
+              {
+                "color": "orange",
+                "value": 0.5
+              },
+              {
+                "color": "red",
+                "value": 0.75
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Gang Treppenhaus − TH01",
+      "description": "Mittlere Abweichung Thermostat-Anzeige minus TH01 im gewählten Zeitraum (15-min-Raster). +1,0 heißt: Thermostat zeigt 1 K zu viel → Kalibrierung um 1 weiter ins Minus. Nur gültig, solange der TH01 direkt neben diesem Thermostat liegt.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "ref = from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.a4c1388f0b92eb71.temperature\" and r._field == \"value\")\n  |> aggregateWindow(every: 15m, fn: last, createEmpty: true)\n  |> fill(usePrevious: true)\n  |> filter(fn: (r) => exists r._value)\n  |> keep(columns: [\"_time\", \"_value\"])\nth = from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.a4c138d0a5ca4495.local_temperature\" and r._field == \"value\")\n  |> aggregateWindow(every: 15m, fn: last, createEmpty: true)\n  |> fill(usePrevious: true)\n  |> filter(fn: (r) => exists r._value)\n  |> keep(columns: [\"_time\", \"_value\"])\njoin(tables: {r: ref, t: th}, on: [\"_time\"])\n  |> map(fn: (r) => ({_time: r._time, _value: r._value_t - r._value_r}))\n  |> mean()"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: K",
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": -0.75
+              },
+              {
+                "color": "green",
+                "value": -0.5
+              },
+              {
+                "color": "orange",
+                "value": 0.5
+              },
+              {
+                "color": "red",
+                "value": 0.75
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Wohnzimmer OG − TH01",
+      "description": "Mittlere Abweichung Thermostat-Anzeige minus TH01 im gewählten Zeitraum (15-min-Raster). +1,0 heißt: Thermostat zeigt 1 K zu viel → Kalibrierung um 1 weiter ins Minus. Nur gültig, solange der TH01 direkt neben diesem Thermostat liegt.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "ref = from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.a4c1388f0b92eb71.temperature\" and r._field == \"value\")\n  |> aggregateWindow(every: 15m, fn: last, createEmpty: true)\n  |> fill(usePrevious: true)\n  |> filter(fn: (r) => exists r._value)\n  |> keep(columns: [\"_time\", \"_value\"])\nth = from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.2c1165fffe52fc24.local_temperature\" and r._field == \"value\")\n  |> aggregateWindow(every: 15m, fn: last, createEmpty: true)\n  |> fill(usePrevious: true)\n  |> filter(fn: (r) => exists r._value)\n  |> keep(columns: [\"_time\", \"_value\"])\njoin(tables: {r: ref, t: th}, on: [\"_time\"])\n  |> map(fn: (r) => ({_time: r._time, _value: r._value_t - r._value_r}))\n  |> mean()"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: K",
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": -0.75
+              },
+              {
+                "color": "green",
+                "value": -0.5
+              },
+              {
+                "color": "orange",
+                "value": 0.5
+              },
+              {
+                "color": "red",
+                "value": 0.75
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Bad OG − TH01",
+      "description": "Mittlere Abweichung Thermostat-Anzeige minus TH01 im gewählten Zeitraum (15-min-Raster). +1,0 heißt: Thermostat zeigt 1 K zu viel → Kalibrierung um 1 weiter ins Minus. Nur gültig, solange der TH01 direkt neben diesem Thermostat liegt.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "ref = from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.a4c1388f0b92eb71.temperature\" and r._field == \"value\")\n  |> aggregateWindow(every: 15m, fn: last, createEmpty: true)\n  |> fill(usePrevious: true)\n  |> filter(fn: (r) => exists r._value)\n  |> keep(columns: [\"_time\", \"_value\"])\nth = from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.9035eafffe2a7ad9.local_temperature\" and r._field == \"value\")\n  |> aggregateWindow(every: 15m, fn: last, createEmpty: true)\n  |> fill(usePrevious: true)\n  |> filter(fn: (r) => exists r._value)\n  |> keep(columns: [\"_time\", \"_value\"])\njoin(tables: {r: ref, t: th}, on: [\"_time\"])\n  |> map(fn: (r) => ({_time: r._time, _value: r._value_t - r._value_r}))\n  |> mean()"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: K",
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": -0.75
+              },
+              {
+                "color": "green",
+                "value": -0.5
+              },
+              {
+                "color": "orange",
+                "value": 0.5
+              },
+              {
+                "color": "red",
+                "value": 0.75
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Verlauf (TH01 dick/weiß)",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 24,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._field == \"value\" and (r._measurement == \"zigbee.0.a4c1388f0b92eb71.temperature\" or r._measurement == \"zigbee.0.a4c1387b40e90364.local_temperature\" or r._measurement == \"zigbee.0.a4c138d0a5ca4495.local_temperature\" or r._measurement == \"zigbee.0.2c1165fffe52fc24.local_temperature\" or r._measurement == \"zigbee.0.9035eafffe2a7ad9.local_temperature\"))\n  |> aggregateWindow(every: 15m, fn: last, createEmpty: false)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "decimals": 1,
+          "custom": {
+            "lineInterpolation": "stepAfter",
+            "spanNulls": true,
+            "lineWidth": 1
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "zigbee.0.a4c1388f0b92eb71.temperature"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "TH01 (Referenz)"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "white"
+                }
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "zigbee.0.a4c1387b40e90364.local_temperature"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Gang 1. OG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "zigbee.0.a4c138d0a5ca4495.local_temperature"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Gang Treppenhaus"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "zigbee.0.2c1165fffe52fc24.local_temperature"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Wohnzimmer OG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "zigbee.0.9035eafffe2a7ad9.local_temperature"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Bad OG"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    }
+  ]
+}

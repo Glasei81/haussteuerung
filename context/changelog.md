@@ -305,3 +305,8 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
 - TH01-Vergleich Wohnzimmer (16:45–19:15): BHT-002 mit Kalibrierung −3 weicht im Mittel −0,03 K ab → passt.
 - Zigbee: neuer Fühler „Waschküche EG Raumfühler“ a4c138064879806e (Tuya TS0201) angelernt + benannt (war nie in
   ioBroker). influxdb_setup.js: Logging ergänzt → /deploy. Außen Süd seit 21.08. ohne Messwerte entdeckt (To-do).
+
+## 11.12.2026 — Grafana: Fühler-Abgleich
+- Neues Dashboard `grafana/dashboard_fuehler_abgleich.json` (uid fuehler-abgleich, per Git Sync):
+  je Thermostat (Gang 1. OG, Gang Treppenhaus, Wohnzimmer OG, Bad OG) mittlere Abweichung zum TH01
+  im gewählten Zeitraum (15-min-Raster, fill previous) + Verlauf. Für Kalibrierung ohne Flux-Eingabe am Handy.
