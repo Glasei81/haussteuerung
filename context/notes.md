@@ -437,6 +437,9 @@ IDEE: Pool/Werkstatt-Unterzähler als GARTENWASSERZÄHLER bei der Gemeinde anmel
     Plan: mittags Kachel „Gang Treppenhaus − TH01“ (Last 3 hours) → < 2,5 K: −5, sonst −6; Soll 22.
     Stefan: gewollt, dass die Gang-Kreise dadurch wieder laufen (vorher Treppenhaus-FBH praktisch nie an).
     Kontrolle: fbh.gang_treppe_og.heizt / fbh.gang_schlafzi_og.heizt (valve_state, InfluxDB) ab 11.12.
+    11.12. vormittags Treppenhaus versehentlich auf −5 gestellt (Stefan); Rückstellung auf −3 kam nicht an.
+    → BLEIBT −5 (passt zur Messung ~2,4 K). Soll Treppenhaus → 22. Kontrolle: TH01 bleibt bis abends daneben,
+    Kachel „Gang Treppenhaus − TH01“ ab Umstellzeitpunkt sollte dann ±0,5 K zeigen. Gerätedisplay = Wahrheit.
 
 ## ioBroker Gesundheitscheck (10.12.2026 16:30, Browser-Session)
 - Host hauspi: js-controller 7.2.5, Node 22.23.5, Kernel 6.18 (Pi, 4 Kerne, 4 GB). Uptime ~5,9 Tage.
