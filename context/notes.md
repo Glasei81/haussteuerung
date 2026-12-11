@@ -568,5 +568,6 @@ erste 30 min nach Umzug verwerfen). Grafana „Fühler-Abgleich“ ist nur die A
 | Referenzfühler | IEEE | Prüft Thermostat | seit | Bemerkung |
 |---|---|---|---|---|
 | TH01 („Bad“) | a4c1388f0b92eb71 | FBH Bad 1. OG 9035eafffe2a7ad9 | 11.12. (Uhrzeit von Stefan offen, vor 15:07) | zurück im Bad → Bad-Nachlauf ab dann wieder gültig |
-| Waschküche EG Raumfühler | a4c138064879806e | Gang Treppenhaus a4c138d0a5ca4495 | 11.12. (Uhrzeit offen, vor 15:07) | geloggt ab 12:22; nur vorübergehend, danach zurück in Waschküche EG |
+| Waschküche EG Raumfühler | a4c138064879806e | Gang Treppenhaus a4c138d0a5ca4495 | 11.12. (Uhrzeit offen, vor 15:07) | geloggt ab ~12:21 (/deploy 12:21, lt. changelog); nur vorübergehend, danach zurück in Waschküche EG |
+
 Keine Referenz: Wohnzimmer OG (zuletzt 10.12. abgeglichen, cal −3 ok), Gang 1. OG (11.12. abgeglichen, cal −5).

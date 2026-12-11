@@ -115,6 +115,20 @@ var DATENPUNKTE = [
     { id: 'javascript.0.wetter.aktuell.temperatur_korrigiert', opt: OPT_NORMAL  },  // Median ETA/Nord/Süd/WS
     { id: 'javascript.0.wetter.aktuell.solar',                 opt: OPT_NORMAL  },  // W/m² → PV-Korrelation
 
+    // Vorhersage (1×/Tag 06:00) — für Grafana „Tagesübersicht“ + spätere PV-kWh-Prognose (Abgleich mit solar.pv.today)
+    { id: 'javascript.0.wetter.forecast.heute.max',        opt: OPT_COUNTER },
+    { id: 'javascript.0.wetter.forecast.heute.min',        opt: OPT_COUNTER },
+    { id: 'javascript.0.wetter.forecast.heute.regen',      opt: OPT_COUNTER },
+    { id: 'javascript.0.wetter.forecast.heute.bewoelkung', opt: OPT_COUNTER },
+    { id: 'javascript.0.wetter.forecast.heute.uv',         opt: OPT_COUNTER },
+    { id: 'javascript.0.wetter.forecast.heute.text',       opt: OPT_COUNTER },  // Text
+    { id: 'javascript.0.wetter.forecast.morgen.max',       opt: OPT_COUNTER },
+    { id: 'javascript.0.wetter.forecast.morgen.min',       opt: OPT_COUNTER },
+    { id: 'javascript.0.wetter.forecast.morgen.regen',     opt: OPT_COUNTER },
+    { id: 'javascript.0.wetter.forecast.morgen.bewoelkung', opt: OPT_COUNTER },
+    { id: 'javascript.0.wetter.pv.prognose_heute',         opt: OPT_COUNTER },  // Text
+    { id: 'javascript.0.wetter.pv.prognose_morgen',        opt: OPT_COUNTER },  // Text
+
     // Warmwasser-Nachtverlust (Schwerkraftbremsen-Diagnose, 1×/Nacht)
     { id: 'javascript.0.zirkulation.monitor.rate_nacht',       opt: OPT_COUNTER },  // °C/h Abkühlrate
     { id: 'javascript.0.zirkulation.monitor.delta_nacht',      opt: OPT_COUNTER },  // °C Abfall oben

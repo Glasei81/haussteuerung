@@ -327,3 +327,15 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
   Grund: „Abfall heute“ zeigt nur das Minimum und bleibt stehen, ein Wiederanstieg war nicht sichtbar.
 - Grafana FBH OG, Tabelle „Absenkung tagsüber“: Spalten „Max. nach Tief °C“ und „Wieder auf Start um“.
   Flux: import "join" verdeckt die alte join()-Funktion → join.inner/join.left verwenden. Abfrage vorab getestet.
+
+## 11.12.2026 — Tagesübersicht + Review-Fixes FBH-Dashboards
+- Neues Dashboard `grafana/dashboard_tagesuebersicht.json` (uid tagesuebersicht, Git Sync): Wetter (Außen,
+  Vorhersage heute/morgen), Strom (PV jetzt/heute, Batterie, Verbrauch, PV-Prognose-Text), Wärme (Puffer 1/2,
+  Puffer oben, WW, FBH-Pumpe, Vorlauf, Kessel, Pellets), Räume (Mittel OG aus BHT Bad+Wohnz., Mittel EG aus
+  7 TRVs), Verlauf Puffer/Batterie/PV. Kacheln immer aktueller Wert (fester Bereich), Zeitraum nur fürs Diagramm.
+- influxdb_setup.js: Vorhersage-States (wetter.forecast.heute/morgen.*, wetter.pv.prognose_*) werden geloggt
+  → nach /deploy + Neustart influx-Script; Werte erscheinen ab dem nächsten Forecast-Lauf (06:00).
+- Code-Review-Fixes (Thermostate melden nur bei Änderung): FBH-Tabelle und Handy-Kacheln Abfall/Wiederanstieg
+  rechnen jetzt auf 5-min-Raster mit letztem bekannten Wert (3 Tage Vorlauf) → keine fehlenden Tage, kein
+  „No data“, vor 07 Uhr 0 K, Kacheln unabhängig vom gewählten Zeitraum; „Max. nach Tief“ nie < Tief und ohne
+  Meldung nach Tief = Tief (statt fälschlich Start). notes.md: Tabelle/Leerzeile, Uhrzeit Waschküche vereinheitlicht.
