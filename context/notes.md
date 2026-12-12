@@ -562,6 +562,14 @@ Bis Schritt 3/4 erledigt sind: Änderungen auf BEIDE Branches pushen (sonst sehe
   für hauspi:8081 „Lokales Netzwerk“ erlauben. Dort auf der Gerätekarte auch „Enables/disables physical input“
   = Kindersicherung (child_lock).
 
+## Gang Treppenhaus Soll springt zurück (12.12.2026)
+- 11.12. 12:14 per Script Soll 22 gesetzt + vom Gerät bestätigt; 12.12. 06:30 (Briefing) und ~09:50 (Stefan,
+  current_heating_setpoint) wieder 23 °C. Verdacht: ZHT-002 im Programm-/Automatikmodus
+  (programming_mode / workdays_schedule) → nächster Zeitplan-Punkt setzt Soll zurück.
+  Prüfen: programming_mode, system_mode/preset, workdays_schedule. Lösung: manuell/hold ODER Zeitplan auf 22 setzen.
+  Gang 1. OG zeigte 06:30 Soll 22 → dort offenbar kein Zurückspringen (vergleichen!).
+  Beim Setzen in ioBroker: Haken „Bestätigt“ AUS (ack=false), sonst wird nichts gesendet.
+
 ## REFERENZFÜHLER — aktuelle Zuordnung (maßgeblich für jede Kalibrier-Auswertung)
 Auswertung immer direkt aus InfluxDB (Bucket „wetter“, 15-min-Raster, fill previous, Mittel Thermostat − Referenz,
 erste 30 min nach Umzug verwerfen). Grafana „Fühler-Abgleich“ ist nur die Ansicht fürs Handy.
