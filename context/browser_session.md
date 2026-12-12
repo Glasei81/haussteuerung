@@ -30,7 +30,7 @@ Jeden Punkt: erst nur ansehen + berichten, ändern nur nach OK. Ergebnis in note
    Details: notes.md „REFERENZFÜHLER — aktuelle Zuordnung“ + changelog 11.12. Weiterer Abgleich erst mit den
    neu bestellten Sensoren (Stefan 11.12.).
 
-3b. **Gang Treppenhaus Soll springt auf 23 zurück** (12.12.) — programming_mode/Zeitplan prüfen, siehe notes.md
+3b. ~~Gang Treppenhaus Soll springt auf 23 zurück~~ ERLEDIGT: Stefan selbst am Gerät (12.12.) — programming_mode/Zeitplan prüfen, siehe notes.md
    „Gang Treppenhaus Soll springt zurück“. Mit Gang 1. OG vergleichen (dort blieb 22).
 
 4. **Gang-Kreise laufen wieder?** ⚠️ valve_state der ZHT-002 wird seit Juli/Nov. NICHT gemeldet →

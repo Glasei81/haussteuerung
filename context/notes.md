@@ -569,6 +569,8 @@ Bis Schritt 3/4 erledigt sind: Änderungen auf BEIDE Branches pushen (sonst sehe
   Prüfen: programming_mode, system_mode/preset, workdays_schedule. Lösung: manuell/hold ODER Zeitplan auf 22 setzen.
   Gang 1. OG zeigte 06:30 Soll 22 → dort offenbar kein Zurückspringen (vergleichen!).
   Beim Setzen in ioBroker: Haken „Bestätigt“ AUS (ack=false), sonst wird nichts gesendet.
+  AUFGELÖST 12.12.: Stefan hat das Soll vermutlich selbst am Gerät auf 23 gestellt → kein Zeitplan-Problem.
+  Entscheidung offen: 22 (wie Gang 1. OG) oder 23 lassen.
 
 ## REFERENZFÜHLER — aktuelle Zuordnung (maßgeblich für jede Kalibrier-Auswertung)
 Auswertung immer direkt aus InfluxDB (Bucket „wetter“, 15-min-Raster, fill previous, Mittel Thermostat − Referenz,
