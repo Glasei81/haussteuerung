@@ -344,3 +344,6 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
   Dauer → läuft wieder (Stefan 12.12.). LEHRE: Flux-Änderungen ohne Testmöglichkeit nah am bewährten Muster halten.
 - 12.12.: Tagesübersicht: Text-Kacheln nur Text, Puffer-oben-Farben. wetterstation.js: heute Max/Min/Text aus
   Tageswerten (calendarDay*/narrative), Log „Forecast heute: daypart[0] ok/FEHLT“ (heute-Vorhersage fehlte 06:00).
+- 12.12. ~09:45: Nach /deploy alle Kacheln der Tagesübersicht mit Daten (Stefan). Ursache „heute“ fehlte:
+  Logging war erst nach dem 06:00-Lauf aktiv (Morgenbriefing hatte die Werte). Treppenhaus-Soll im Briefing
+  06:30 = 23 statt 22 → bei Gelegenheit am Display prüfen.
