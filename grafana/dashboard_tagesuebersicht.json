@@ -7,7 +7,7 @@
   ],
   "timezone": "Europe/Berlin",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "editable": true,
   "refresh": "5m",
   "description": "Alles Wichtige auf einen Blick: Wetter, Strom, Wärme, Räume. Kacheln zeigen immer den aktuellen Wert, der Zeitraum gilt nur fürs Diagramm.",
@@ -109,7 +109,7 @@
       "id": 3,
       "type": "stat",
       "title": "Heute Max / Min",
-      "description": "Vorhersage weather.com, aktualisiert 06:00.",
+      "description": "Vorhersage weather.com, aktualisiert 06:00. Leer, bis wetterstation.js die Vorhersage für heute geliefert hat (06:00).",
       "datasource": {
         "type": "influxdb",
         "uid": "ffmnuysecgu0wd"
@@ -180,7 +180,7 @@
       "id": 4,
       "type": "stat",
       "title": "Regen heute",
-      "description": "",
+      "description": " Leer, bis wetterstation.js die Vorhersage für heute geliefert hat (06:00).",
       "datasource": {
         "type": "influxdb",
         "uid": "ffmnuysecgu0wd"
@@ -250,7 +250,7 @@
       "id": 5,
       "type": "stat",
       "title": "Bewölkung heute",
-      "description": "",
+      "description": " Leer, bis wetterstation.js die Vorhersage für heute geliefert hat (06:00).",
       "datasource": {
         "type": "influxdb",
         "uid": "ffmnuysecgu0wd"
@@ -320,7 +320,7 @@
       "id": 6,
       "type": "stat",
       "title": "Heute",
-      "description": "Vorhersage-Text heute",
+      "description": "Vorhersage-Text heute Leer, bis wetterstation.js die Vorhersage für heute geliefert hat (06:00).",
       "datasource": {
         "type": "influxdb",
         "uid": "ffmnuysecgu0wd"
@@ -367,7 +367,7 @@
           "calcs": [
             "lastNotNull"
           ],
-          "fields": "/.*/",
+          "fields": "/^Heute$/",
           "values": false
         },
         "colorMode": "none",
@@ -857,7 +857,7 @@
           "calcs": [
             "lastNotNull"
           ],
-          "fields": "/.*/",
+          "fields": "/^heute$/",
           "values": false
         },
         "colorMode": "none",
@@ -920,7 +920,7 @@
           "calcs": [
             "lastNotNull"
           ],
-          "fields": "/.*/",
+          "fields": "/^morgen$/",
           "values": false
         },
         "colorMode": "none",
@@ -1125,12 +1125,12 @@
                 "value": null
               },
               {
-                "color": "orange",
-                "value": 45
+                "color": "yellow",
+                "value": 40
               },
               {
-                "color": "red",
-                "value": 70
+                "color": "green",
+                "value": 55
               }
             ]
           },

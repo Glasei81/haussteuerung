@@ -186,17 +186,23 @@ function forecastAbrufen() {
         setState('javascript.0.wetter.forecast.uebermorgen.regen', {val: regenUeber,    ack: true});
         setState('javascript.0.wetter.forecast.uebermorgen.uv',    {val: uvUeber,       ack: true});
 
+        // Heute Max/Min/Text aus den Tageswerten (unabhängig vom daypart) — sobald vorhanden
+        var maxHeute = json.calendarDayTemperatureMax[0], minHeute = json.calendarDayTemperatureMin[0];
+        if (maxHeute !== null && maxHeute !== undefined) setState('javascript.0.wetter.forecast.heute.max', {val: maxHeute, ack: true});
+        if (minHeute !== null && minHeute !== undefined) setState('javascript.0.wetter.forecast.heute.min', {val: minHeute, ack: true});
+        if (json.narrative && json.narrative[0]) setState('javascript.0.wetter.forecast.heute.text', {val: json.narrative[0], ack: true});
+
         // Heute: daypart[0] Index 0 ist ab Nachmittag null → nur setzen, wenn vorhanden
+        log('Forecast heute: daypart[0] ' + (dp.cloudCover[0] === null || dp.cloudCover[0] === undefined ? 'FEHLT' : 'ok') +
+            ', Max ' + maxHeute + ', Min ' + minHeute);
         if (dp.cloudCover[0] !== null && dp.cloudCover[0] !== undefined) {
             var regenHeute   = dp.precipChance[0] || 0;
             var bewoelkHeute = dp.cloudCover[0]   || 0;
             var uvHeute      = dp.uvIndex[0]      || 0;
-            setState('javascript.0.wetter.forecast.heute.max',        {val: json.calendarDayTemperatureMax[0], ack: true});
-            setState('javascript.0.wetter.forecast.heute.min',        {val: json.calendarDayTemperatureMin[0], ack: true});
             setState('javascript.0.wetter.forecast.heute.regen',      {val: regenHeute,   ack: true});
             setState('javascript.0.wetter.forecast.heute.bewoelkung', {val: bewoelkHeute, ack: true});
             setState('javascript.0.wetter.forecast.heute.uv',         {val: uvHeute,      ack: true});
-            setState('javascript.0.wetter.forecast.heute.text',       {val: dp.narrative[0] || '', ack: true});
+            if (dp.narrative[0]) setState('javascript.0.wetter.forecast.heute.text', {val: dp.narrative[0], ack: true});
             setState('javascript.0.wetter.pv.prognose_heute',         {val: pvPrognose(bewoelkHeute, regenHeute, uvHeute), ack: true});
         }
 
