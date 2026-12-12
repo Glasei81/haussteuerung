@@ -339,3 +339,8 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
   rechnen jetzt auf 5-min-Raster mit letztem bekannten Wert (3 Tage Vorlauf) → keine fehlenden Tage, kein
   „No data“, vor 07 Uhr 0 K, Kacheln unabhängig vom gewählten Zeitraum; „Max. nach Tief“ nie < Tief und ohne
   Meldung nach Tief = Tief (statt fälschlich Start). notes.md: Tabelle/Leerzeile, Uhrzeit Waschküche vereinheitlicht.
+- 12.12.: Erster Wurf der Handy-Kacheln zeigte „No data“ (neuer Abfrage-Aufbau). Zurück auf den bewährten
+  Aufbau (map `r with`, group Raum/Tag, union+pivot) + Raster mit letztem Wert, `date.sub` statt negativer
+  Dauer → läuft wieder (Stefan 12.12.). LEHRE: Flux-Änderungen ohne Testmöglichkeit nah am bewährten Muster halten.
+- 12.12.: Tagesübersicht: Text-Kacheln nur Text, Puffer-oben-Farben. wetterstation.js: heute Max/Min/Text aus
+  Tageswerten (calendarDay*/narrative), Log „Forecast heute: daypart[0] ok/FEHLT“ (heute-Vorhersage fehlte 06:00).
