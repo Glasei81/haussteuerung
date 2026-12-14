@@ -353,3 +353,9 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
   alle Daten (Ist, Soll, Batterie, trv.*.heizt) werden schon geloggt. Kacheln Ist/Soll je Raum, Heizquote %,
   Batterie, Ist-Verlauf + Außen, Ventil-Zeitleiste, Soll-Verlauf. Optimierungsideen → haussteuerung_todo.md.
 - Generator: Python im Chat (nicht im Repo); Änderungen direkt im JSON.
+
+## 14.12.2026 — Dashboard „Wasser“
+- Neu: grafana/dashboard_wasser.json (uid wasser, Zeitraum 1 Jahr). Daten aus wasser_zaehler.js (/zaehler, schon in InfluxDB):
+  L/Tag je Partei (Familie, davon WW, EG, Waschmaschine, Pool/Werkstatt), Ampel „letzte Ablesung vs. 12-Monats-Mittel“
+  (±15 % grün, ±30 % orange, darüber rot), Balken je Ablesung, Zählerstände. Kein /deploy nötig.
+- Eintragen bleibt per Telegram. Idee: geführte Eingabe (Bot fragt Zähler einzeln ab) statt 5 Zahlen in einer Zeile.

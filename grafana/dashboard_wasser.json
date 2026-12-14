@@ -1,0 +1,490 @@
+{
+  "title": "Wasser",
+  "uid": "wasser",
+  "tags": [
+    "wasser",
+    "handy"
+  ],
+  "timezone": "Europe/Berlin",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "",
+  "description": "Wasserverbrauch aus den Telegram-Ablesungen (/zaehler). Eintragen weiter per Telegram.",
+  "time": {
+    "from": "now-1y",
+    "to": "now"
+  },
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  },
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Liter pro Tag (letzte Ablesung)",
+      "description": "Aus /zaehler (Telegram). Wert = Durchschnitt seit der vorherigen Ablesung. Linie = Verlauf im gewählten Zeitraum.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._field == \"value\" and contains(value: r._measurement, set: [\"javascript.0.wasser.familie_lpt\", \"javascript.0.wasser.warm_lpt\", \"javascript.0.wasser.eg_lpt\", \"javascript.0.wasser.wm_lpt\", \"javascript.0.wasser.pool_lpt\"]))\n  |> keep(columns: [\"_time\", \"_value\", \"_measurement\"])"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "L/Tag",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.familie_lpt.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Familie 1. OG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.warm_lpt.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "davon Warmwasser"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.eg_lpt.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "EG (Eltern)"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.wm_lpt.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Waschmaschine"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.pool_lpt.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Pool/Werkstatt"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "area",
+        "orientation": "vertical",
+        "justifyMode": "auto"
+      },
+      "id": 1,
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 6
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Veränderung: letzte Ablesung vs. Mittel der letzten 12 Monate",
+      "description": "Grün = normal (±15 %), Orange = auffällig (±15–30 %), Rot = deutlich (> ±30 %). Bei Rot: Leck/Dauerläufer (z. B. WC-Spülung) oder Sondereffekt (Pool, Besuch) prüfen.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "data = from(bucket: \"wetter\")\n  |> range(start: -365d)\n  |> filter(fn: (r) => r._field == \"value\" and contains(value: r._measurement, set: [\"javascript.0.wasser.familie_lpt\", \"javascript.0.wasser.warm_lpt\", \"javascript.0.wasser.eg_lpt\", \"javascript.0.wasser.wm_lpt\", \"javascript.0.wasser.pool_lpt\"]))\n  |> keep(columns: [\"_time\", \"_value\", \"_measurement\"])\n  |> group(columns: [\"_measurement\"])\nl = data |> last() |> map(fn: (r) => ({_measurement: r._measurement, _value: float(v: r._value), k: \"last\"}))\na = data |> mean() |> map(fn: (r) => ({_measurement: r._measurement, _value: float(v: r._value), k: \"avg\"}))\nunion(tables: [l, a])\n  |> group()\n  |> pivot(rowKey: [\"_measurement\"], columnKey: [\"k\"], valueColumn: \"_value\")\n  |> filter(fn: (r) => exists r.avg and r.avg > 0.0)\n  |> map(fn: (r) => ({_measurement: r._measurement, _value: (r.last - r.avg) / r.avg * 100.0}))\n  |> group(columns: [\"_measurement\"])"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": -30
+              },
+              {
+                "color": "green",
+                "value": -15
+              },
+              {
+                "color": "orange",
+                "value": 15
+              },
+              {
+                "color": "red",
+                "value": 30
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.familie_lpt.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Familie 1. OG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.warm_lpt.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "davon Warmwasser"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.eg_lpt.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "EG (Eltern)"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.wm_lpt.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Waschmaschine"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.pool_lpt.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Pool/Werkstatt"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "textMode": "value_and_name",
+        "colorMode": "background",
+        "graphMode": "none",
+        "orientation": "vertical",
+        "justifyMode": "auto"
+      },
+      "id": 2,
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 24,
+        "h": 5
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Liter pro Tag je Ablesung",
+      "description": "Jeder Balken = Durchschnitt seit der vorherigen Ablesung (Erinnerung 1. und 15. im Monat).",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._field == \"value\" and contains(value: r._measurement, set: [\"javascript.0.wasser.familie_lpt\", \"javascript.0.wasser.warm_lpt\", \"javascript.0.wasser.eg_lpt\", \"javascript.0.wasser.wm_lpt\", \"javascript.0.wasser.pool_lpt\"]))\n  |> keep(columns: [\"_time\", \"_value\", \"_measurement\"])"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "L/Tag",
+          "decimals": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "barAlignment": -1,
+            "fillOpacity": 60,
+            "lineWidth": 1,
+            "showPoints": "always",
+            "pointSize": 5
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.familie_lpt.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Familie 1. OG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.warm_lpt.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "davon Warmwasser"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.eg_lpt.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "EG (Eltern)"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.wm_lpt.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Waschmaschine"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.pool_lpt.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Pool/Werkstatt"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "id": 3,
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 11,
+        "w": 24,
+        "h": 10
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Zählerstände (m³)",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._field == \"value\" and contains(value: r._measurement, set: [\"javascript.0.wasser.haupt\", \"javascript.0.wasser.kalt_familie\", \"javascript.0.wasser.warm_familie\", \"javascript.0.wasser.wm\", \"javascript.0.wasser.pool\"]))\n  |> keep(columns: [\"_time\", \"_value\", \"_measurement\"])"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "m³",
+          "decimals": 3,
+          "custom": {
+            "lineInterpolation": "linear",
+            "showPoints": "always",
+            "spanNulls": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.haupt$"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Hauptzähler"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.kalt_familie$"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Kalt Familie"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.warm_familie$"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Warm Familie"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.wm$"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Waschmaschine"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.pool$"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Pool/Werkstatt"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "id": 4,
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 24,
+        "h": 9
+      }
+    }
+  ]
+}

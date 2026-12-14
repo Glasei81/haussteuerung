@@ -994,3 +994,9 @@ Bewertung: lohnt sich, 0 € (shelly.0-Adapter läuft schon, nur Logging + Dashb
       → Einträge in influxdb_setup.js, dann /deploy
 - [ ] Heizstab Puffer 2 (Pro3, keine Messung): kWh aus Relaiszustand × 1500 W je Relais schätzen (Script), Hinweis Haken STB s. „Heizstab Leistungsmessung“
 - [ ] Dashboard „Strom Verbraucher“: Leistung je Gerät, kWh/Tag, Heizstab-Laufzeit, Anteil PV-Überschuss
+
+## Wasser (14.12.2026)
+- [x] Grafana-Dashboard „Wasser“ mit Veränderungs-Ampel (grafana/dashboard_wasser.json) — in Grafana prüfen (noch ungetestet)
+- [ ] Optional: /zaehler geführt (Bot fragt Haupt → Kalt → Warm → WM → Pool einzeln, mit Vorwert als Hilfe + Plausibilitätscheck)
+- [ ] Optional: Telegram-Warnung, wenn eine Ablesung > 30 % über Mittel liegt (Leck-Verdacht)
+- [ ] Langfristig: Hauptzähler automatisch (optischer Lesekopf, siehe „Laengerfristig / Ideen“)
