@@ -596,6 +596,9 @@ Keine Referenz: Wohnzimmer OG (zuletzt 10.12. abgeglichen, cal −3 ok), Gang 1.
 - Zuhause im WLAN geht auch direkt http://192.168.178.130:3001 (ohne Tailscale).
 - Dashboard als Lesezeichen „Zum Home-Bildschirm“ (Safari Teilen-Menü), optional URL mit ?kiosk.
 - NICHT: Tailscale Funnel / Grafana öffentlich ins Internet stellen.
+- 14.12.: VPN On Demand (Wi-Fi + Cellular = Connect) → Shelly-App zeigte ALLE Geräte offline
+  (lokale Erkennung im Heim-WLAN durch Tailscale gestört). Tailscale aus → wieder online.
+  Lösung: Wi-Fi „Connect except on…“ Heim-WLAN ausnehmen (zuhause Grafana über 192.168.178.130:3001).
 
 ## Haus: zwei Treppenhäuser (14.12.2026)
 - Das Haus hat ZWEI Treppenhäuser. „Gang Treppenhaus“-Thermostat (ZHT-002 a4c138d0a5ca4495, FBH OG) sitzt im EINEN.
