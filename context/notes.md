@@ -581,3 +581,10 @@ erste 30 min nach Umzug verwerfen). Grafana „Fühler-Abgleich“ ist nur die A
 | Waschküche EG Raumfühler | a4c138064879806e | Gang Treppenhaus a4c138d0a5ca4495 | 11.12. (Uhrzeit offen, vor 15:07) | geloggt ab ~12:21 (/deploy 12:21, lt. changelog); nur vorübergehend, danach zurück in Waschküche EG |
 
 Keine Referenz: Wohnzimmer OG (zuletzt 10.12. abgeglichen, cal −3 ok), Gang 1. OG (11.12. abgeglichen, cal −5).
+
+## Beobachtung FBH OG 13./14.12.2026 (Screenshot Handy 14.12. 09:14)
+- Bad hält 22–22,5 °C, Wohnzimmer 22,5–23 °C → Bad erholt sich jetzt (vgl. Sorge 12.12.).
+- FBH-Pumpe: Heizen bis ~22 Uhr, Aus ~22–02:30, Heizen ~02:30–08, seit ~08 Uhr Aus; Vorlauf fällt danach
+  von ~40 auf ~26 °C. Pumpe-Aus am Morgen = ETA-Zeitfenster/Heizgrenze? → in ETA prüfen.
+- 13.12. ~16 Uhr: Bad-Thermostat kurz auf 20,5 °C eingebrochen und sofort zurück (Fenster/Dusche oder Messausreißer?).
+- Gutes Fenster für fbh_nachlauf.js: Pumpe läuft durchgehend → Bad-Ereignisse ab 11.12. nachmittags gültig.
