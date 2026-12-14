@@ -590,3 +590,9 @@ Keine Referenz: Wohnzimmer OG (zuletzt 10.12. abgeglichen, cal −3 ok), Gang 1.
 - Sa 12.12. nach dem Duschen Bad-Fenster ~3 h offen vergessen → danach trotzdem schnell wieder angenehm (FBH + Handtuchheizkörper).
   → Bad-Nachlauf-Ereignisse rund um Lüften sind kein Messfehler; bei Ausreißern in fbh_nachlauf daran denken.
 - Gutes Fenster für fbh_nachlauf.js: Pumpe läuft durchgehend → Bad-Ereignisse ab 11.12. nachmittags gültig.
+
+## Grafana am Handy ohne manuelles Tailscale (14.12.2026)
+- Tailscale-App iOS → Einstellungen → „VPN On Demand“: verbindet automatisch (z. B. außer im Heim-WLAN).
+- Zuhause im WLAN geht auch direkt http://192.168.178.130:3001 (ohne Tailscale).
+- Dashboard als Lesezeichen „Zum Home-Bildschirm“ (Safari Teilen-Menü), optional URL mit ?kiosk.
+- NICHT: Tailscale Funnel / Grafana öffentlich ins Internet stellen.
