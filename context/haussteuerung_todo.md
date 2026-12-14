@@ -986,3 +986,11 @@ Heizzeiten ETA von Stefan am 14.12. angepasst → bleiben vorerst so.
 5. [ ] Feuchte/Schimmel: TH01-Feuchte in Schlafzimmer EG + Gang EG überwachen, Alarm per Telegram bei > 65 % über mehrere Stunden.
 6. [ ] Wärmebedarf-Signal: trv.*.heizt + FBH-Thermostate → ETA-Pumpe/Kreis nur laufen lassen, wenn ein Raum Wärme will (Plan aus trv_heizkoerper.js).
 7. [ ] TRVZB-Funktionen prüfen: open_window (Fenster-offen-Erkennung), child_lock, Zeitpläne im Gerät vs. ioBroker.
+
+## Shelly → InfluxDB/Grafana (Idee 14.12.2026)
+Bewertung: lohnt sich, 0 € (shelly.0-Adapter läuft schon, nur Logging + Dashboard), DB-Last gering.
+- [ ] Geräteliste shelly.0 erfassen (7 Geräte): Name, Typ, IP, Kanal → in notes.md (Browser-Session oder Screenshot Objektbaum)
+- [ ] Je Gerät loggen: Leistung W (OPT_NORMAL), Energiezähler kWh (OPT_COUNTER), Relais an/aus (OPT_COUNTER)
+      → Einträge in influxdb_setup.js, dann /deploy
+- [ ] Heizstab Puffer 2 (Pro3, keine Messung): kWh aus Relaiszustand × 1500 W je Relais schätzen (Script), Hinweis Haken STB s. „Heizstab Leistungsmessung“
+- [ ] Dashboard „Strom Verbraucher“: Leistung je Gerät, kWh/Tag, Heizstab-Laufzeit, Anteil PV-Überschuss
