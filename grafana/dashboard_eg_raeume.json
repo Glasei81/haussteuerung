@@ -1,0 +1,1407 @@
+{
+  "title": "EG Räume (Heizkörper)",
+  "uid": "eg-raeume",
+  "tags": [
+    "heizung",
+    "eg",
+    "handy"
+  ],
+  "timezone": "Europe/Berlin",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "5m",
+  "description": "Je Raum im EG: Ist/Soll der Heizkörper-Thermostate (Sonoff TRVZB), Heizquote, Ventil-Zeitleiste, Soll-Änderungen, Batterie.",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  },
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Gang EG",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: -3d)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.983268fffe97aab4.local_temperature\" and r._field == \"value\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Ist\"})"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: -3d)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.983268fffe97aab4.occupied_heating_setpoint\" and r._field == \"value\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Soll\"})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 19
+              },
+              {
+                "color": "orange",
+                "value": 23
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Soll"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "text"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^(Ist|Soll)$/",
+          "values": false
+        },
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "orientation": "horizontal",
+        "justifyMode": "auto"
+      },
+      "id": 1,
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Wohnzimmer EG 1",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: -3d)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.449fdafffe7c4aad.local_temperature\" and r._field == \"value\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Ist\"})"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: -3d)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.449fdafffe7c4aad.occupied_heating_setpoint\" and r._field == \"value\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Soll\"})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 19
+              },
+              {
+                "color": "orange",
+                "value": 23
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Soll"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "text"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^(Ist|Soll)$/",
+          "values": false
+        },
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "orientation": "horizontal",
+        "justifyMode": "auto"
+      },
+      "id": 2,
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Wohnzimmer EG 2",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: -3d)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.983268fffe994d47.local_temperature\" and r._field == \"value\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Ist\"})"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: -3d)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.983268fffe994d47.occupied_heating_setpoint\" and r._field == \"value\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Soll\"})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 19
+              },
+              {
+                "color": "orange",
+                "value": 23
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Soll"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "text"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^(Ist|Soll)$/",
+          "values": false
+        },
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "orientation": "horizontal",
+        "justifyMode": "auto"
+      },
+      "id": 3,
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Küche EG",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: -3d)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.983268fffe994d06.local_temperature\" and r._field == \"value\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Ist\"})"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: -3d)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.983268fffe994d06.occupied_heating_setpoint\" and r._field == \"value\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Soll\"})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 19
+              },
+              {
+                "color": "orange",
+                "value": 23
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Soll"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "text"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^(Ist|Soll)$/",
+          "values": false
+        },
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "orientation": "horizontal",
+        "justifyMode": "auto"
+      },
+      "id": 4,
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Schlafzimmer EG",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: -3d)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.449fdafffe7452a3.local_temperature\" and r._field == \"value\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Ist\"})"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: -3d)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.449fdafffe7452a3.occupied_heating_setpoint\" and r._field == \"value\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Soll\"})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 19
+              },
+              {
+                "color": "orange",
+                "value": 23
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Soll"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "text"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^(Ist|Soll)$/",
+          "values": false
+        },
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "orientation": "horizontal",
+        "justifyMode": "auto"
+      },
+      "id": 5,
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 6,
+        "h": 4
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Bad EG",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: -3d)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.449fdafffe7d48d0.local_temperature\" and r._field == \"value\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Ist\"})"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: -3d)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.449fdafffe7d48d0.occupied_heating_setpoint\" and r._field == \"value\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Soll\"})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 19
+              },
+              {
+                "color": "orange",
+                "value": 23
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Soll"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "text"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^(Ist|Soll)$/",
+          "values": false
+        },
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "orientation": "horizontal",
+        "justifyMode": "auto"
+      },
+      "id": 6,
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 4,
+        "w": 6,
+        "h": 4
+      }
+    },
+    {
+      "type": "stat",
+      "title": "WC EG",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: -3d)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.983268fffe97dadd.local_temperature\" and r._field == \"value\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Ist\"})"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: -3d)\n  |> filter(fn: (r) => r._measurement == \"zigbee.0.983268fffe97dadd.occupied_heating_setpoint\" and r._field == \"value\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Soll\"})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 19
+              },
+              {
+                "color": "orange",
+                "value": 23
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Soll"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "text"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^(Ist|Soll)$/",
+          "values": false
+        },
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "orientation": "horizontal",
+        "justifyMode": "auto"
+      },
+      "id": 7,
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 6,
+        "h": 4
+      }
+    },
+    {
+      "type": "text",
+      "title": "",
+      "transparent": true,
+      "options": {
+        "mode": "markdown",
+        "content": "**Ist** = Fühler am Heizkörper-Thermostat → zeigt eher zu warm, v. a. beim Heizen. **Soll** = am Thermostat eingestellt. Echte Raumwerte erst mit TH01-Fühlern."
+      },
+      "id": 8,
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 4,
+        "w": 6,
+        "h": 4
+      }
+    },
+    {
+      "type": "bargauge",
+      "title": "Heizquote im Zeitraum (% der Zeit Ventil auf)",
+      "description": "Aus trv.<raum>.heizt (running_state heat/idle). 0 % = Heizkörper war die ganze Zeit zu (z. B. zugedreht oder Soll zu niedrig).",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "import \"date\"\nfrom(bucket: \"wetter\")\n  |> range(start: date.sub(d: 2d, from: v.timeRangeStart), stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._field == \"value\" and contains(value: r._measurement, set: [\"javascript.0.trv.gang_eg.heizt\", \"javascript.0.trv.wohnzimmer_eg_1.heizt\", \"javascript.0.trv.wohnzimmer_eg_2.heizt\", \"javascript.0.trv.kueche_eg.heizt\", \"javascript.0.trv.schlafzimmer_eg.heizt\", \"javascript.0.trv.bad_eg.heizt\", \"javascript.0.trv.wc_eg.heizt\"]))\n  |> aggregateWindow(every: 5m, fn: last, createEmpty: true)\n  |> fill(usePrevious: true)\n  |> filter(fn: (r) => exists r._value and r._time > v.timeRangeStart)\n  |> map(fn: (r) => ({r with _value: float(v: r._value) * 100.0}))\n  |> mean()\n  |> keep(columns: [\"_measurement\", \"_value\"])"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "decimals": 0,
+          "color": {
+            "mode": "continuous-BlYlRd"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.gang_eg\\..*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Gang EG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.wohnzimmer_eg_1\\..*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Wohnzimmer EG 1"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.wohnzimmer_eg_2\\..*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Wohnzimmer EG 2"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.kueche_eg\\..*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Küche EG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.schlafzimmer_eg\\..*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Schlafzimmer EG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.bad_eg\\..*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Bad EG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.wc_eg\\..*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "WC EG"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        }
+      },
+      "id": 9,
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "type": "bargauge",
+      "title": "Batterie",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: -7d)\n  |> filter(fn: (r) => r._field == \"value\" and contains(value: r._measurement, set: [\"zigbee.0.983268fffe97aab4.battery\", \"zigbee.0.449fdafffe7c4aad.battery\", \"zigbee.0.983268fffe994d47.battery\", \"zigbee.0.983268fffe994d06.battery\", \"zigbee.0.449fdafffe7452a3.battery\", \"zigbee.0.449fdafffe7d48d0.battery\", \"zigbee.0.983268fffe97dadd.battery\"]))\n  |> last()\n  |> keep(columns: [\"_measurement\", \"_value\"])"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 20
+              },
+              {
+                "color": "green",
+                "value": 40
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*983268fffe97aab4.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Gang EG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*449fdafffe7c4aad.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Wohnzimmer EG 1"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*983268fffe994d47.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Wohnzimmer EG 2"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*983268fffe994d06.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Küche EG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*449fdafffe7452a3.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Schlafzimmer EG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*449fdafffe7d48d0.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Bad EG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*983268fffe97dadd.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "WC EG"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        }
+      },
+      "id": 10,
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Ist-Temperatur je Raum (Außen gestrichelt, rechte Achse)",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._field == \"value\" and contains(value: r._measurement, set: [\"zigbee.0.983268fffe97aab4.local_temperature\", \"zigbee.0.449fdafffe7c4aad.local_temperature\", \"zigbee.0.983268fffe994d47.local_temperature\", \"zigbee.0.983268fffe994d06.local_temperature\", \"zigbee.0.449fdafffe7452a3.local_temperature\", \"zigbee.0.449fdafffe7d48d0.local_temperature\", \"zigbee.0.983268fffe97dadd.local_temperature\", \"javascript.0.wetter.aktuell.temperatur\"]))\n  |> aggregateWindow(every: 10m, fn: last, createEmpty: false)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "decimals": 1,
+          "custom": {
+            "lineInterpolation": "stepAfter",
+            "spanNulls": true,
+            "lineWidth": 1
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*983268fffe97aab4.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Gang EG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*449fdafffe7c4aad.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Wohnzimmer EG 1"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*983268fffe994d47.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Wohnzimmer EG 2"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*983268fffe994d06.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Küche EG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*449fdafffe7452a3.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Schlafzimmer EG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*449fdafffe7d48d0.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Bad EG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*983268fffe97dadd.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "WC EG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*wetter.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Außen"
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "white"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    6,
+                    4
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "id": 11,
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 24,
+        "h": 10
+      }
+    },
+    {
+      "type": "state-timeline",
+      "title": "Ventil auf (heizt) je Raum",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._field == \"value\" and contains(value: r._measurement, set: [\"javascript.0.trv.gang_eg.heizt\", \"javascript.0.trv.wohnzimmer_eg_1.heizt\", \"javascript.0.trv.wohnzimmer_eg_2.heizt\", \"javascript.0.trv.kueche_eg.heizt\", \"javascript.0.trv.schlafzimmer_eg.heizt\", \"javascript.0.trv.bad_eg.heizt\", \"javascript.0.trv.wc_eg.heizt\"]))\n  |> aggregateWindow(every: 5m, fn: last, createEmpty: false)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "zu"
+                },
+                "1": {
+                  "text": "heizt"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.gang_eg\\..*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Gang EG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.wohnzimmer_eg_1\\..*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Wohnzimmer EG 1"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.wohnzimmer_eg_2\\..*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Wohnzimmer EG 2"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.kueche_eg\\..*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Küche EG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.schlafzimmer_eg\\..*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Schlafzimmer EG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.bad_eg\\..*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Bad EG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*\\.wc_eg\\..*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "WC EG"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showValue": "never",
+        "mergeValues": true,
+        "rowHeight": 0.8,
+        "legend": {
+          "showLegend": false
+        }
+      },
+      "id": 12,
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 26,
+        "w": 24,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Soll-Einstellung je Raum (wer dreht wann?)",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._field == \"value\" and contains(value: r._measurement, set: [\"zigbee.0.983268fffe97aab4.occupied_heating_setpoint\", \"zigbee.0.449fdafffe7c4aad.occupied_heating_setpoint\", \"zigbee.0.983268fffe994d47.occupied_heating_setpoint\", \"zigbee.0.983268fffe994d06.occupied_heating_setpoint\", \"zigbee.0.449fdafffe7452a3.occupied_heating_setpoint\", \"zigbee.0.449fdafffe7d48d0.occupied_heating_setpoint\", \"zigbee.0.983268fffe97dadd.occupied_heating_setpoint\"]))\n  |> aggregateWindow(every: 10m, fn: last, createEmpty: false)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "decimals": 1,
+          "custom": {
+            "lineInterpolation": "stepAfter",
+            "spanNulls": true,
+            "lineWidth": 2
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*983268fffe97aab4.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Gang EG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*449fdafffe7c4aad.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Wohnzimmer EG 1"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*983268fffe994d47.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Wohnzimmer EG 2"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*983268fffe994d06.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Küche EG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*449fdafffe7452a3.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Schlafzimmer EG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*449fdafffe7d48d0.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Bad EG"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*983268fffe97dadd.*"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "WC EG"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "id": 13,
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 34,
+        "w": 24,
+        "h": 8
+      }
+    }
+  ]
+}

@@ -347,3 +347,9 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
 - 12.12. ~09:45: Nach /deploy alle Kacheln der Tagesübersicht mit Daten (Stefan). Ursache „heute“ fehlte:
   Logging war erst nach dem 06:00-Lauf aktiv (Morgenbriefing hatte die Werte). Treppenhaus-Soll im Briefing
   06:30 = 23 statt 22 → bei Gelegenheit am Display prüfen.
+
+## 14.12.2026 — Dashboard „EG Räume“
+- Neu: grafana/dashboard_eg_raeume.json (uid eg-raeume, Ordner Haussteuerung via Git Sync). Kein /deploy nötig,
+  alle Daten (Ist, Soll, Batterie, trv.*.heizt) werden schon geloggt. Kacheln Ist/Soll je Raum, Heizquote %,
+  Batterie, Ist-Verlauf + Außen, Ventil-Zeitleiste, Soll-Verlauf. Optimierungsideen → haussteuerung_todo.md.
+- Generator: Python im Chat (nicht im Repo); Änderungen direkt im JSON.

@@ -969,3 +969,17 @@ Nur wenn WW separat beziffert werden soll:
   - Windstatistik jaehrlich
   - Telegram /klima Befehl: Jahresmittel Temp, Niederschlag, Starkregen, Windmittel
 - [ ] Jahresdurchschnitt Aussentemperatur (ab Mai 2027 aussagekraeftig)
+
+## Ganzes Haus optimieren — Ideen (14.12.2026)
+Ausgangslage: EG eher kühl, Eltern zufrieden; Gang EG unterversorgt, Heizkörper wird meist nicht aufgedreht.
+Heizzeiten ETA von Stefan am 14.12. angepasst → bleiben vorerst so.
+1. [ ] Erst messen: neue TH01 in EG-Räume (Wohnzimmer, Küche, Schlafzimmer, Gang) → echte Raumwerte statt TRV-Fühler.
+2. [ ] Dashboard „EG Räume“ (grafana/dashboard_eg_raeume.json, uid eg-raeume) 1–2 Wochen beobachten:
+       Heizquote je Raum, wer dreht wann am Soll, Ist vs. Außen.
+3. [ ] Heizkurve HK-Kreis: Wenn fast alle TRVs selten offen (Heizquote < ~30 %) → Heizkurve/Vorlauf senken
+       (Puffer hält länger, weniger Holz). Wenn ein Raum dauernd 100 % und trotzdem kalt → Heizkörper zu klein/Ventil prüfen.
+4. [ ] Gang EG: Mindest-Soll per ioBroker (z. B. 18–19 °C) statt „aus“ — mit Eltern absprechen.
+       Kalter Gang zieht Wärme aus Nachbarräumen + Schimmelrisiko an Außenwänden → Luftfeuchte mit TH01 beobachten (> 60 % kritisch).
+5. [ ] Feuchte/Schimmel: TH01-Feuchte in Schlafzimmer EG + Gang EG überwachen, Alarm per Telegram bei > 65 % über mehrere Stunden.
+6. [ ] Wärmebedarf-Signal: trv.*.heizt + FBH-Thermostate → ETA-Pumpe/Kreis nur laufen lassen, wenn ein Raum Wärme will (Plan aus trv_heizkoerper.js).
+7. [ ] TRVZB-Funktionen prüfen: open_window (Fenster-offen-Erkennung), child_lock, Zeitpläne im Gerät vs. ioBroker.
