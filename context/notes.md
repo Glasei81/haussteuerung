@@ -586,5 +586,7 @@ Keine Referenz: Wohnzimmer OG (zuletzt 10.12. abgeglichen, cal −3 ok), Gang 1.
 - Bad hält 22–22,5 °C, Wohnzimmer 22,5–23 °C → Bad erholt sich jetzt (vgl. Sorge 12.12.).
 - FBH-Pumpe: Heizen bis ~22 Uhr, Aus ~22–02:30, Heizen ~02:30–08, seit ~08 Uhr Aus; Vorlauf fällt danach
   von ~40 auf ~26 °C. Pumpe-Aus am Morgen = ETA-Zeitfenster/Heizgrenze? → in ETA prüfen.
-- 13.12. ~16 Uhr: Bad-Thermostat kurz auf 20,5 °C eingebrochen und sofort zurück (Fenster/Dusche oder Messausreißer?).
+- 13.12. ~16 Uhr: Bad-Thermostat kurz auf 20,5 °C eingebrochen = LÜFTEN (Stefan, Fenster länger offen) → erholt sich schnell.
+- Sa 12.12. nach dem Duschen Bad-Fenster ~3 h offen vergessen → danach trotzdem schnell wieder angenehm (FBH + Handtuchheizkörper).
+  → Bad-Nachlauf-Ereignisse rund um Lüften sind kein Messfehler; bei Ausreißern in fbh_nachlauf daran denken.
 - Gutes Fenster für fbh_nachlauf.js: Pumpe läuft durchgehend → Bad-Ereignisse ab 11.12. nachmittags gültig.
