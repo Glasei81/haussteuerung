@@ -596,3 +596,9 @@ Keine Referenz: Wohnzimmer OG (zuletzt 10.12. abgeglichen, cal −3 ok), Gang 1.
 - Zuhause im WLAN geht auch direkt http://192.168.178.130:3001 (ohne Tailscale).
 - Dashboard als Lesezeichen „Zum Home-Bildschirm“ (Safari Teilen-Menü), optional URL mit ?kiosk.
 - NICHT: Tailscale Funnel / Grafana öffentlich ins Internet stellen.
+
+## Haus: zwei Treppenhäuser (14.12.2026)
+- Das Haus hat ZWEI Treppenhäuser. „Gang Treppenhaus“-Thermostat (ZHT-002 a4c138d0a5ca4495, FBH OG) sitzt im EINEN.
+- Das ANDERE Treppenhaus verbindet den Gang EG offen bis ins 2. OG/DG, kaum gedämmt → Hauptverlust für Gang EG.
+  Lösung gehört zum geplanten DG-Ausbau (Dämmung, ggf. Tür/Abschluss), nicht zur Heizungsregelung.
+- Bei Auswertungen Gang EG: niedrige Temperatur dort ist baulich erwartbar, kein Fehler.

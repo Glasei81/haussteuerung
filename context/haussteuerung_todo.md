@@ -978,7 +978,10 @@ Heizzeiten ETA von Stefan am 14.12. angepasst → bleiben vorerst so.
        Heizquote je Raum, wer dreht wann am Soll, Ist vs. Außen.
 3. [ ] Heizkurve HK-Kreis: Wenn fast alle TRVs selten offen (Heizquote < ~30 %) → Heizkurve/Vorlauf senken
        (Puffer hält länger, weniger Holz). Wenn ein Raum dauernd 100 % und trotzdem kalt → Heizkörper zu klein/Ventil prüfen.
-4. [ ] Gang EG: Mindest-Soll per ioBroker (z. B. 18–19 °C) statt „aus“ — mit Eltern absprechen.
+   ENTSCHEIDUNG 14.12. (Stefan): vorerst NICHTS ändern, erst beobachten.
+   Gang EG hängt am (zweiten) offenen Treppenhaus bis ins 2. OG/DG, wenig gedämmt → Wärme geht nach oben verloren.
+   Das ist ein Thema für den geplanten DG-Ausbau (Dämmung/Abschluss Treppenhaus), nicht für die Regelung.
+4. [ ] (zurückgestellt) Gang EG: Mindest-Soll per ioBroker (z. B. 18–19 °C) statt „aus“ — mit Eltern absprechen.
        Kalter Gang zieht Wärme aus Nachbarräumen + Schimmelrisiko an Außenwänden → Luftfeuchte mit TH01 beobachten (> 60 % kritisch).
 5. [ ] Feuchte/Schimmel: TH01-Feuchte in Schlafzimmer EG + Gang EG überwachen, Alarm per Telegram bei > 65 % über mehrere Stunden.
 6. [ ] Wärmebedarf-Signal: trv.*.heizt + FBH-Thermostate → ETA-Pumpe/Kreis nur laufen lassen, wenn ein Raum Wärme will (Plan aus trv_heizkoerper.js).
