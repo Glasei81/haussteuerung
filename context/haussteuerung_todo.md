@@ -1000,3 +1000,20 @@ Bewertung: lohnt sich, 0 € (shelly.0-Adapter läuft schon, nur Logging + Dashb
 - [ ] Optional: /zaehler geführt (Bot fragt Haupt → Kalt → Warm → WM → Pool einzeln, mit Vorwert als Hilfe + Plausibilitätscheck)
 - [ ] Optional: Telegram-Warnung, wenn eine Ablesung > 30 % über Mittel liegt (Leck-Verdacht)
 - [ ] Langfristig: Hauptzähler automatisch (optischer Lesekopf, siehe „Laengerfristig / Ideen“)
+
+## FBH durchlaufen lassen + Raum-Zeitsteuerung über Ventile? (Idee Stefan 15.12.2026)
+Anlass: Heizkörper Eingangsbereich hängt am FBH-Vorlauf (~36 °C). Bei ETA „Absenken“/Aus (Pumpe aus)
+ist er sofort kalt; 36 °C reichen ohnehin knapp.
+Einschätzung Claude: grundsätzlich sinnvoll — Estrich ist träge, Nachtabsenkung bringt bei FBH wenig,
+gleichmäßiger Betrieb mit niedrigerem Vorlauf ist oft effizienter. ABER vorher prüfen:
+- [ ] Verteiler-Inventur: Welche FBH-Kreise haben Stellantriebe + Thermostat? Kreise OHNE Regelung heizen
+      bei Dauerbetrieb einfach durch → Mehrverbrauch.
+- [ ] Puffer: Reicht die Ladung, wenn die FBH nachts weiterläuft? (Puffer-Ladung morgens vorher/nachher)
+- [ ] Variante A: ETA FBH-Heizzeit 24 h, nachts nur Vorlauf etwas tiefer (Absenk mit laufender Pumpe statt Aus,
+      falls ETA das erlaubt) → Raumthermostate (Bad, Wohnz. OG, Gänge) regeln selbst, ggf. Zeitplan per ioBroker.
+- [ ] Variante B (Eingang direkt lösen): Heizkörper Eingang größer / Niedertemperatur-Heizkörper mit Lüfter,
+      oder an den Heizkörper-Kreis hängen (Installateur).
+- [ ] Messung: TH01 in den Eingangsbereich. Testwoche Variante A vs. Woche davor vergleichen:
+      Raumtemperaturen, Puffer-Ladung morgens, Holz-/Pellets-Ertrag kWh/Tag.
+- Hinweis Pumpe: Wenn alle Ventile zu sind, braucht die Pumpe einen offenen Weg (Heizkörper Eingang /
+  ungeregelte Kreise / Überströmventil) → Pumpe auf Δp-Regelung prüfen.
