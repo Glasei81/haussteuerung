@@ -1,0 +1,321 @@
+{
+  "title": "Shelly",
+  "uid": "shelly",
+  "tags": [
+    "shelly",
+    "strom"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "1m",
+  "description": "Shelly-Geräte: Balkonkraft, Klimaanlagen, Heizstab Puffer, Heizungsrelais Speicher",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Leistung jetzt",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 5
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "import \"math\"\nfrom(bucket: \"wetter\")\n  |> range(start: -30d)\n  |> filter(fn: (r) => r._measurement =~ /^shelly\\.0\\.(shellypmminig3#(84fce6388fe4|ecda3bc3782c|543204401e78)#1\\.PM1:0|shellyplus1pm#2cbcbb3787ac#1\\.Relay0)\\.Power$/ and r._field == \"value\")\n  |> map(fn: (r) => ({r with _value: math.abs(x: float(v: r._value)), name: if r._measurement =~ /84fce6388fe4/ then \"Balkonkraft (PV)\" else if r._measurement =~ /ecda3bc3782c/ then \"Klima Schlafzimmer\" else if r._measurement =~ /543204401e78/ then \"Klima Gang\" else if r._measurement =~ /2cbcbb3787ac/ then \"Heizungsrelais Speicher\" else if r._measurement =~ /Relay0/ then \"Heizstab Stufe 1\" else if r._measurement =~ /Relay1/ then \"Heizstab Stufe 2\" else \"Heizstab Stufe 3\"}))\n  |> keep(columns: [\"_time\", \"_value\", \"name\"])\n  |> group(columns: [\"name\"])\n  |> last()"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "displayName": "${__field.labels.name}",
+          "unit": "watt",
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 20
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Schaltzustand jetzt",
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 24,
+        "h": 4
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: -30d)\n  |> filter(fn: (r) => r._measurement =~ /^shelly\\.0\\.(shellypro3#ece334ed40ec#1\\.Relay[012]|shellyplus1pm#2cbcbb3787ac#1\\.Relay0)\\.Switch$/ and r._field == \"value\")\n  |> map(fn: (r) => ({r with _value: if r._value then 1 else 0, name: if r._measurement =~ /84fce6388fe4/ then \"Balkonkraft (PV)\" else if r._measurement =~ /ecda3bc3782c/ then \"Klima Schlafzimmer\" else if r._measurement =~ /543204401e78/ then \"Klima Gang\" else if r._measurement =~ /2cbcbb3787ac/ then \"Heizungsrelais Speicher\" else if r._measurement =~ /Relay0/ then \"Heizstab Stufe 1\" else if r._measurement =~ /Relay1/ then \"Heizstab Stufe 2\" else \"Heizstab Stufe 3\"}))\n  |> keep(columns: [\"_time\", \"_value\", \"name\"])\n  |> group(columns: [\"name\"])\n  |> last()"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "displayName": "${__field.labels.name}",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Aus",
+                  "color": "text"
+                },
+                "1": {
+                  "text": "Ein",
+                  "color": "orange"
+                }
+              }
+            }
+          ],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Leistung (W)",
+      "description": "Betrag der Leistung – die Klima-Shellys messen mit umgekehrtem Vorzeichen.",
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 24,
+        "h": 9
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "import \"math\"\nfrom(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement =~ /^shelly\\.0\\.(shellypmminig3#(84fce6388fe4|ecda3bc3782c|543204401e78)#1\\.PM1:0|shellyplus1pm#2cbcbb3787ac#1\\.Relay0)\\.Power$/ and r._field == \"value\")\n  |> map(fn: (r) => ({r with _value: math.abs(x: float(v: r._value)), name: if r._measurement =~ /84fce6388fe4/ then \"Balkonkraft (PV)\" else if r._measurement =~ /ecda3bc3782c/ then \"Klima Schlafzimmer\" else if r._measurement =~ /543204401e78/ then \"Klima Gang\" else if r._measurement =~ /2cbcbb3787ac/ then \"Heizungsrelais Speicher\" else if r._measurement =~ /Relay0/ then \"Heizstab Stufe 1\" else if r._measurement =~ /Relay1/ then \"Heizstab Stufe 2\" else \"Heizstab Stufe 3\"}))\n  |> keep(columns: [\"_time\", \"_value\", \"name\"])\n  |> group(columns: [\"name\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: max, createEmpty: false)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "displayName": "${__field.labels.name}",
+          "unit": "watt",
+          "custom": {
+            "lineInterpolation": "stepAfter",
+            "fillOpacity": 10,
+            "lineWidth": 1,
+            "spanNulls": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "state-timeline",
+      "title": "Heizstab & Heizungsrelais",
+      "gridPos": {
+        "x": 0,
+        "y": 18,
+        "w": 24,
+        "h": 7
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "from(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement =~ /^shelly\\.0\\.(shellypro3#ece334ed40ec#1\\.Relay[012]|shellyplus1pm#2cbcbb3787ac#1\\.Relay0)\\.Switch$/ and r._field == \"value\")\n  |> map(fn: (r) => ({r with _value: if r._value then 1 else 0, name: if r._measurement =~ /84fce6388fe4/ then \"Balkonkraft (PV)\" else if r._measurement =~ /ecda3bc3782c/ then \"Klima Schlafzimmer\" else if r._measurement =~ /543204401e78/ then \"Klima Gang\" else if r._measurement =~ /2cbcbb3787ac/ then \"Heizungsrelais Speicher\" else if r._measurement =~ /Relay0/ then \"Heizstab Stufe 1\" else if r._measurement =~ /Relay1/ then \"Heizstab Stufe 2\" else \"Heizstab Stufe 3\"}))\n  |> keep(columns: [\"_time\", \"_value\", \"name\"])\n  |> group(columns: [\"name\"])\n"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "displayName": "${__field.labels.name}",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Aus",
+                  "color": "#3a3a3a"
+                },
+                "1": {
+                  "text": "Ein",
+                  "color": "orange"
+                }
+              }
+            }
+          ],
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#3a3a3a",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "mergeValues": true,
+        "showValue": "never",
+        "rowHeight": 0.8,
+        "legend": {
+          "showLegend": false
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "barchart",
+      "title": "Energie pro Tag (kWh)",
+      "description": "Logging seit 14.12.2026 – ältere Tage leer.",
+      "gridPos": {
+        "x": 0,
+        "y": 25,
+        "w": 24,
+        "h": 9
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "ffmnuysecgu0wd"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "ffmnuysecgu0wd"
+          },
+          "query": "import \"timezone\"\nloc = timezone.location(name: \"Europe/Berlin\")\nfrom(bucket: \"wetter\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement =~ /^shelly\\.0\\.(shellypmminig3#(84fce6388fe4|ecda3bc3782c|543204401e78)#1\\.PM1:0|shellyplus1pm#2cbcbb3787ac#1\\.Relay0)\\.Energy$/ and r._field == \"value\")\n  |> map(fn: (r) => ({r with _value: float(v: r._value) / 1000.0, name: if r._measurement =~ /84fce6388fe4/ then \"Balkonkraft (PV)\" else if r._measurement =~ /ecda3bc3782c/ then \"Klima Schlafzimmer\" else if r._measurement =~ /543204401e78/ then \"Klima Gang\" else if r._measurement =~ /2cbcbb3787ac/ then \"Heizungsrelais Speicher\" else if r._measurement =~ /Relay0/ then \"Heizstab Stufe 1\" else if r._measurement =~ /Relay1/ then \"Heizstab Stufe 2\" else \"Heizstab Stufe 3\"}))\n  |> keep(columns: [\"_time\", \"_value\", \"name\"])\n  |> group(columns: [\"name\"])\n  |> aggregateWindow(every: 1d, fn: spread, location: loc, createEmpty: false, timeSrc: \"_start\")"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "displayName": "${__field.labels.name}",
+          "unit": "kwatth",
+          "decimals": 2
+        },
+        "overrides": []
+      },
+      "options": {
+        "xTickLabelRotation": 0,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "barWidth": 0.8,
+        "groupWidth": 0.8,
+        "stacking": "none",
+        "showValue": "auto"
+      },
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "_time",
+            "mode": "outer"
+          }
+        }
+      ]
+    }
+  ]
+}

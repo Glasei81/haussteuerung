@@ -359,3 +359,16 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
   L/Tag je Partei (Familie, davon WW, EG, Waschmaschine, Pool/Werkstatt), Ampel „letzte Ablesung vs. 12-Monats-Mittel“
   (±15 % grün, ±30 % orange, darüber rot), Balken je Ablesung, Zählerstände. Kein /deploy nötig.
 - Eintragen bleibt per Telegram. Idee: geführte Eingabe (Bot fragt Zähler einzeln ab) statt 5 Zahlen in einer Zeile.
+
+## 14.12.2026 — Dashboard „Shelly“, Timeout-Fix Flux-Filter
+- Fix: Wasser-Dashboard zeigte „No data“ → Flux-Timeout. Ursache: `contains(value: r._measurement, set: [...])`
+  wird von InfluxDB nicht auf den Speicher angewendet → bei 1 Jahr Zeitraum Scan über alle Messgrößen.
+  Ersetzt durch Regex `r._measurement =~ /^(...)$/` (Wasser 4×, EG Räume 5×, Tagesübersicht 2×, FBH OG 1×), jetzt 20–700 ms.
+  Regel für neue Dashboards: Messgrößen-Listen immer als Regex filtern, nie mit contains().
+- ioBroker: influxdb.0-Logging für Shellys aktiviert (changesOnly; Leistung ≥1 W / Relog 5 min,
+  Energie ≥10 Wh / Relog 15 min, Schaltzustände Relog 1 h):
+  - PM Mini G3 …8fe4 (.111) = Balkonkraft (PV-Erzeugung), …782c (.83) = Klima Schlafzimmer, …1e78 (.82) = Klima Gang
+  - Plus 1PM …87ac (.23) = Heizungsrelais Speicher (Leistung, Energie, Schaltzustand)
+  - Pro 3 …40ec (.180) = Heizstab großer Puffer, Relais 0/1/2 (keine Leistungsmessung)
+- Neu: grafana/dashboard_shelly.json (uid shelly): Leistung jetzt, Schaltzustände, Leistungsverlauf (Betrag –
+  Klima-Shellys messen mit umgekehrtem Vorzeichen), Zeitleiste Heizstab/Heizungsrelais, kWh pro Tag (ab 14.12.).

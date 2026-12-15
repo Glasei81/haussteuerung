@@ -1551,7 +1551,7 @@
             "type": "influxdb",
             "uid": "ffmnuysecgu0wd"
           },
-          "query": "from(bucket: \"wetter\")\n  |> range(start: -3d)\n  |> filter(fn: (r) => r._field == \"value\" and contains(value: r._measurement, set: [\"zigbee.0.9035eafffe2a7ad9.local_temperature\", \"zigbee.0.2c1165fffe52fc24.local_temperature\"]))\n  |> last()\n  |> group()\n  |> mean()\n  |> rename(columns: {_value: \"OG\"})"
+          "query": "from(bucket: \"wetter\")\n  |> range(start: -3d)\n  |> filter(fn: (r) => r._field == \"value\" and r._measurement =~ /^(zigbee\\.0\\.9035eafffe2a7ad9\\.local_temperature|zigbee\\.0\\.2c1165fffe52fc24\\.local_temperature)$/)\n  |> last()\n  |> group()\n  |> mean()\n  |> rename(columns: {_value: \"OG\"})"
         }
       ],
       "fieldConfig": {
@@ -1621,7 +1621,7 @@
             "type": "influxdb",
             "uid": "ffmnuysecgu0wd"
           },
-          "query": "from(bucket: \"wetter\")\n  |> range(start: -3d)\n  |> filter(fn: (r) => r._field == \"value\" and contains(value: r._measurement, set: [\"zigbee.0.983268fffe97aab4.local_temperature\", \"zigbee.0.449fdafffe7452a3.local_temperature\", \"zigbee.0.983268fffe97dadd.local_temperature\", \"zigbee.0.983268fffe994d06.local_temperature\", \"zigbee.0.449fdafffe7d48d0.local_temperature\", \"zigbee.0.449fdafffe7c4aad.local_temperature\", \"zigbee.0.983268fffe994d47.local_temperature\"]))\n  |> last()\n  |> group()\n  |> mean()\n  |> rename(columns: {_value: \"EG\"})"
+          "query": "from(bucket: \"wetter\")\n  |> range(start: -3d)\n  |> filter(fn: (r) => r._field == \"value\" and r._measurement =~ /^(zigbee\\.0\\.983268fffe97aab4\\.local_temperature|zigbee\\.0\\.449fdafffe7452a3\\.local_temperature|zigbee\\.0\\.983268fffe97dadd\\.local_temperature|zigbee\\.0\\.983268fffe994d06\\.local_temperature|zigbee\\.0\\.449fdafffe7d48d0\\.local_temperature|zigbee\\.0\\.449fdafffe7c4aad\\.local_temperature|zigbee\\.0\\.983268fffe994d47\\.local_temperature)$/)\n  |> last()\n  |> group()\n  |> mean()\n  |> rename(columns: {_value: \"EG\"})"
         }
       ],
       "fieldConfig": {
