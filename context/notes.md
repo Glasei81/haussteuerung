@@ -621,4 +621,6 @@ Keine Referenz: Wohnzimmer OG (zuletzt 10.12. abgeglichen, cal −3 ok), Gang 1.
   blaue ≈ 2 °C, aktuelle Außentemp. (gelb) ≈ 5–6 °C → bestätigt: tagsüber Heizen, nachts Pumpe aus.
 - VORSCHLAG Absenkbetrieb (15.12.): Heizgrenze Absenken 2,0 → 15,0 °C, Vorlauf Absenkung 3 K lassen.
   Im Winter läuft die FBH damit nachts durch (~3 K tiefer); in milden Übergangsnächten > 15 °C bleibt sie aus.
-  Werte Vorlauf bei −10 / +10 °C noch nicht notiert (Menüs aufklappen).
+- FBH-Heizkurve: Vorlauf bei −10 °C = 41 °C, bei +10 °C = 33 °C → 0,4 K pro K, Vorlauf ≈ 37 − 0,4 × Außen.
+  Tag/Nacht (Absenkung 3 K): −10 °C 41/38 · 0 °C 37/34 · +5 °C 35/32 · +10 °C 33/30 · 15 °C ~31/28.
+  Links von −10 °C flach (Max. ~41 °C).
