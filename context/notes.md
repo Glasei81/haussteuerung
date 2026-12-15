@@ -607,7 +607,12 @@ Keine Referenz: Wohnzimmer OG (zuletzt 10.12. abgeglichen, cal −3 ok), Gang 1.
 - Bei Auswertungen Gang EG: niedrige Temperatur dort ist baulich erwartbar, kein Fehler.
 
 ## ETA FBH: Heizgrenze für [Absenken] = 2,0 °C (Foto Stefan 15.12.2026)
-- ETA → FBH → Menü „Heizgrenze für [Absenken]“ = 2,0 °C (Außentemp.). Daneben „Vorlauf Absenkung“ (Wert noch offen).
+- ETA → FBH → Menü „Heizgrenze für [Absenken]“ = 2,0 °C (Außentemp.). „Vorlauf Absenkung“ = 3,0 K (Foto 14:16).
+- Heizkurven-Grafik: rot = Tag (Heizen), blau = Absenken (3 K tiefer), senkrechte Linien = Heizgrenzen
+  (blau endet weit links bei 2 °C), gelb gestrichelt = aktuelle Außentemp. liegt ZWISCHEN den Grenzen
+  → tagsüber heizt sie, im Absenken ist die Pumpe aus.
+- Empfehlung Claude: Vorlauf Absenkung 3 K so lassen; nur Heizgrenze Absenken auf ~Wert der Tag-Heizgrenze
+  (rote Senkrechte) anheben → nachts Vorlauf ~3 K tiefer statt Pumpe aus. Ein paar Nächte testen (Puffer morgens!).
 - Bedeutung: Im Absenkbetrieb schaltet der FBH-Kreis (Pumpe) AUS, sobald es draußen wärmer als 2 °C ist.
   → Erklärt „Absenken = Pumpe aus“ (fbh.zustand_num 2) und den kalten Heizkörper im Eingang.
 - Hebel für Variante A (FBH durchlaufen, nachts nur tieferer Vorlauf): Heizgrenze Absenken anheben
