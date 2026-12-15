@@ -605,3 +605,10 @@ Keine Referenz: Wohnzimmer OG (zuletzt 10.12. abgeglichen, cal −3 ok), Gang 1.
 - Das ANDERE Treppenhaus verbindet den Gang EG offen bis ins 2. OG/DG, kaum gedämmt → Hauptverlust für Gang EG.
   Lösung gehört zum geplanten DG-Ausbau (Dämmung, ggf. Tür/Abschluss), nicht zur Heizungsregelung.
 - Bei Auswertungen Gang EG: niedrige Temperatur dort ist baulich erwartbar, kein Fehler.
+
+## ETA FBH: Heizgrenze für [Absenken] = 2,0 °C (Foto Stefan 15.12.2026)
+- ETA → FBH → Menü „Heizgrenze für [Absenken]“ = 2,0 °C (Außentemp.). Daneben „Vorlauf Absenkung“ (Wert noch offen).
+- Bedeutung: Im Absenkbetrieb schaltet der FBH-Kreis (Pumpe) AUS, sobald es draußen wärmer als 2 °C ist.
+  → Erklärt „Absenken = Pumpe aus“ (fbh.zustand_num 2) und den kalten Heizkörper im Eingang.
+- Hebel für Variante A (FBH durchlaufen, nachts nur tieferer Vorlauf): Heizgrenze Absenken anheben
+  (z. B. auf 10–15 °C bzw. wie Heizgrenze Tag) + „Vorlauf Absenkung“ moderat (z. B. 3–5 K).
