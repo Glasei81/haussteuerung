@@ -617,3 +617,8 @@ Keine Referenz: Wohnzimmer OG (zuletzt 10.12. abgeglichen, cal −3 ok), Gang 1.
   → Erklärt „Absenken = Pumpe aus“ (fbh.zustand_num 2) und den kalten Heizkörper im Eingang.
 - Hebel für Variante A (FBH durchlaufen, nachts nur tieferer Vorlauf): Heizgrenze Absenken anheben
   (z. B. auf 10–15 °C bzw. wie Heizgrenze Tag) + „Vorlauf Absenkung“ moderat (z. B. 3–5 K).
+- Heizgrenze für [Heizen] = 17,5 °C (Foto 14:17). Grafik-Abgleich: Punkte bei −10/+10 °C, rote Senkrechte ≈ 17,5 °C,
+  blaue ≈ 2 °C, aktuelle Außentemp. (gelb) ≈ 5–6 °C → bestätigt: tagsüber Heizen, nachts Pumpe aus.
+- VORSCHLAG Absenkbetrieb (15.12.): Heizgrenze Absenken 2,0 → 15,0 °C, Vorlauf Absenkung 3 K lassen.
+  Im Winter läuft die FBH damit nachts durch (~3 K tiefer); in milden Übergangsnächten > 15 °C bleibt sie aus.
+  Werte Vorlauf bei −10 / +10 °C noch nicht notiert (Menüs aufklappen).
