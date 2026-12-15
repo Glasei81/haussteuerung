@@ -624,3 +624,11 @@ Keine Referenz: Wohnzimmer OG (zuletzt 10.12. abgeglichen, cal −3 ok), Gang 1.
 - FBH-Heizkurve: Vorlauf bei −10 °C = 41 °C, bei +10 °C = 33 °C → 0,4 K pro K, Vorlauf ≈ 37 − 0,4 × Außen.
   Tag/Nacht (Absenkung 3 K): −10 °C 41/38 · 0 °C 37/34 · +5 °C 35/32 · +10 °C 33/30 · 15 °C ~31/28.
   Links von −10 °C flach (Max. ~41 °C).
+
+## TEST FBH Absenken mit laufender Pumpe — Start 15.12. 15:22 (Stefan)
+- ETA FBH: Heizgrenze für [Absenken] 2,0 → 15,0 °C. Sonst unverändert (Heizgrenze Heizen 17,5 °C, Absenkung 3 K, Kurve 41/33).
+- Erwartung: nachts fbh.zustand_num = 2 (Absenken) aber Pumpe läuft, Vorlauf ~32 °C statt Abfall auf Raumtemp.
+- Beobachten 3–7 Nächte: Puffer-Ladung morgens (vs. Woche davor), Raumtemps OG/Gänge (zu warm?),
+  Heizkörper Eingang (lauwarm?), Holzverbrauch. Zurück: Heizgrenze Absenken wieder 2,0 °C.
+- ACHTUNG Auswertung: Bisher hieß zustand 2 = Pumpe aus (fbh_nachlauf.js verwirft Ereignisse bei pumpe ≠ 1).
+  Ab jetzt läuft die Pumpe auch bei 2 → Nachlauf-Ereignisse nachts werden weiter verworfen (ok, konservativ).

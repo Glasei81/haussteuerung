@@ -372,3 +372,6 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
   - Pro 3 …40ec (.180) = Heizstab großer Puffer, Relais 0/1/2 (keine Leistungsmessung)
 - Neu: grafana/dashboard_shelly.json (uid shelly): Leistung jetzt, Schaltzustände, Leistungsverlauf (Betrag –
   Klima-Shellys messen mit umgekehrtem Vorzeichen), Zeitleiste Heizstab/Heizungsrelais, kWh pro Tag (ab 14.12.).
+
+## 15.12.2026 — ETA FBH Heizgrenze Absenken 2 → 15 °C (Test)
+- Stefan 15.12. 15:22: FBH läuft im Absenkbetrieb jetzt weiter (Vorlauf −3 K) statt Pumpe aus. Details/Prüfpunkte in notes.md.
