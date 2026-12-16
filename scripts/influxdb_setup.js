@@ -135,6 +135,20 @@ var DATENPUNKTE = [
     { id: 'javascript.0.zirkulation.monitor.verlust_kwh',      opt: OPT_COUNTER },  // kWh/24h hochgerechnet
 
     // Wasserzähler (manuelle Ablesung alle 2 Wochen via /zaehler)
+    // Solarmanager-Geräte: Poolpumpe (Tasmota .31) + noch unbekannte Kandidaten (solarmanager.js, 16.12.2026)
+    { id: 'javascript.0.solar.steckdose.pool.watt', opt: OPT_COUNTER },  // Poolpumpe W
+    { id: 'javascript.0.solar.steckdose.pool.an',   opt: OPT_COUNTER },  // Poolpumpe an/aus
+    { id: 'javascript.0.solar.sm.672cd496e4b1e4feca2e4b4c.watt', opt: OPT_COUNTER },  // Kandidat, Zuordnung offen
+    { id: 'javascript.0.solar.sm.672dccfdc008a5373eadad23.watt', opt: OPT_COUNTER },  // Kandidat, Zuordnung offen
+    { id: 'javascript.0.solar.sm.672e09ecbf2027621d498c3c.watt', opt: OPT_COUNTER },  // Kandidat, Zuordnung offen
+    { id: 'javascript.0.solar.sm.672cd509c236754662c26068.watt', opt: OPT_COUNTER },  // Kandidat, Zuordnung offen
+    { id: 'javascript.0.solar.sm.674070023954087bcf32886a.watt', opt: OPT_COUNTER },  // Kandidat, Zuordnung offen
+    { id: 'javascript.0.solar.sm.6762c8013fd6f36ef51e6529.watt', opt: OPT_COUNTER },  // Kandidat, Zuordnung offen
+    { id: 'javascript.0.solar.sm.6762d4b8b49605b5ce3f76c7.watt', opt: OPT_COUNTER },  // Kandidat, Zuordnung offen
+    { id: 'javascript.0.solar.sm.6762d0bb047d6cabb9f30baf.watt', opt: OPT_COUNTER },  // Kandidat, Zuordnung offen
+    { id: 'javascript.0.solar.sm.67dd740902f86d05003211b1.watt', opt: OPT_COUNTER },  // Kandidat, Zuordnung offen
+    { id: 'javascript.0.solar.sm.67dd7838334f17a080f41369.watt', opt: OPT_COUNTER },  // Kandidat, Zuordnung offen
+    { id: 'javascript.0.solar.sm.67dd8312ea5515fa9757b1ec.watt', opt: OPT_COUNTER },  // Kandidat, Zuordnung offen
     { id: 'javascript.0.wasser.haupt',          opt: OPT_COUNTER },  // m³ Hauptzähler (kumuliert)
     { id: 'javascript.0.wasser.kalt_familie',   opt: OPT_COUNTER },  // m³ Kalt Familie 1.OG
     { id: 'javascript.0.wasser.warm_familie',   opt: OPT_COUNTER },  // m³ Warm Familie 1.OG

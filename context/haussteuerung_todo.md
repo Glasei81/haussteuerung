@@ -1030,6 +1030,10 @@ Geräteliste, die solarmanager.js eh jede Minute von /v2/point holt.
       + Tabelle STECKDOSEN (id → raum/name) → solar.steckdose.<raum>.watt / .an
 - [ ] /deploy, dann alle_json ansehen (Admin oder Browser-Session): Geräte mit zugeordnet "" = Kandidaten.
       Zuordnung per Leistung (mit SM-App vergleichen) oder Ein/Aus-Test.
-- [ ] IDs in STECKDOSEN eintragen, States in influxdb_setup.js (watt OPT_NORMAL, an OPT_COUNTER), /deploy
+- [x] Poolpumpe (.31) = 676ffa4d… → STECKDOSEN, geloggt (solar.steckdose.pool.watt/.an)
+- [x] 11 unbekannte SM-Geräte vorübergehend geloggt: solar.sm.<id>.watt (OPT_COUNTER) — Stefan hat nur 4 Tasmota
+      (Wassersprudler .51, Waschmaschine .36, Trockner .32, Pool .31) → Rest = Shellys/Messgeräte im SM?
+- [ ] Nach 1–2 Tagen Verläufe in Grafana Explore ansehen (Waschgang/Trockner/Sprudler erkennen, mit Shelly-Dashboard
+      vergleichen) → IDs in STECKDOSEN, KANDIDATEN + influxdb-Einträge der zugeordneten entfernen
 - [ ] Grafana: ins Shelly-Dashboard integrieren → ein Dashboard „Strom Verbraucher“ (Shelly + Tasmota)
 - Pool: Zeitsteuerung bleibt im Solarmanager/Tasmota; wir messen nur Laufzeit + kWh/Tag.

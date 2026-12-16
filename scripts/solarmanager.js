@@ -61,7 +61,18 @@ var DEVICE_IDS = {
 // danach die 2 States in influxdb_setup.js nachtragen und /deploy.
 // Beispiel: '6a0c...': { raum: 'pool', name: 'Pool-Pumpe' },
 var STECKDOSEN = {
+    '676ffa4deaee165817ce5368': { raum: 'pool', name: 'Poolpumpe' },   // Tasmota .31, Smart Plug (16.12. zugeordnet)
 };
+
+// Noch unbekannte SM-Geräte: Leistung vorübergehend je ID mitschreiben (solar.sm.<id>.watt),
+// damit wir sie über den Verlauf erkennen (Waschgang ~2 kW, Trockner lange ~2 kW,
+// Wassersprudler kurze Spitzen, Shellys/Klima vergleichen). Nach Zuordnung → STECKDOSEN, hier löschen.
+var KANDIDATEN = [
+    '672cd496e4b1e4feca2e4b4c', '672dccfdc008a5373eadad23', '672e09ecbf2027621d498c3c',
+    '672cd509c236754662c26068', '674070023954087bcf32886a',
+    '6762c8013fd6f36ef51e6529', '6762d4b8b49605b5ce3f76c7', '6762d0bb047d6cabb9f30baf',
+    '67dd740902f86d05003211b1', '67dd7838334f17a080f41369', '67dd8312ea5515fa9757b1ec'
+];
 
 var states = [
     ['solar.pv.watt',           'PV Leistung',            'number',  'W',   'value.power'],
@@ -78,6 +89,9 @@ var states = [
     ['solar.heizstab.ww_watt',     'Heizstab WW myPV',     'number', 'W',   'value.power'],
 ];
 
+KANDIDATEN.forEach(function(id) {
+    createState('solar.sm.' + id + '.watt', 0, { name: 'SM-Gerät ' + id + ' Leistung (Zuordnung offen)', type: 'number', unit: 'W', role: 'value.power', read: true, write: false });
+});
 createState('solar.geraete.alle_json', '[]', { name: 'Alle SM-Geräte (id, power, switchState) — zum Zuordnen', type: 'string', role: 'json', read: true, write: false });
 Object.keys(STECKDOSEN).forEach(function(id) {
     var sd = STECKDOSEN[id];
@@ -214,6 +228,9 @@ function solarmanagerLesen() {
         var puffer2Watt = 0;
         var puffer1Watt = 0;
         (data.devices || []).forEach(function(d) {
+            if (KANDIDATEN.indexOf(d._id) !== -1 && typeof d.power === 'number') {
+                setState('javascript.0.solar.sm.' + d._id + '.watt', {val: d.power, ack: true});
+            }
             var sd = STECKDOSEN[d._id];
             if (sd) {
                 if (typeof d.power === 'number') setState('javascript.0.solar.steckdose.' + sd.raum + '.watt', {val: d.power, ack: true});
