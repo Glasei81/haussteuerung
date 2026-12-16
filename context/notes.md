@@ -632,3 +632,6 @@ Keine Referenz: Wohnzimmer OG (zuletzt 10.12. abgeglichen, cal −3 ok), Gang 1.
   Heizkörper Eingang (lauwarm?), Holzverbrauch. Zurück: Heizgrenze Absenken wieder 2,0 °C.
 - ACHTUNG Auswertung: Bisher hieß zustand 2 = Pumpe aus (fbh_nachlauf.js verwirft Ereignisse bei pumpe ≠ 1).
   Ab jetzt läuft die Pumpe auch bei 2 → Nachlauf-Ereignisse nachts werden weiter verworfen (ok, konservativ).
+- 16.12. 08:18 (Foto ETA): FBH „Absenken“, Vorlauf 33 °C, Außen 2,8 °C, Kreis aktiv (Pumpe läuft) → Test funktioniert.
+  Rechnerisch Nacht 37 − 0,4×2,8 − 3 ≈ 33 °C ✓. Mit alter Grenze 2 °C wäre die Pumpe jetzt AUS gewesen.
+  ETA-Heizzeiten FBH (Zeitautomatik, ab 14.12.): ca. 01:30–06:45 und 13:30–21:00 Heizen, sonst Absenken.
