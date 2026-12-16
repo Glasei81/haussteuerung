@@ -664,3 +664,7 @@ Datum = Anlagedatum im SM (aus der ObjectId). Noch nicht zugeordnet:
 | 67dd8312ea5515fa9757b1ec | 0 W | 21.03.2025 | Tasmota (Charge 2) |
 | 6a64679e3a5d9f23f088a09a | – (keine Werte) | 25.07.2026 | neu/offline? |
 Zuordnung über SM-App (Gerätenamen + Watt zum selben Zeitpunkt) offen.
+- Tasmota im SM (Screenshots Stefan 16.12. 13:15): Wassersprudler 192.168.178.51 (Energiemessung),
+  Waschmaschine .36 (Energiemessung), Trockner .32 (Energiemessung), Poolpumpe .31 (Smart Plug, schaltbar,
+  min. Einschaltleistung 20 W, Mindestlaufzeit 15 min). „Geräte-Aktivität“ = Meldestufe (Warnung/Fehler), kein Status.
+  Zuordnung: Poolpumpe = 676ffa4deaee165817ce5368 (einziges Gerät mit switchState). Rest per Watt-Vergleich offen.
