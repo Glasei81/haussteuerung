@@ -642,3 +642,6 @@ Keine Referenz: Wohnzimmer OG (zuletzt 10.12. abgeglichen, cal −3 ok), Gang 1.
   Vor dem Test kam nachts nie 2, weil die ETA bei überschrittener Heizgrenze Absenken „Aus …“ meldet (eta.js → 0).
   Lila „Absenken (Pumpe läuft)“ erscheint erst ab 15.12. ~21:00. Falls stattdessen grau: ETA-Text im Log
   („ETA eta.fbh.zustand: Zustand "…" → 3“) prüfen und zustandAlsZahl() in eta.js ergänzen.
+- 16.12. (Stefan): Thermostate schalten wie erwartet — aus bei Soll, wieder an nach Abkühlung durchs Lüften (ausgiebig getestet).
+  Sonne heizt heute zusätzlich den Wohnzimmer-Boden (Fremdwärme) → Nachlauf-Ereignisse Wohnzimmer 16.12. tagsüber
+  können Sonnen-Anstieg enthalten; bei Auswertung fbh_nachlauf sonnige Tage (wetter.aktuell.solar) ggf. ausklammern.
