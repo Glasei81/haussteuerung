@@ -638,3 +638,7 @@ Keine Referenz: Wohnzimmer OG (zuletzt 10.12. abgeglichen, cal −3 ok), Gang 1.
 - 16.12.: Heizkörper Eingang jetzt warm — etwas wenig, reicht aber zum Anwärmen von Schuhen/Jacken (kein Wohnraum) → Ziel erreicht.
 - Auswertung geplant 23.12. (Erinnerung gesetzt): Grafana 7 Tage vs. Woche 08.–15.12. — Puffer morgens, Räume OG/Gänge,
   Thermostat-idle-Anteil, Holzverbrauch → Entscheidung behalten / zurück auf 2 °C.
+- Grafana „FBH-Pumpe“ (Handy + FBH OG): Mapping 0 Aus blau / 1 Heizen orange / 2 Absenken lila / 3 grau war schon da.
+  Vor dem Test kam nachts nie 2, weil die ETA bei überschrittener Heizgrenze Absenken „Aus …“ meldet (eta.js → 0).
+  Lila „Absenken (Pumpe läuft)“ erscheint erst ab 15.12. ~21:00. Falls stattdessen grau: ETA-Text im Log
+  („ETA eta.fbh.zustand: Zustand "…" → 3“) prüfen und zustandAlsZahl() in eta.js ergänzen.

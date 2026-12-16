@@ -35,7 +35,7 @@ var RAEUME = [
 
 var AUSSEN   = 'javascript.0.wetter.aktuell.temperatur_korrigiert';
 var VORLAUF  = 'javascript.0.eta.fbh.vorlauf';
-var PUMPE    = 'javascript.0.eta.fbh.zustand_num';  // 0 Aus / 1 Heizen / 2 Absenken (= Pumpe steht) / 3 sonst
+var PUMPE    = 'javascript.0.eta.fbh.zustand_num';  // 0 Aus (Pumpe steht) / 1 Heizen / 2 Absenken (Pumpe läuft, Vorlauf -3 K; seit 15.12. Heizgrenze Absenken 15 °C) / 3 sonst
 var MAX_MIN  = 180;   // Beobachtung max. 3 h
 var MIN_MIN  = 60;    // kürzer = verworfen
 var N_MITTEL = 7;     // gleitender Mittelwert über die letzten 7 gültigen
