@@ -645,3 +645,22 @@ Keine Referenz: Wohnzimmer OG (zuletzt 10.12. abgeglichen, cal −3 ok), Gang 1.
 - 16.12. (Stefan): Thermostate schalten wie erwartet — aus bei Soll, wieder an nach Abkühlung durchs Lüften (ausgiebig getestet).
   Sonne heizt heute zusätzlich den Wohnzimmer-Boden (Fremdwärme) → Nachlauf-Ereignisse Wohnzimmer 16.12. tagsüber
   können Sonnen-Anstieg enthalten; bei Auswertung fbh_nachlauf sonnige Tage (wetter.aktuell.solar) ggf. ausklammern.
+
+## Solarmanager-Geräteliste (solar.geraete.alle_json, 16.12.2026 ~13:10)
+Datum = Anlagedatum im SM (aus der ObjectId). Noch nicht zugeordnet:
+| ID | Leistung 13:10 | angelegt | Vermutung |
+|---|---|---|---|
+| 672cd496e4b1e4feca2e4b4c | 2272 W | 07.11.2024 | PV/Wechselrichter oder Phasenmessung (lt. solarmanager.js „Phasen-Messgeräte“) |
+| 672dccfdc008a5373eadad23 | 3626 W | 08.11.2024 | dito |
+| 672e09ecbf2027621d498c3c | 0 W | 08.11.2024 | dito |
+| 672cd509c236754662c26068 | −98 W | 07.11.2024 | Zähler/Messgerät? |
+| 674070023954087bcf32886a | 683 W | 22.11.2024 | größerer Verbraucher (Wallbox/WP/Klima?) |
+| 676ffa4deaee165817ce5368 | 0 W, switchState 1 | 28.12.2024 | schaltbar → Pool? |
+| 6762c8013fd6f36ef51e6529 | 0 W | 18.12.2024 | Tasmota-Steckdose (Charge 1) |
+| 6762d4b8b49605b5ce3f76c7 | 1 W | 18.12.2024 | Tasmota (Charge 1) |
+| 6762d0bb047d6cabb9f30baf | 63 W | 18.12.2024 | Tasmota (Charge 1) |
+| 67dd740902f86d05003211b1 | 5 W | 21.03.2025 | Tasmota (Charge 2) |
+| 67dd7838334f17a080f41369 | 1 W | 21.03.2025 | Tasmota (Charge 2) |
+| 67dd8312ea5515fa9757b1ec | 0 W | 21.03.2025 | Tasmota (Charge 2) |
+| 6a64679e3a5d9f23f088a09a | – (keine Werte) | 25.07.2026 | neu/offline? |
+Zuordnung über SM-App (Gerätenamen + Watt zum selben Zeitpunkt) offen.
