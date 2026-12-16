@@ -1021,3 +1021,15 @@ gleichmäßiger Betrieb mit niedrigerem Vorlauf ist oft effizienter. ABER vorher
       Raumtemperaturen, Puffer-Ladung morgens, Holz-/Pellets-Ertrag kWh/Tag.
 - Hinweis Pumpe: Wenn alle Ventile zu sind, braucht die Pumpe einen offenen Weg (Heizkörper Eingang /
   ungeregelte Kreise / Überströmventil) → Pumpe auf Δp-Regelung prüfen.
+
+## Tasmota-Steckdosen tracken (16.12.2026)
+Stefan: einige Tasmota-Steckdosen, im Solarmanager eingebunden, messen Verbrauch; Pool zusätzlich zeitgesteuert.
+Weg: NICHT direkt an die Steckdosen (kein MQTT nötig, Solarmanager bleibt ungestört), sondern über die
+Geräteliste, die solarmanager.js eh jede Minute von /v2/point holt.
+- [x] solarmanager.js: neuer State solar.geraete.alle_json (alle SM-Geräte: id, power, switchState, zugeordnet)
+      + Tabelle STECKDOSEN (id → raum/name) → solar.steckdose.<raum>.watt / .an
+- [ ] /deploy, dann alle_json ansehen (Admin oder Browser-Session): Geräte mit zugeordnet "" = Kandidaten.
+      Zuordnung per Leistung (mit SM-App vergleichen) oder Ein/Aus-Test.
+- [ ] IDs in STECKDOSEN eintragen, States in influxdb_setup.js (watt OPT_NORMAL, an OPT_COUNTER), /deploy
+- [ ] Grafana: ins Shelly-Dashboard integrieren → ein Dashboard „Strom Verbraucher“ (Shelly + Tasmota)
+- Pool: Zeitsteuerung bleibt im Solarmanager/Tasmota; wir messen nur Laufzeit + kWh/Tag.

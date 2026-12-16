@@ -55,6 +55,14 @@ var DEVICE_IDS = {
     puffer1_relais:   ['69049eaa653f06178ad33aaa', '6907bc5b653f06178afab9a2', '6907bca9653f06178afabcad']
 };
 
+// Tasmota-Steckdosen (im Solarmanager eingebunden) — Verbrauch je Gerät mitschreiben.
+// IDs findest du in solar.geraete.alle_json (Liste aller SM-Geräte mit aktueller Leistung):
+// Gerät einschalten/Verbraucher laufen lassen → passende _id suchen → hier eintragen,
+// danach die 2 States in influxdb_setup.js nachtragen und /deploy.
+// Beispiel: '6a0c...': { raum: 'pool', name: 'Pool-Pumpe' },
+var STECKDOSEN = {
+};
+
 var states = [
     ['solar.pv.watt',           'PV Leistung',            'number',  'W',   'value.power'],
     ['solar.pv.today',          'PV Heute kWh',           'number',  'kWh', 'value.power.consumption'],
@@ -69,6 +77,13 @@ var states = [
     ['solar.heizstab.puffer_watt', 'Heizstab Puffer myPV', 'number', 'W',   'value.power'],
     ['solar.heizstab.ww_watt',     'Heizstab WW myPV',     'number', 'W',   'value.power'],
 ];
+
+createState('solar.geraete.alle_json', '[]', { name: 'Alle SM-Geräte (id, power, switchState) — zum Zuordnen', type: 'string', role: 'json', read: true, write: false });
+Object.keys(STECKDOSEN).forEach(function(id) {
+    var sd = STECKDOSEN[id];
+    createState('solar.steckdose.' + sd.raum + '.watt', 0,     { name: sd.name + ' Leistung', type: 'number',  unit: 'W', role: 'value.power', read: true, write: false });
+    createState('solar.steckdose.' + sd.raum + '.an',   false, { name: sd.name + ' an',       type: 'boolean', role: 'switch',      read: true, write: false });
+});
 
 states.forEach(function(s) {
     createState(s[0], s[2] === 'number' ? 0 : false, {
@@ -187,9 +202,23 @@ function solarmanagerLesen() {
             });
         }
 
+        // Übersicht aller Geräte (zum Zuordnen der Tasmota-Steckdosen)
+        var bekannt = [DEVICE_IDS.puffer_heizstab, DEVICE_IDS.ww_heizstab, DEVICE_IDS.virt_switch, DEVICE_IDS.batterie1, DEVICE_IDS.batterie2]
+            .concat(DEVICE_IDS.puffer2_relais, DEVICE_IDS.puffer1_relais);
+        var alle = (data.devices || []).map(function(d) {
+            return { id: d._id, power: d.power, switchState: d.switchState,
+                     zugeordnet: STECKDOSEN[d._id] ? STECKDOSEN[d._id].name : (bekannt.indexOf(d._id) !== -1 ? 'bekannt' : '') };
+        });
+        setState('javascript.0.solar.geraete.alle_json', {val: JSON.stringify(alle), ack: true});
+
         var puffer2Watt = 0;
         var puffer1Watt = 0;
         (data.devices || []).forEach(function(d) {
+            var sd = STECKDOSEN[d._id];
+            if (sd) {
+                if (typeof d.power === 'number') setState('javascript.0.solar.steckdose.' + sd.raum + '.watt', {val: d.power, ack: true});
+                if (d.switchState !== undefined) setState('javascript.0.solar.steckdose.' + sd.raum + '.an', {val: d.switchState === 1, ack: true});
+            }
             if (d._id === DEVICE_IDS.virt_switch) {
                 setState('javascript.0.solar.switch', {val: d.switchState === 1, ack: true});
             }
