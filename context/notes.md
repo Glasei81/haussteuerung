@@ -635,3 +635,6 @@ Keine Referenz: Wohnzimmer OG (zuletzt 10.12. abgeglichen, cal −3 ok), Gang 1.
 - 16.12. 08:18 (Foto ETA): FBH „Absenken“, Vorlauf 33 °C, Außen 2,8 °C, Kreis aktiv (Pumpe läuft) → Test funktioniert.
   Rechnerisch Nacht 37 − 0,4×2,8 − 3 ≈ 33 °C ✓. Mit alter Grenze 2 °C wäre die Pumpe jetzt AUS gewesen.
   ETA-Heizzeiten FBH (Zeitautomatik, ab 14.12.): ca. 01:30–06:45 und 13:30–21:00 Heizen, sonst Absenken.
+- 16.12.: Heizkörper Eingang jetzt warm — etwas wenig, reicht aber zum Anwärmen von Schuhen/Jacken (kein Wohnraum) → Ziel erreicht.
+- Auswertung geplant 23.12. (Erinnerung gesetzt): Grafana 7 Tage vs. Woche 08.–15.12. — Puffer morgens, Räume OG/Gänge,
+  Thermostat-idle-Anteil, Holzverbrauch → Entscheidung behalten / zurück auf 2 °C.
