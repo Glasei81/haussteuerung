@@ -253,6 +253,9 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
         Optionen: (a) behalten + per tuya-Adapter (lokal) einbinden, (b) AliExpress-Rückgabe/Käuferschutz
         (Beschreibung „Zigbee“? Fristen!), (c) Chip prüfen (BK7231 → OpenBeken flashbar, ESP → Tasmota).
         Modell/Link von Stefan noch offen.
+      ENTSCHEIDUNG 18.12.: BEHALTEN → (a). Ablauf: gleiche App/Konto wie bestehendes Tuya-Gerät (Smart Life oder
+        Tuya Smart prüfen) → Thermostate dort anlernen (2,4-GHz-WLAN) → tuya.0 neu starten/App-Sync → Geräte unter
+        tuya.0.* → feste IP in Fritzbox → umbenennen + notes.md (Raum, ID, Typ). Ggf. Browser-Session.
       Ziel: jeder Raum hat einen TH01 (Ist-Wert), Haupträume zusätzlich steuerbar.
       Beim Anlernen: SOFORT umbenennen „<Raum> <Funktion>“ + IEEE-ID/Raum/Typ → notes.md „Raumfühler“
       (Benennungsregel notes.md, 10.12.).
