@@ -681,3 +681,7 @@ State noLocalConnection prüfen (true = nur Cloud).
   (feste IP) in State ip schreiben (Bestätigt AUS) + tuya.0-Log prüfen (Protokollversion/Local-Key).
 - Küche OG Tuya: MAC 2c:b4:71:df:60:50, WLAN −47 dBm (sehr gut). Die „IP“ in der Smart-Life-App ist die ÖFFENTLICHE
   Internet-IP (Cloud-Sicht), nicht die Heimnetz-IP → lokale IP über MAC in der Fritzbox suchen.
+- tuya.0-Log 18.12. 15:40 (Adapter 3.18.2): altes Gerät 121075124022d88f2e59 → „Init with IP=192.168.178.20, Version=3.3“ ✓.
+  Neues Küche OG bfd621e4… → nur „Connect locally to device“, KEIN „Init with IP“ → IP per UDP nicht gefunden.
+  Vermutung: neues Gerät = Tuya-Protokoll 3.4/3.5 (sendet Broadcast anders/auf Port 7000) → IP manuell eintragen
+  (State ip, Bestätigt aus) + tuya.0 neu starten; sonst Adapter-Update prüfen. Local Keys NIE ins Repo/Chat.
