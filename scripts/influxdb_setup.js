@@ -242,6 +242,9 @@ var DATENPUNKTE = [
     // TIER 2 — Raumklima Zigbee (event-driven, minimaler Overhead)
     // =========================================================
 
+    // Raumfühler TH01 (neu 18.12.2026)
+    { id: 'zigbee.0.a4c1386cdb86eaea.temperature',      opt: OPT_NORMAL  },  // Küche OG Raumfühler
+    { id: 'zigbee.0.a4c1386cdb86eaea.humidity',         opt: OPT_NORMAL  },
     // Sensoren (TH02Z) — temperature + humidity
     { id: 'zigbee.0.a4c13829dfc9b6a6.temperature',      opt: OPT_NORMAL  },
     { id: 'zigbee.0.a4c13829dfc9b6a6.humidity',         opt: OPT_NORMAL  },
