@@ -679,3 +679,5 @@ State noLocalConnection prüfen (true = nur Cloud).
 - 18.12. ~15:45 Küche OG: online=false, ip=(null), noLocalConnection=false, DP6=false → Adapter hat das Gerät
   lokal (UDP-Discovery) noch nicht gefunden. Schritte: tuya.0 neu starten → 2 min warten; sonst IP aus Fritzbox
   (feste IP) in State ip schreiben (Bestätigt AUS) + tuya.0-Log prüfen (Protokollversion/Local-Key).
+- Küche OG Tuya: MAC 2c:b4:71:df:60:50, WLAN −47 dBm (sehr gut). Die „IP“ in der Smart-Life-App ist die ÖFFENTLICHE
+  Internet-IP (Cloud-Sicht), nicht die Heimnetz-IP → lokale IP über MAC in der Fritzbox suchen.
