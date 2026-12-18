@@ -706,3 +706,5 @@ State noLocalConnection prüfen (true = nur Cloud).
 - Küche OG Raumfühler TH01: IEEE a4c1386cdb86eaea (nwk 47489), seit 18.12., LQ 33, Batterie 100 →
   Referenz für Tuya-Thermostat Küche OG. Logging in influxdb_setup.js ergänzt (wirkt nach /deploy).
 - Tuya-Thermostat Küche OG Firmware: Hauptmodul V1.0.0 (3.1.42), MCU V1.1.4, Auto-Update an.
+- 18.12. ~16:15 Schnellvergleich Küche OG: TH01 23,48 °C vs. Tuya-Display 26 °C → Thermostat ~+2,5 K zu hoch.
+  Vorläufige Kalibrierung −2,5 K (bzw. −2/−3 je nach Schrittweite). Bestätigen nach einigen Stunden/über Nacht.
