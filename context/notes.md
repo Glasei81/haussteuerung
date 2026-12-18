@@ -687,3 +687,6 @@ State noLocalConnection prüfen (true = nur Cloud).
   (State ip, Bestätigt aus) + tuya.0 neu starten; sonst Adapter-Update prüfen. Local Keys NIE ins Repo/Chat.
 - Fritzbox-Ereignisse 18.12.: MAC 2C:B4:71:DF:60:50 meldet sich als „lwip0“ (2,4 GHz, erstmals 15:38:34,
   verbunden 15:40:31). IP steht in den Ereignissen nicht → Heimnetz → Netzwerk → „lwip0“.
+- 18.12. 16:04: IP 192.168.178.78 eingetragen → Log „bfd621e4… Init with IP=192.168.178.78, Version=undefined“.
+  Protokollversion unbekannt (kam nicht per UDP). Nächster Schritt falls online=false: Objekt tuya.0.bfd621e4fabb790825gagg
+  → JSON → native.version auf "3.4" (sonst "3.5", "3.3") setzen, tuya.0 neu starten. Feste IP in Fritzbox (lwip0) setzen.
