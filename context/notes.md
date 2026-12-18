@@ -713,3 +713,7 @@ State noLocalConnection prüfen (true = nur Cloud).
 - Neue TH01 18.12.: Wohnzimmer OG Raumfühler a4c1381fe76e8e1c (nwk 16078, LQ 33) → Referenz für BHT-002 Wohnzimmer OG
   (2c1165fffe52fc24). „Gang OG Technik“ (Stefans Name) = Raumfühler am Gang 1. OG (FBH-Kreis OHNE Treppenhaus,
   ZHT-002 a4c1387b40e90364), 16:17 25,96 °C / 34 % — IEEE a4c1380afc48f3ee (nwk 63372, LQ 36). Umbenennen nach Regel z. B. „Gang 1. OG Raumfühler“.
+- 18.12. ~16:40: Küche OG Tuya ONLINE mit native.version = 3.5 (3.4 = false). Gesetzt per SSH:
+  `iobroker object set tuya.0.bfd621e4fabb790825gagg native.version=3.5` + `iobroker restart tuya.0`.
+  Weitere Tuya-Thermostate desselben Typs: gleich 3.5 setzen + IP manuell (UDP-Discovery findet sie nicht).
+  Logging DP 3/2/1/104 in influxdb_setup.js ergänzt (wirkt nach /deploy). DP1/104-Bedeutung per Ein/Aus-Test klären.

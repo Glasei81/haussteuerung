@@ -242,6 +242,11 @@ var DATENPUNKTE = [
     // TIER 2 — Raumklima Zigbee (event-driven, minimaler Overhead)
     // =========================================================
 
+    // Tuya-WLAN-Thermostat Küche OG (18.12.2026, Protokoll 3.5). Adapter zeigt °C-Werte /10 zu klein → in Grafana ×10.
+    { id: 'tuya.0.bfd621e4fabb790825gagg.3',   opt: OPT_NORMAL  },  // Ist (×10 = °C)
+    { id: 'tuya.0.bfd621e4fabb790825gagg.2',   opt: OPT_COUNTER },  // Soll (×10 = °C)
+    { id: 'tuya.0.bfd621e4fabb790825gagg.1',   opt: OPT_COUNTER },  // an/aus (vermutet)
+    { id: 'tuya.0.bfd621e4fabb790825gagg.104', opt: OPT_COUNTER },  // heizt? (vermutet)
     // Raumfühler TH01 (neu 18.12.2026)
     { id: 'zigbee.0.a4c1386cdb86eaea.temperature',      opt: OPT_NORMAL  },  // Küche OG Raumfühler
     { id: 'zigbee.0.a4c1386cdb86eaea.humidity',         opt: OPT_NORMAL  },
