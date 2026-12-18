@@ -668,3 +668,11 @@ Zuordnung über SM-App (Gerätenamen + Watt zum selben Zeitpunkt) offen.
   Waschmaschine .36 (Energiemessung), Trockner .32 (Energiemessung), Poolpumpe .31 (Smart Plug, schaltbar,
   min. Einschaltleistung 20 W, Mindestlaufzeit 15 min). „Geräte-Aktivität“ = Meldestufe (Warnung/Fehler), kein Status.
   Zuordnung: Poolpumpe = 676ffa4deaee165817ce5368 (einziges Gerät mit switchState). Rest per Watt-Vergleich offen.
+
+## Tuya-WLAN-Thermostate (ab 18.12.2026)
+| Raum | tuya-ID | Name in App | Bemerkung |
+|---|---|---|---|
+| Küche (Stockwerk?) | tuya.0.bfd621e4fabb790825gagg | „Smart Thermostat“ | 18.12. ~15:42 in ioBroker, DPs 1–6, 101–104 (3, 102, 104 nur lesbar) |
+DP-Bedeutung noch offen (Tuya liefert nur Nummern). Typisch bei BHT-002-WLAN: 1 an/aus, 2 Soll, 3 Ist (read-only),
+4 Modus, 5 Eco, 6 Kindersicherung, 101–104 Bodenfühler/Heizstatus/Zeitplan — per Werte-Vergleich bestätigen.
+State noLocalConnection prüfen (true = nur Cloud).
