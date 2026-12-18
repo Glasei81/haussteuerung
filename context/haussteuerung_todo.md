@@ -247,6 +247,12 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
       Platzierung: Innenwand, ~1,5 m, nicht am Fenster/Heizkörper/Verteiler.
       BESTELLT 09.12.: 3× Zigbee-Thermostat (à ~33 €, für die Haupträume → steuerbar) +
       4er-Pack TH01. Vorhandene, nicht mehr gebrauchte TH01 werden umbenannt/umgehängt.
+      ACHTUNG 18.12. (Stefan): die 3 Thermostate sind vermutlich WLAN (Tuya), nicht Zigbee (AliExpress-Verwechslung).
+      → Kein Beinbruch: tuya-Adapter (3.18.x) läuft schon, ein Tuya-WLAN-Gerät ist bereits eingebunden.
+        Nachteile: Cloud-Konto/Local-Key nötig, kein Zigbee-Router-Effekt (EG braucht weiter Router!), WLAN-Last.
+        Optionen: (a) behalten + per tuya-Adapter (lokal) einbinden, (b) AliExpress-Rückgabe/Käuferschutz
+        (Beschreibung „Zigbee“? Fristen!), (c) Chip prüfen (BK7231 → OpenBeken flashbar, ESP → Tasmota).
+        Modell/Link von Stefan noch offen.
       Ziel: jeder Raum hat einen TH01 (Ist-Wert), Haupträume zusätzlich steuerbar.
       Beim Anlernen: SOFORT umbenennen „<Raum> <Funktion>“ + IEEE-ID/Raum/Typ → notes.md „Raumfühler“
       (Benennungsregel notes.md, 10.12.).
