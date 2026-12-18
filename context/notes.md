@@ -720,3 +720,7 @@ State noLocalConnection prüfen (true = nur Cloud).
 - Stefan hat das Küche-Thermostat zwischendurch NEU mit der App verbunden → Tuya vergibt dabei einen NEUEN Local Key.
   tuya.0 holt den Key beim Neustart per Cloud-Sync (Log zeigte danach anderen Key). Lehre: nach jedem Neu-Koppeln
   tuya.0 neu starten. Ob 3.4 nur am alten Key scheiterte, ist offen; 3.5 + neuer Key funktioniert → so lassen.
+- 18.12. 16:44 Fühler-Abgleich (erste ~30 min, nur grob): Gang 1. OG −3,0 K · Treppenhaus +0,8 K · Wohnzimmer OG −0,3 K ·
+  Bad OG +0,3 K · Küche OG No data (Tuya-DP3/TH01 Küche noch ohne neuen Wert seit Logging-Start?).
+  Gang 1. OG −3,0 ist NICHT verwertbar: TH01 „Gang OG Technik“ liegt auf dem Schrank mit Router + weiteren Geräten
+  (Abwärme → 25,96 °C). → TH01 umsetzen (Innenwand, 1–1,5 m, weg von Geräten), Kalibrierung −5 vorerst NICHT ändern.
