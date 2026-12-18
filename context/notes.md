@@ -695,3 +695,7 @@ State noLocalConnection prüfen (true = nur Cloud).
   Vermutete Bedeutung (Skalierung im Adapter ×10 zu klein): 1 an/aus · 2 Soll = 21,5 °C · 3 Ist = 26,0 °C ·
   4 Modus (1 = manuell?) · 5 Eco · 6 Kindersicherung · 101 Wochenprogramm · 102 Frostschutz/Min 5 °C? ·
   103 Fühlerwahl? · 104 heizt/Relais an. → Live-Werte nach online=true mit Display vergleichen.
+- BESTÄTIGT Stefan 18.12.: Display Küche OG Soll 21,5 / Ist 26 → DP2 = Soll, DP3 = Ist (Adapter-Wert ×10).
+  Ist 26 °C vermutlich zu hoch (Eigenerwärmung WLAN-Modul/Relais, typ. +2–4 K) → Kalibrierung wie Gang nötig.
+  Kein Kalibrier-DP sichtbar → Korrektur am Gerätemenü (Installer-Menü) oder ggf. weiterer DP. Vorher TH01 einige
+  Stunden daneben legen (Abgleich wie Gang, Grafana „Fühler-Abgleich“ um Küche OG ergänzen sobald live geloggt).
