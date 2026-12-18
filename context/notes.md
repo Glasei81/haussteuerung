@@ -708,3 +708,5 @@ State noLocalConnection prüfen (true = nur Cloud).
 - Tuya-Thermostat Küche OG Firmware: Hauptmodul V1.0.0 (3.1.42), MCU V1.1.4, Auto-Update an.
 - 18.12. ~16:15 Schnellvergleich Küche OG: TH01 23,48 °C vs. Tuya-Display 26 °C → Thermostat ~+2,5 K zu hoch.
   Vorläufige Kalibrierung −2,5 K (bzw. −2/−3 je nach Schrittweite). Bestätigen nach einigen Stunden/über Nacht.
+- Tuya-Thermostat Küche OG hängt auf ~1,75 m (Stefan). Oben ist es wärmer (Schichtung ~0,5–1 K) → ein Teil der
+  +2,5 K ist echt, nicht Fühlerfehler. Kalibrieren auf TH01 in Aufenthaltshöhe (~1–1,5 m, Innenwand) ist trotzdem richtig.
