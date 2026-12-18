@@ -375,3 +375,10 @@ Siehe haussteuerung_todo.md für aktuelle offene Punkte.
 
 ## 15.12.2026 — ETA FBH Heizgrenze Absenken 2 → 15 °C (Test)
 - Stefan 15.12. 15:22: FBH läuft im Absenkbetrieb jetzt weiter (Vorlauf −3 K) statt Pumpe aus. Details/Prüfpunkte in notes.md.
+
+## 18.12.2026 — Neue Raumfühler + Fühler-Abgleich umgebaut
+- 3 neue TH01 geloggt (influxdb_setup.js, /deploy 18.12.): Küche OG a4c1386cdb86eaea, Wohnzimmer OG a4c1381fe76e8e1c,
+  Gang 1. OG a4c1380afc48f3ee. Tuya-WLAN-Thermostat Küche OG eingebunden (noch offline: Version fehlt).
+- Grafana „Fühler-Abgleich“: jede Kachel vergleicht jetzt Thermostat gegen FESTEN Raumfühler je Raum
+  (Gang 1. OG, Gang Treppenhaus vs. Waschküche-Fühler, Wohnzimmer OG, Bad OG vs. TH01 Bad). Verlauf als Regex-Filter.
+  Küche OG folgt, sobald Tuya online + geloggt.
