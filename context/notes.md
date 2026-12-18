@@ -699,3 +699,7 @@ State noLocalConnection prüfen (true = nur Cloud).
   Ist 26 °C vermutlich zu hoch (Eigenerwärmung WLAN-Modul/Relais, typ. +2–4 K) → Kalibrierung wie Gang nötig.
   Kein Kalibrier-DP sichtbar → Korrektur am Gerätemenü (Installer-Menü) oder ggf. weiterer DP. Vorher TH01 einige
   Stunden daneben legen (Abgleich wie Gang, Grafana „Fühler-Abgleich“ um Küche OG ergänzen sobald live geloggt).
+- Korrektur 18.12.: Küche-OG-Thermostat war AUS (heizte nicht), Stefan hat es danach testweise eingeschaltet.
+  → DP1=true / DP104=true im Snapshot passen nicht sicher zu „aus“ (Snapshot evtl. veraltet, online=false).
+  Bedeutung DP1/DP104 erst mit Live-Werten klären (an/aus schalten und beobachten). Ist 26 °C trotz „aus“ →
+  nicht Relais-Wärme; Fühler/Einbauort oder Modul-Eigenwärme → TH01-Abgleich klärt es.
