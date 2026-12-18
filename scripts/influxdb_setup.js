@@ -247,6 +247,8 @@ var DATENPUNKTE = [
     { id: 'zigbee.0.a4c1386cdb86eaea.humidity',         opt: OPT_NORMAL  },
     { id: 'zigbee.0.a4c1381fe76e8e1c.temperature',      opt: OPT_NORMAL  },  // Wohnzimmer OG Raumfühler
     { id: 'zigbee.0.a4c1381fe76e8e1c.humidity',         opt: OPT_NORMAL  },
+    { id: 'zigbee.0.a4c1380afc48f3ee.temperature',      opt: OPT_NORMAL  },  // Gang 1. OG Raumfühler („Gang OG Technik“)
+    { id: 'zigbee.0.a4c1380afc48f3ee.humidity',         opt: OPT_NORMAL  },
     // Sensoren (TH02Z) — temperature + humidity
     { id: 'zigbee.0.a4c13829dfc9b6a6.temperature',      opt: OPT_NORMAL  },
     { id: 'zigbee.0.a4c13829dfc9b6a6.humidity',         opt: OPT_NORMAL  },

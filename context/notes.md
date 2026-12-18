@@ -712,4 +712,4 @@ State noLocalConnection prüfen (true = nur Cloud).
   +2,5 K ist echt, nicht Fühlerfehler. Kalibrieren auf TH01 in Aufenthaltshöhe (~1–1,5 m, Innenwand) ist trotzdem richtig.
 - Neue TH01 18.12.: Wohnzimmer OG Raumfühler a4c1381fe76e8e1c (nwk 16078, LQ 33) → Referenz für BHT-002 Wohnzimmer OG
   (2c1165fffe52fc24). „Gang OG Technik“ (Stefans Name) = Raumfühler am Gang 1. OG (FBH-Kreis OHNE Treppenhaus,
-  ZHT-002 a4c1387b40e90364), 16:17 25,96 °C / 34 % — IEEE noch offen. Umbenennen nach Regel z. B. „Gang 1. OG Raumfühler“.
+  ZHT-002 a4c1387b40e90364), 16:17 25,96 °C / 34 % — IEEE a4c1380afc48f3ee (nwk 63372, LQ 36). Umbenennen nach Regel z. B. „Gang 1. OG Raumfühler“.
