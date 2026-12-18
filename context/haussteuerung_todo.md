@@ -211,6 +211,9 @@ GEDANKENSPIEL (Stefan 26.07.): vorhandene Durchflussmesser schlecht ablesbar/bil
         NÄCHSTE SESSION ZUERST: auf hauspi `sudo du -xh --max-depth=2 / | sort -h | tail -25` und
         `sudo du -sh /opt/iobroker/log /opt/iobroker/backups /opt/iobroker/iobroker-data/*` → Verursacher finden.
         Load ~4,9 → beobachten / Umzug auf Dell vorziehen?
+        UPDATE 18.12.: df -h / = 15G, 12G benutzt, 1,8 GB frei (87 %) → seit 10.12. (1,9 GB) praktisch STABIL.
+        Wachstum gestoppt — vermutlich durch Shelly-Log-Spam-Fix (11.12.) + discovery.0 aus (10.12.).
+        Keine neue SD-Karte nötig (Stefan fragte nach 64-GB-Karte). Wöchentlich df -h / prüfen; du-Analyse nur wenn wieder wächst.
       - [x] erledigt 10.12.: Verwaiste States + Script-Objekt puffer2_heizstab_schutz löschen.
       - ETA ertrag_heute/leistung URIs neu suchen (liefern „xxx“), eta.solar.leistung ERR.
 - [ ] RÜCKLAUF HK/FBH — GEKLÄRT 10.12. (notes.md): hk/fbh_ruecklauf = kein Fühler („xxx“), einziger
