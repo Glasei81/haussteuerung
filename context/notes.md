@@ -717,3 +717,6 @@ State noLocalConnection prüfen (true = nur Cloud).
   `iobroker object set tuya.0.bfd621e4fabb790825gagg native.version=3.5` + `iobroker restart tuya.0`.
   Weitere Tuya-Thermostate desselben Typs: gleich 3.5 setzen + IP manuell (UDP-Discovery findet sie nicht).
   Logging DP 3/2/1/104 in influxdb_setup.js ergänzt (wirkt nach /deploy). DP1/104-Bedeutung per Ein/Aus-Test klären.
+- Stefan hat das Küche-Thermostat zwischendurch NEU mit der App verbunden → Tuya vergibt dabei einen NEUEN Local Key.
+  tuya.0 holt den Key beim Neustart per Cloud-Sync (Log zeigte danach anderen Key). Lehre: nach jedem Neu-Koppeln
+  tuya.0 neu starten. Ob 3.4 nur am alten Key scheiterte, ist offen; 3.5 + neuer Key funktioniert → so lassen.
