@@ -690,3 +690,8 @@ State noLocalConnection prüfen (true = nur Cloud).
 - 18.12. 16:04: IP 192.168.178.78 eingetragen → Log „bfd621e4… Init with IP=192.168.178.78, Version=undefined“.
   Protokollversion unbekannt (kam nicht per UDP). Nächster Schritt falls online=false: Objekt tuya.0.bfd621e4fabb790825gagg
   → JSON → native.version auf "3.4" (sonst "3.5", "3.3") setzen, tuya.0 neu starten. Feste IP in Fritzbox (lwip0) setzen.
+- 18.12. ~16:10 Werte Küche OG (online=false → vermutlich nur Stand aus Cloud-Sync, nicht live):
+  1=true · 2=2,15 °C · 3=2,6 °C (🔒) · 4=1 · 5=false · 6=false · 101=Base64 (AAYoAAgeHgseHg0eAB…) · 102=5 °C (🔒) · 103=0 · 104=true (🔒)
+  Vermutete Bedeutung (Skalierung im Adapter ×10 zu klein): 1 an/aus · 2 Soll = 21,5 °C · 3 Ist = 26,0 °C ·
+  4 Modus (1 = manuell?) · 5 Eco · 6 Kindersicherung · 101 Wochenprogramm · 102 Frostschutz/Min 5 °C? ·
+  103 Fühlerwahl? · 104 heizt/Relais an. → Live-Werte nach online=true mit Display vergleichen.
