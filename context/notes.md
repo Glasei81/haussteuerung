@@ -685,3 +685,5 @@ State noLocalConnection prüfen (true = nur Cloud).
   Neues Küche OG bfd621e4… → nur „Connect locally to device“, KEIN „Init with IP“ → IP per UDP nicht gefunden.
   Vermutung: neues Gerät = Tuya-Protokoll 3.4/3.5 (sendet Broadcast anders/auf Port 7000) → IP manuell eintragen
   (State ip, Bestätigt aus) + tuya.0 neu starten; sonst Adapter-Update prüfen. Local Keys NIE ins Repo/Chat.
+- Fritzbox-Ereignisse 18.12.: MAC 2C:B4:71:DF:60:50 meldet sich als „lwip0“ (2,4 GHz, erstmals 15:38:34,
+  verbunden 15:40:31). IP steht in den Ereignissen nicht → Heimnetz → Netzwerk → „lwip0“.
