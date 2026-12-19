@@ -743,3 +743,5 @@ State noLocalConnection prüfen (true = nur Cloud).
 - Mit eMMC ist der uSD-Slot ohne Funktion. Flashen: Jumper „disable eMMC Boot“ (J2) setzen, über Micro-USB mit rpiboot/rpi-imager.
 - Prüfen nach Boot: `cat /proc/device-tree/model`, `free -h`, `lsblk`.
 - Idee: Ersatz/Nachfolger für hauspi (eMMC robuster als SD, NVMe über PCIe möglich). Nicht dringend, Platte stabil.
+- Dazu gefunden: ca. 7" HDMI-Touchdisplay (HDMI + USB-Touch), 2,5"-HDD WD Green 2 TB (WD20NPVT, Baujahr 2013, 5400 rpm), mehrere kleine microSD-Karten (MediaRange) mit Adaptern.
+- Ideen: CM4 + Display als Wand-Panel (Chromium-Kiosk mit Grafana/ioBroker-VIS). HDD nur für Backups (13 Jahre alt, nicht als Systemplatte).
