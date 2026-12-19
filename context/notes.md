@@ -728,3 +728,10 @@ State noLocalConnection prüfen (true = nur Cloud).
   in Smart Life BLEIBEN — Moes ist Tuya-OEM, gleiches Bedienfeld; Wechsel zur Moes-App = neu koppeln = neuer Local Key +
   anderes Konto → tuya.0-Sync (Smart Life) sieht die Geräte nicht mehr. Kalibrierung: App-Einstellungen / DP103-Test /
   Gerätemenü (aus, „M“ 5 s halten, Punkt 1).
+- MOES-Anleitung (Fotos 19.12.): Systemmenü = Thermostat AUS → ⊞ (Menü) + 🕒 (Uhr) gleichzeitig 5 s halten →
+  ⊞ blättert, ▲/▼ ändert, speichert automatisch. Codes (Werkseinstellung):
+  1 Temperaturkompensation −9…+9 °C (−3!) · 2 Totzone 1–5 °C (1) · 3 Tastensperre (01) · 4 Sensor In/Ou/AL (AL) ·
+  5 Min-Soll 5–15 (05) · 6 Max-Soll 15–45 (35) · 7 Anzeige (00 = Soll+Ist) · 8 Frostschutz 0–10 (00) ·
+  9 Übertemperaturschutz 25–70 (45, Bodenfühler) · A Sparmodus (0) · B Eco-Temp 0–30 (20).
+  Bodenfühler anzeigen: ▼ 5 s halten. Werk ist schon −3 → Küche OG zeigt trotzdem +2,5 K zu viel →
+  neuer Wert = aktueller Code-1-Wert − 2,5 (ganze Grad: −2 oder −3 abziehen). Code-1-Ist-Wert noch offen.
