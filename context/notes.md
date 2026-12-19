@@ -736,3 +736,4 @@ State noLocalConnection prüfen (true = nur Cloud).
   Bodenfühler anzeigen: ▼ 5 s halten. Werk ist schon −3 → Küche OG zeigt trotzdem +2,5 K zu viel →
   neuer Wert = aktueller Code-1-Wert − 2,5 (ganze Grad: −2 oder −3 abziehen). Code-1-Ist-Wert noch offen.
 - 19.12. ~10:18: Küche OG Code 1 Temperaturkompensation −3 → −6 (Stefan). Erwartung: Display ≈ TH01 (vorher +2,5 K) → evtl. jetzt −0,5 K. Prüfen im Fühler-Abgleich (Zeitraum ab Umstellung).
+- 19.12. 11:31: Erste Messung nach Umstellung (ca. 10:45–11:30): Küche −0,9 K (Thermostat zeigt jetzt zu wenig). Erst Nachtmittel abwarten; bleibt es ≈ −1 → Code 1 auf −5.
