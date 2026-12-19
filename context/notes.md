@@ -724,3 +724,7 @@ State noLocalConnection prüfen (true = nur Cloud).
   Bad OG +0,3 K · Küche OG No data (Tuya-DP3/TH01 Küche noch ohne neuen Wert seit Logging-Start?).
   Gang 1. OG −3,0 ist NICHT verwertbar: TH01 „Gang OG Technik“ liegt auf dem Schrank mit Router + weiteren Geräten
   (Abwärme → 25,96 °C). → TH01 umsetzen (Innenwand, 1–1,5 m, weg von Geräten), Kalibrierung −5 vorerst NICHT ändern.
+- Hersteller der Tuya-WLAN-Thermostate = MOES (Anleitung nennt Moes-App). Entscheidung Claude-Empfehlung 19.12.:
+  in Smart Life BLEIBEN — Moes ist Tuya-OEM, gleiches Bedienfeld; Wechsel zur Moes-App = neu koppeln = neuer Local Key +
+  anderes Konto → tuya.0-Sync (Smart Life) sieht die Geräte nicht mehr. Kalibrierung: App-Einstellungen / DP103-Test /
+  Gerätemenü (aus, „M“ 5 s halten, Punkt 1).
