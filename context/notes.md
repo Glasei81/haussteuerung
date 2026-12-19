@@ -737,3 +737,9 @@ State noLocalConnection prüfen (true = nur Cloud).
   neuer Wert = aktueller Code-1-Wert − 2,5 (ganze Grad: −2 oder −3 abziehen). Code-1-Ist-Wert noch offen.
 - 19.12. ~10:18: Küche OG Code 1 Temperaturkompensation −3 → −6 (Stefan). Erwartung: Display ≈ TH01 (vorher +2,5 K) → evtl. jetzt −0,5 K. Prüfen im Fühler-Abgleich (Zeitraum ab Umstellung).
 - 19.12. 11:31: Erste Messung nach Umstellung (ca. 10:45–11:30): Küche −0,9 K (Thermostat zeigt jetzt zu wenig). Erst Nachtmittel abwarten; bleibt es ≈ −1 → Code 1 auf −5.
+
+## Fund 19.12.: Raspberry Pi CM4 + IO Board
+- Compute Module 4 auf offiziellem CM4 IO Board. Auf dem Foto zu erkennen: eMMC verbaut (Samsung, vermutlich 16 GB), WLAN-Version (Antennenanschluss), PCIe x1, RTC mit CR2032-Halter, 12-V-Eingang.
+- Mit eMMC ist der uSD-Slot ohne Funktion. Flashen: Jumper „disable eMMC Boot“ (J2) setzen, über Micro-USB mit rpiboot/rpi-imager.
+- Prüfen nach Boot: `cat /proc/device-tree/model`, `free -h`, `lsblk`.
+- Idee: Ersatz/Nachfolger für hauspi (eMMC robuster als SD, NVMe über PCIe möglich). Nicht dringend, Platte stabil.
