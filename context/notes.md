@@ -745,3 +745,5 @@ State noLocalConnection prüfen (true = nur Cloud).
 - Idee: Ersatz/Nachfolger für hauspi (eMMC robuster als SD, NVMe über PCIe möglich). Nicht dringend, Platte stabil.
 - Dazu gefunden: ca. 7" HDMI-Touchdisplay (HDMI + USB-Touch), 2,5"-HDD WD Green 2 TB (WD20NPVT, Baujahr 2013, 5400 rpm), mehrere kleine microSD-Karten (MediaRange) mit Adaptern.
 - Ideen: CM4 + Display als Wand-Panel (Chromium-Kiosk mit Grafana/ioBroker-VIS). HDD nur für Backups (13 Jahre alt, nicht als Systemplatte).
+- Dazu gefunden: ca. 7" HDMI-Touchdisplay (HDMI + USB-Touch), 2,5"-HDD WD Green 2 TB (WD20NPVT, Baujahr 2013, 5400 rpm), mehrere kleine microSD-Karten (MediaRange) mit Adaptern.
+- Ideen: CM4 + Display als Wand-Panel (Chromium-Kiosk mit Grafana/ioBroker-VIS). HDD nur für Backups (13 Jahre alt, nicht als Systemplatte).
